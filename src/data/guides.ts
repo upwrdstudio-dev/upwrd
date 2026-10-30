@@ -686,4 +686,438 @@ export const guides: Guide[] = [
       { label: 'See a café concept site', to: '/concepts/ondeh-bakehouse' },
     ],
   },
+  {
+    ...meta('whatsapp-button-website'),
+    answer:
+      'Use a WhatsApp click-to-chat link: https://wa.me/ followed by your full number in international format, with no plus sign, spaces, dashes or leading zero. For a Malaysian number like 012-345 6789, that’s https://wa.me/60123456789. To pre-fill the message, add ?text= followed by your message, with spaces written as %20. Link a button to it near the top of every page, and test it on your phone before you publish.',
+    sections: [
+      {
+        heading: 'Step 1: write your number the right way',
+        blocks: [
+          { p: 'WhatsApp asks for your full number in international format, leaving out any zeroes, brackets or dashes. For Malaysia, that means 60 followed by your number without its first 0.' },
+          {
+            table: {
+              head: ['Your number', 'After wa.me/'],
+              rows: [
+                ['012-345 6789', '60123456789'],
+                ['011-2345 6789', '601123456789'],
+                ['+60 17-618 2724', '60176182724'],
+              ],
+            },
+          },
+          { note: 'The number must have an active WhatsApp account. A landline only works if you’ve set it up on the WhatsApp Business app.' },
+        ],
+      },
+      {
+        heading: 'Step 2: pre-fill the message',
+        blocks: [
+          {
+            p: 'A pre-filled message appears in the customer’s text box as soon as the chat opens, so all they have to do is tap send. It saves them working out what to say, and it tells you straight away what they want. Leave blanks for the details only they know:',
+          },
+          {
+            table: {
+              head: ['Business', 'Pre-filled message'],
+              rows: [
+                ['Café: table booking', 'Hi! I’d like to book a table for __ people on __ at __.'],
+                ['Bakery: pre-order', 'Hi! I’d like to pre-order: __. Pickup on __ at __.'],
+                ['Salon or spa', 'Hi! I’d like to book a __ treatment. Are you free on __?'],
+                ['Services', 'Hi! I’d like a quote for __. My budget is around RM __.'],
+              ],
+            },
+          },
+          { note: 'Example: https://wa.me/60123456789?text=Hi!%20I%27d%20like%20to%20book%20a%20table' },
+          {
+            p: 'In the link, spaces become %20, and symbols like & ? # must be encoded too, or the message gets cut off. Most website builders’ WhatsApp buttons do this for you. If yours doesn’t, search for a free “URL encoder”, paste the message in and copy the result after ?text=.',
+          },
+        ],
+      },
+      {
+        heading: 'Step 3: put the button where people need it',
+        blocks: [
+          {
+            list: [
+              'Near the top of your homepage, so nobody has to scroll to find it.',
+              'As a small floating button on mobile, in a bottom corner where it doesn’t cover your content.',
+              'Next to your menu, price list or each service, with its own message (“Hi, I’m asking about the Signature Facial”). You’ll see straight away which page the enquiry came from.',
+              'On your contact page, next to your address and hours.',
+            ],
+          },
+          { p: 'In WordPress, Wix, Shopify or most other builders, add a button and paste your wa.me link as its link address.' },
+        ],
+      },
+      {
+        heading: 'Using the WhatsApp Business app? You already have a short link',
+        blocks: [
+          {
+            p: 'The free WhatsApp Business app creates a short link and a QR code for your business automatically. You’ll find them under Tools → Short link, where you can also turn on a default message. The QR code is handy for your counter, tables, flyers and packaging.',
+          },
+        ],
+      },
+      {
+        heading: 'Test it before you publish',
+        blocks: [
+          {
+            list: [
+              'Tap it on an iPhone and an Android phone: the chat should open with your message already typed.',
+              'Click it on a computer: it should open WhatsApp Web or the desktop app.',
+              'Check the whole message arrives. If it stops early, a symbol wasn’t encoded.',
+              'Make sure the number belongs to someone who replies quickly — and set up a greeting and away message in WhatsApp Business for after hours.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Common mistakes',
+        blocks: [
+          {
+            list: [
+              'Adding the +, a leading 0 or dashes to the number, which breaks the link.',
+              'A “WhatsApp us” button with no message, so customers land in an empty chat and don’t know what to say.',
+              'Only putting the button in the footer.',
+              'Using a staff member’s personal number. When they leave, your enquiries leave with them.',
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need the WhatsApp Business app for this?',
+        a: 'No. A click-to-chat link works with any WhatsApp number. The free Business app adds useful extras, though: a business profile, greeting and away messages, quick replies and a ready-made short link and QR code.',
+      },
+      {
+        q: 'Can customers change the pre-filled message?',
+        a: 'Yes. The message just appears in their text box, and they can edit it or add to it before sending.',
+      },
+      {
+        q: 'Does the link work on a computer?',
+        a: 'Yes. WhatsApp says click to chat works on phones and on WhatsApp Web.',
+      },
+      {
+        q: 'Can I see how many people tapped the button?',
+        a: 'The link doesn’t come with its own statistics. Your website analytics can count clicks on the button, and giving each page’s button a different message shows you where each enquiry started.',
+      },
+    ],
+    related: [
+      { label: 'Restaurant & café websites', to: '/services/restaurant-website-design' },
+      { label: 'See WhatsApp pre-orders on a concept site', to: '/concepts/ondeh-bakehouse' },
+    ],
+    sources: [
+      { label: 'WhatsApp Help Center — How to use click to chat', url: 'https://faq.whatsapp.com/5913398998672934/' },
+      { label: 'WhatsApp Help Center — How to create short links', url: 'https://faq.whatsapp.com/smba/account-and-profile/how-to-create-short-links/' },
+    ],
+  },
+  {
+    ...meta('restaurant-menu-online'),
+    answer:
+      'Write your menu on a page of your website as normal text, in short sections with a price next to every item, so it reads well on a phone without zooming. Then add it to your Google Business Profile with Google’s menu editor and paste your menu page’s address into the profile’s Menu link field. Point any table QR codes to that same page, so there’s only one menu to update when prices change.',
+    sections: [
+      {
+        heading: 'Why a PDF or photo menu loses customers',
+        blocks: [
+          {
+            p: 'A PDF has to download before anyone can read it, and on a phone it means pinching, zooming and scrolling sideways to find a price. A photo of a menu is worse: the words can’t be searched, copied or translated by the browser, which matters for tourists and expats. A menu written on the page loads instantly, can be read with one thumb and is easy to change. (It’s on our [café & restaurant website checklist](/guides/restaurant-cafe-website-checklist) for a reason.)',
+          },
+        ],
+      },
+      {
+        heading: 'Step 1: build the menu page',
+        blocks: [
+          {
+            list: [
+              'Group items the way people order: Coffee, Non-coffee, Pastries, Mains, Desserts.',
+              'Give every item a name, a one-line description and a price.',
+              'For long menus, add tabs or jump links at the top so people can skip to a section.',
+              'Mark halal, vegetarian, spicy and common allergens the same way everywhere.',
+              'If you add SST or a service charge, say so on the menu, so the bill isn’t a surprise.',
+              'Add a few real photos of bestsellers, compressed so they load quickly on mobile data.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 2: add it to Google Maps',
+        blocks: [
+          {
+            p: 'Many people look at your menu on Google Maps before they ever reach your website. Google gives food and drink businesses two ways to add one:',
+          },
+          {
+            list: [
+              'The menu editor: on your Business Profile, choose Edit menu, then add sections and items with prices. Google says changes can take 24–48 hours to appear on Maps and Search.',
+              'A menu link: under Edit profile → Business information → Contact → Menu link, paste the address of your menu page.',
+            ],
+          },
+          {
+            note: 'Google can also turn a photo or PDF of your menu into a menu. It’s experimental, and the whole menu must fit on one page in one photo, so check what it produces before you publish it.',
+          },
+        ],
+      },
+      {
+        heading: 'Step 3: tell Google which page is your menu',
+        blocks: [
+          {
+            p: 'Websites can include a short piece of hidden code called structured data that describes the business to Google. For restaurants, Google’s local business markup has a “menu” property for your menu page’s address, alongside your cuisine, price range and opening hours. It’s invisible to customers and takes a web designer very little time to add.',
+          },
+        ],
+      },
+      {
+        heading: 'Step 4: table QR codes',
+        blocks: [
+          {
+            list: [
+              'Point the QR code to your menu page, not a PDF.',
+              'Make it go straight to your own web address rather than a third-party short link, so it keeps working if you ever change tools.',
+              'Print the web address under the code for anyone whose camera won’t scan it.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Keep it up to date',
+        blocks: [
+          {
+            list: [
+              'Keep one master menu: update your website first, then Google and your delivery apps.',
+              'Add festive and seasonal menus as their own section, and take them down when they end.',
+              'Check your Google menu every few months. Customers can add dish photos and names on Maps too.',
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I just upload my PDF menu to Google?',
+        a: 'Yes, Google’s menu editor accepts a photo or PDF. A text menu on your own website is still easier to read on a phone, so link to it as well.',
+      },
+      {
+        q: 'How long does a new menu take to show on Google Maps?',
+        a: 'Google says changes made in the menu editor can take 24–48 hours to appear on Maps and Search.',
+      },
+      {
+        q: 'Should I show prices on my menu?',
+        a: 'Yes. Prices are one of the first things diners check, and leaving them out usually just means more “how much?” messages on WhatsApp.',
+      },
+      {
+        q: 'Can I update the menu myself?',
+        a: 'On a well-built website, yes. We set up menus so owners can change dishes and prices themselves. See our [restaurant & café websites](/services/restaurant-website-design).',
+      },
+    ],
+    related: [
+      { label: 'Café & restaurant website checklist', to: '/guides/restaurant-cafe-website-checklist' },
+      { label: 'See a menu built for phones', to: '/concepts/ondeh-bakehouse' },
+    ],
+    sources: [
+      { label: 'Google Business Profile Help — About the menu editor', url: 'https://support.google.com/business/answer/9455840' },
+      { label: 'Google Search Central — Local business structured data', url: 'https://developers.google.com/search/docs/appearance/structured-data/local-business' },
+    ],
+  },
+  {
+    ...meta('get-more-google-reviews'),
+    answer:
+      'Get your review link and QR code from your Google Business Profile on a computer (Read reviews → Get more reviews), then ask every customer at the moment they’re happiest: when you hand over their order, at the end of a WhatsApp chat or on the receipt. Reply to every review, good and bad. Don’t offer discounts, freebies or lucky draws for reviews, and don’t only ask happy customers. Google prohibits both and removes reviews that break its rules.',
+    sections: [
+      {
+        heading: 'Why reviews matter on Google Maps',
+        blocks: [
+          {
+            p: 'Google says local results are based mainly on relevance, distance and popularity, and that how well known a business is depends partly on how many reviews it has. In Google’s words, more reviews and positive ratings can help your local ranking. Reviews also do the selling for you: they’re often the first thing people read after your photos.',
+          },
+        ],
+      },
+      {
+        heading: 'Step 1: get your review link and QR code',
+        blocks: [
+          {
+            list: [
+              'On a computer, go to your Business Profile. Google says review QR codes can only be made in a computer browser, not on a phone.',
+              'Choose Read reviews → Get more reviews.',
+              'Copy the link, or right-click the QR code and save the image.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Step 2: ask at the right moment',
+        blocks: [
+          {
+            list: [
+              'In person, when a customer says they enjoyed something.',
+              'On a small card at the counter or on tables, with the QR code.',
+              'At the end of a WhatsApp chat, after a delivery, booking or order.',
+              'Printed on receipts, or in a thank-you email.',
+            ],
+          },
+          { p: 'Something like this works on WhatsApp:' },
+          {
+            note: 'Thanks for coming in today! If you have a minute, a Google review would really help a small café like ours: [your review link]',
+          },
+          { p: 'Ask everyone, not just the customers you think will be happy. It’s the rule, and a mix of honest reviews looks more believable anyway.' },
+        ],
+      },
+      {
+        heading: 'Step 3: reply to every review',
+        blocks: [
+          {
+            p: 'Google recommends replying to reviews and keeping replies short. Thank people by name for good reviews. For a bad one, thank them, acknowledge the problem without arguing, and offer to sort it out on WhatsApp or by phone. Other customers read your reply more closely than the complaint.',
+          },
+        ],
+      },
+      {
+        heading: 'What not to do (it can get reviews removed)',
+        blocks: [
+          { p: 'Google’s policy for Maps lists these as fake engagement, which is removed:' },
+          {
+            list: [
+              'Offering anything in return for a review: payment, discounts, free drinks, free goods or services. A lucky draw for reviewers counts too.',
+              'Only asking happy customers, or discouraging negative reviews.',
+              'Offering something in return for changing or removing a review.',
+              'Setting staff a target number of reviews to collect, or telling them what reviews should say.',
+              'Reviews with a conflict of interest, such as from current or former staff.',
+            ],
+          },
+          { note: 'Google says it removes this kind of content and can suspend or close the accounts involved.' },
+        ],
+      },
+      {
+        heading: 'Put your best reviews on your website',
+        blocks: [
+          {
+            p: 'A few real reviews on your homepage, with the reviewer’s first name, build trust before anyone reaches your WhatsApp button. Link to your Google profile so visitors can read the rest, and keep them up to date.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I delete a bad review?',
+        a: 'Not because it’s negative. You can report a review that breaks Google’s policies, such as spam or one that’s about a different business. Otherwise, a calm, helpful reply is your best response.',
+      },
+      {
+        q: 'Can I run a lucky draw for everyone who leaves a review?',
+        a: 'No. A prize is an incentive, and Google prohibits offering incentives in exchange for reviews.',
+      },
+      {
+        q: 'Can I make the review QR code on my phone?',
+        a: 'No. Google says review QR codes can only be generated in a computer browser. Once you have the link, you can share it from your phone.',
+      },
+    ],
+    related: [
+      { label: 'Get your business on Google Maps', to: '/guides/google-business-profile-malaysia' },
+      { label: 'Website design in Kuala Lumpur', to: '/services/website-design-kuala-lumpur' },
+    ],
+    sources: [
+      { label: 'Google Business Profile Help — Tips to get more reviews', url: 'https://support.google.com/business/answer/3474122' },
+      { label: 'Google Business Profile Help — Create a link or QR code to request reviews', url: 'https://support.google.com/business/answer/16816815' },
+      { label: 'Google Maps — Prohibited & restricted content (fake engagement)', url: 'https://support.google.com/contributionpolicy/answer/7400114' },
+      { label: 'Google Business Profile Help — Tips to improve your local ranking', url: 'https://support.google.com/business/answer/7091' },
+    ],
+  },
+  {
+    ...meta('website-redesign-signs'),
+    answer:
+      'Your website probably needs a redesign if it’s awkward on a phone, slow to load, shows a “Not secure” warning, still has old information, or makes it hard to see your prices, menu or how to contact you. A quick test: open it on your phone and time how long a stranger takes to find what you sell, what it costs, where you are and how to get in touch. If any of that takes more than a few seconds, start there.',
+    sections: [
+      {
+        heading: 'The 5-second phone test',
+        blocks: [
+          { p: 'Hand your phone to someone who’s never seen your website and ask them to find:' },
+          {
+            list: [
+              'What you do or sell.',
+              'Your prices, menu or packages.',
+              'Real photos of your work, products or space.',
+              'A way to contact or book you in one tap.',
+              'Where you are and when you’re open (or which areas you serve).',
+            ],
+          },
+          { p: 'Every one they struggle with is a customer who might have given up.' },
+        ],
+      },
+      {
+        heading: '8 signs it’s time for a redesign',
+        blocks: [
+          {
+            list: [
+              'It’s hard to use on a phone: tiny text, pinch-to-zoom, buttons too close together. Google uses the mobile version of your site for indexing and ranking, so this affects search too.',
+              'It’s slow. Test it free on Google’s PageSpeed Insights. Google’s “good” marks are the main content showing within 2.5 seconds, taps responding within 200 milliseconds, and the layout barely jumping as it loads.',
+              'Browsers mark it “Not secure”, which means it isn’t using HTTPS.',
+              'The information is old: last year’s prices, past promotions, a team member who left, a copyright year from years ago.',
+              'The only way to get in touch is a long form, or the contact details are buried at the bottom.',
+              'Your menu, price list or catalogue is a PDF or a photo.',
+              'You can’t update it yourself, don’t have the logins, or don’t own the domain.',
+              'It doesn’t bring in enquiries, and no customer ever mentions it.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Redesign, or just fix it?',
+        blocks: [
+          { p: 'Not every problem needs a new website. Some fixes take an afternoon:' },
+          {
+            table: {
+              head: ['Problem', 'Quick fix', 'Needs a redesign when…'],
+              rows: [
+                ['Old prices or hours', 'Update the content', 'You can’t log in, or every edit needs a developer'],
+                ['Hard to contact', 'Add a [WhatsApp button](/guides/whatsapp-button-website)', 'The layout has nowhere sensible to put it'],
+                ['Slow', 'Compress images, remove unused plugins', 'The theme or builder itself is slow'],
+                ['“Not secure”', 'Turn on HTTPS (often free from your host)', 'Your host doesn’t support it'],
+                ['Broken on phones', '—', 'Almost always: the layout needs rebuilding'],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        heading: 'What to keep when you redesign',
+        blocks: [
+          {
+            list: [
+              'Your domain, registered in your own name ([which domain to choose](/guides/com-vs-my-vs-com-my-domain)).',
+              'Pages that already bring in Google traffic. If their addresses change, set up 301 redirects from the old addresses to the new ones, as Google recommends.',
+              'The link on your Google Business Profile, updated if your homepage address changes.',
+              'Your best photos, reviews and anything that already brings in enquiries.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What a redesign costs',
+        blocks: [
+          {
+            p: 'A redesign costs about the same as a new website of the same size, because most of the work is the same. See [what websites cost in Malaysia](/guides/website-cost-malaysia), or our [website redesign service](/services/website-redesign-malaysia) for our fixed prices.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Will a redesign hurt my Google ranking?',
+        a: 'It can if page addresses change without redirects, or if pages that rank well are removed. Keep the content that works and redirect old addresses to new ones, and a redesign usually helps rather than hurts.',
+      },
+      {
+        q: 'Can I keep my domain and email?',
+        a: 'Yes. A redesign changes the website, not the domain. If your email is hosted with the same company as your old website, plan the move so email isn’t interrupted.',
+      },
+      {
+        q: 'How long does a website redesign take?',
+        a: 'Roughly 3–4 weeks for a typical business website, depending on how quickly content and feedback come in.',
+      },
+      {
+        q: 'How often should a website be redesigned?',
+        a: 'There’s no fixed rule. Keep the content up to date all the time, and redesign when the site fails the phone test above or no longer matches your business.',
+      },
+    ],
+    related: [
+      { label: 'Website redesign', to: '/services/website-redesign-malaysia' },
+      { label: 'Get a free website check', to: '/#enquire' },
+    ],
+    sources: [
+      { label: 'web.dev — Web Vitals', url: 'https://web.dev/articles/vitals' },
+      { label: 'Google Search Central — Mobile-first indexing best practices', url: 'https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing' },
+      { label: 'Google Search Central — Site moves with URL changes', url: 'https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes' },
+      { label: 'Google PageSpeed Insights', url: 'https://pagespeed.web.dev/' },
+    ],
+  },
 ]

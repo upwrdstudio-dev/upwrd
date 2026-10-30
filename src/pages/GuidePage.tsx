@@ -35,7 +35,7 @@ function rich(text: string) {
 
 function BlockView({ block }: { block: Block }) {
   if ('p' in block) return <p className="text-[17px] leading-[1.75] text-ink/80">{rich(block.p)}</p>
-  if ('note' in block) return <p className="rounded-2xl bg-ink/[0.04] px-5 py-4 text-sm leading-relaxed text-ink/65">{rich(block.note)}</p>
+  if ('note' in block) return <p className="rounded-2xl bg-ink/[0.04] px-5 py-4 text-sm leading-relaxed text-ink/65 break-words">{rich(block.note)}</p>
   if ('list' in block)
     return (
       <ul className="space-y-3 text-[17px] leading-[1.65] text-ink/80">
@@ -66,7 +66,7 @@ function BlockView({ block }: { block: Block }) {
             <tr key={row[0]} className="border-b border-ink/10">
               {row.map((cell, i) => (
                 <td key={i} className={`py-3 pr-4 align-top ${i === 0 ? 'font-medium' : 'text-ink/75'}`}>
-                  {cell}
+                  {rich(cell)}
                 </td>
               ))}
             </tr>
@@ -146,7 +146,7 @@ export default function GuidePage() {
         <Reveal y={16}>
           <div className="rounded-3xl border-l-4 border-accent bg-white px-6 py-6 md:px-8">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Short answer</p>
-            <p className="mt-3 text-lg leading-relaxed text-ink md:text-xl">{guide.answer}</p>
+            <p className="mt-3 break-words text-lg leading-relaxed text-ink md:text-xl">{guide.answer}</p>
           </div>
         </Reveal>
 

@@ -90,7 +90,7 @@ export const servicePages: ServicePage[] = [
         'Need menus, posters or social media posts too? We design them in the same style as your website, so your brand looks the same from Instagram to the table.',
       ],
     },
-    guides: ['restaurant-cafe-website-checklist', 'website-cost-malaysia', 'google-business-profile-malaysia'],
+    guides: ['restaurant-cafe-website-checklist', 'restaurant-menu-online', 'whatsapp-button-website'],
     work: ['Chi Hao (吃好)', 'Justwine', 'Ondeh Bakehouse'],
     price: { label: 'Restaurant website', value: 'from RM 3,800', note: 'Single-page sites from RM 1,500' },
     faqs: [
@@ -239,7 +239,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'website-redesign-malaysia',
-    guides: ['wordpress-vs-wix-vs-custom', 'website-cost-malaysia', 'google-business-profile-malaysia'],
+    guides: ['website-redesign-signs', 'website-cost-malaysia', 'wordpress-vs-wix-vs-custom'],
     label: 'Website Redesign',
     eyebrow: 'Website redesign · Malaysia',
     heading: 'Website redesign',
