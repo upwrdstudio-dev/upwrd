@@ -1,70 +1,70 @@
-import { Container, Title, TextLink } from '../ui'
-import { Pic, PicRow } from '../Pic'
+import { Pic } from '../Pic'
+import { Btn, Title } from '../ui'
+import { useScrub } from '../../lib/useScrub'
 import { projects, type Project } from '../../data/projects'
 
-const [chihao, brick, virtue] = projects
+const live = projects.filter((p) => p.long)
 
-function About({ p }: { p: Project }) {
+// A full-screen panel in the client's own colour. The panel stays put while
+// their website scrolls inside it, then the next one slides over the top.
+function Panel({ p, last }: { p: Project; last: boolean }) {
+  const ref = useScrub<HTMLElement>()
+  const { long, tall } = p
+  if (!long || !tall) return null
+
   return (
-    <>
-      <Title as="h3" size="md">
-        {p.name}
-      </Title>
-      <p className="mt-1 text-[16px] text-ink/65">{p.what}</p>
-      <p className="mt-4 max-w-[36em] text-pretty text-[17px] leading-relaxed text-ink/80">{p.desc}</p>
-      {p.url && (
-        <p className="mt-4 text-[17px]">
-          <TextLink to={p.url}>{p.url.replace(/^https:\/\/(www\.)?|\/$/g, '')}</TextLink>
-        </p>
-      )}
-    </>
+    <article
+      ref={ref}
+      className={`relative -mt-7 first:-mt-7 lg:-mt-[100vh] lg:first:-mt-10 ${last ? 'lg:h-[190vh]' : 'lg:h-[250vh]'}`}
+    >
+      <div
+        className="relative overflow-hidden rounded-t-[28px] lg:sticky lg:top-0 lg:h-screen lg:rounded-t-[40px]"
+        style={{ backgroundColor: p.color, color: p.light ? '#0B0B0D' : '#fff' }}
+      >
+        <div className="px-5 pt-12 md:px-10 md:pt-16 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[33%] lg:max-w-[560px] lg:flex-col lg:justify-between lg:pb-14 lg:pr-0 lg:pt-20">
+          <div>
+            <Title as="h3" size="lg">
+              {p.name}
+            </Title>
+            <p className="mt-3 text-[18px] opacity-75 md:text-[20px]">{p.what}</p>
+          </div>
+          <div className="mt-6 max-w-[30em] lg:mt-0 lg:pr-16">
+            <p className="text-pretty text-[17px] leading-relaxed md:text-[18px]">{p.short}</p>
+            {p.url && (
+              <Btn to={p.url} tone={p.light ? 'ink' : 'white'} className="mt-6">
+                Visit {p.url.replace(/^https:\/\/(www\.)?|\/$/g, '')}
+              </Btn>
+            )}
+          </div>
+        </div>
+
+        {/* Large screens: the desktop site, with the phone version in front. */}
+        <div className="relative mx-10 mt-12 hidden h-[58vw] overflow-hidden rounded-t-2xl bg-ink shadow-[0_40px_90px_-30px_rgba(0,0,0,0.55)] md:block lg:absolute lg:bottom-0 lg:left-[37%] lg:right-10 lg:top-[11vh] lg:m-0 lg:h-auto">
+          <div data-scrub className="will-change-transform">
+            <Pic id={long} alt={`${p.name} website`} sizes="(min-width: 1024px) 62vw, 92vw" />
+          </div>
+        </div>
+        <div className="relative mx-auto mt-10 h-[124vw] w-[74%] overflow-hidden rounded-t-[36px] border-[7px] border-b-0 border-ink bg-ink shadow-[0_0_0_1px_rgba(255,255,255,0.28),0_30px_70px_-20px_rgba(0,0,0,0.6)] md:hidden lg:absolute lg:-bottom-[5vh] lg:left-[31.5%] lg:m-0 lg:block lg:h-[clamp(320px,52vh,520px)] lg:w-[clamp(168px,14.5vw,250px)] lg:rounded-[34px]">
+          <div data-scrub className="overflow-hidden rounded-t-[29px] will-change-transform">
+            <Pic id={tall} alt={`${p.name} website on a phone`} sizes="(min-width: 1024px) 15vw, 74vw" />
+          </div>
+        </div>
+      </div>
+    </article>
   )
 }
 
-// Three projects, each laid out to suit its own pictures.
 export default function Websites() {
   return (
-    <section id="work" className="pt-20 md:pt-32">
-      <Container>
-        <Title>Websites</Title>
-
-        <article className="mt-8 md:mt-10">
-          <PicRow
-            groups={[
-              [chihao.rows[0][0][0]],
-              [{ ...chihao.rows[0][1][0] }],
-            ]}
-            className="[&>div:nth-child(2)]:hidden md:[&>div:nth-child(2)]:flex"
-          />
-          <div className="mt-6 grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <About p={chihao} />
-            </div>
-          </div>
-        </article>
-
-        <article className="mt-16 grid gap-6 md:mt-28 lg:grid-cols-12 lg:items-end">
-          <div className="order-2 lg:order-1 lg:col-span-4">
-            <About p={brick} />
-          </div>
-          <div className="order-1 lg:order-2 lg:col-span-8">
-            <Pic {...brick.rows[0][1][0]} sizes="(min-width: 1024px) 64vw, 96vw" />
-          </div>
-        </article>
-
-        <article className="mt-16 grid gap-6 md:mt-28 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <Pic {...virtue.rows[0][0][0]} sizes="(min-width: 1024px) 48vw, 96vw" />
-          </div>
-          <div className="lg:col-span-5">
-            <About p={virtue} />
-          </div>
-        </article>
-
-        <p className="mt-12 text-[17px] md:mt-16">
-          <TextLink to="/work">More screens from each site, and three practice sites you can click around</TextLink>
-        </p>
-      </Container>
+    <section id="work" aria-labelledby="websites-title">
+      <h2 id="websites-title" className="sr-only">
+        Websites we’ve built
+      </h2>
+      <div>
+        {live.map((p, i) => (
+          <Panel key={p.name} p={p} last={i === live.length - 1} />
+        ))}
+      </div>
     </section>
   )
 }

@@ -19,7 +19,8 @@ src/
     home/            homepage sections: Hero, Websites, Print, Prices, Working, Questions
     Pic.tsx          every picture of our work, and PicRow (a row of pictures at equal height)
     ui.tsx           Container, Title, Split, Btn, TextLink, QA
-    PageHeader.tsx   breadcrumbs, title and intro on inner pages
+    PageHeader.tsx   dark header on inner pages, with pictures across its lower edge
+    GuideTiles.tsx   guides as blocks (GuideList.tsx is the plain list)
     Nav.tsx          top bar and mobile menu
     Footer.tsx       contact section with the form, then the footer
   data/
@@ -41,6 +42,7 @@ public/brand/        logo files and app icon
 
 1. Save it as WebP at up to four widths (480, 960, 1600, 2400) in `public/images/work/`, named `<id>-<width>.webp`.
    Capture websites at 1440 wide and 2x, phones at 390 wide and 2x.
+   Whole-page captures (`<id>-long` for desktop, `<id>-tall` for phone) scroll inside the home page panels.
 2. Add its original size and the widths to `src/data/images.json`.
 3. Use the id in `projects.ts`, `designItems.ts` or a page.
 
@@ -48,8 +50,9 @@ If a client's website goes offline, remove its `url` in `projects.ts` and add a 
 
 ## Style
 
-- Type: Archivo for everything, headings slightly wide (`font-stretch: 108%`) to match the logo
-- Colour: white, ink `#111111`, and logo blue `#2450F0` for links and the contact section
-- Square corners, no shadows, no fade-ins, no device frames. The colour comes from the work.
+- Type: Geist, the same as the logo and the Instagram posts. Headings are large, semibold and tightly spaced.
+- Colour: black `#0B0B0D`, white and logo blue `#2450F0`, plus one colour per client (`color` in `projects.ts`)
+- Rounded corners, full-width blocks of colour, pictures large and overlapping
+- Movement: work drifts upwards in the hero, and client sites scroll inside their panels (`src/lib/useScrub.ts`). Text doesn't fade in.
 - Pictures are always real work. No stock photos.
 - Copy is plain and specific: no slogans, no em dashes.

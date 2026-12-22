@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Logo from './Logo'
 import { lockScroll } from '../lib/scroll'
@@ -14,6 +14,11 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
+  // Every page starts with a dark header, so the bar is clear at the top. It
+  // slides away while scrolling down and comes back, solid, on the way up.
+  const [solid, setSolid] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const last = useRef(0)
   const { pathname, hash } = useLocation()
 
   useEffect(() => setOpen(false), [pathname, hash])
@@ -24,35 +29,53 @@ export default function Nav() {
     return () => lockScroll(false)
   }, [open])
 
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY
+      setSolid(y > 80)
+      if (Math.abs(y - last.current) > 6) {
+        setHidden(y > 160 && y > last.current)
+        last.current = y
+      }
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   const isActive = (to: string) => (to.startsWith('/#') ? pathname === '/' && hash === to.slice(1) : pathname.startsWith(to))
 
   return (
     // A zero-height sticky rail rather than position: fixed. Recent iOS
     // Safari can paint a fixed top bar below where it hit-tests, which made
     // the menu button unresponsive once scrolled; sticky stays in sync.
-    <div className="sticky top-0 z-[300] h-0">
-      <header className="bg-white">
-        <div className="mx-auto flex h-16 max-w-site items-center justify-between px-5 md:h-[72px] md:px-8">
-          <Link to="/" aria-label="UPWRD Studio home" className="-my-2 py-2 text-ink">
-            <Logo className="w-[104px] md:w-[116px]" />
+    <div className="sticky top-0 z-[300] h-0 text-white">
+      <header
+        className={`relative z-10 transition-[transform,background-color] duration-500 ease-out-expo focus-within:translate-y-0 ${solid || open ? 'bg-ink' : ''} ${
+          hidden && !open ? '-translate-y-full' : ''
+        }`}
+      >
+        <div className="mx-auto flex h-[68px] max-w-site items-center justify-between px-5 md:h-[84px] md:px-10">
+          <Link to="/" aria-label="UPWRD Studio home" className="-my-2 py-2">
+            <Logo className="w-[112px] md:w-[132px]" />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-7 text-[16px] lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-8 text-[17px] font-medium tracking-[-0.01em] lg:flex">
             {links.map((l) => {
               const active = isActive(l.to)
               return (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  aria-current={active ? 'page' : undefined}
-                  className={`decoration-1 underline-offset-[6px] hover:text-accent ${active ? 'underline' : ''}`}
-                >
+                <Link key={l.to} to={l.to} aria-current={active ? 'page' : undefined} className={`transition-opacity hover:opacity-100 ${active ? '' : 'opacity-75'}`}>
                   {l.label}
                 </Link>
               )
             })}
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="ml-5 font-medium text-accent hover:text-ink">
-              WhatsApp {CONTACT.whatsappDisplay}
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-2 inline-flex h-12 items-center rounded-full bg-white px-6 text-ink transition-colors duration-300 hover:bg-accent hover:text-white"
+            >
+              WhatsApp us
             </a>
           </nav>
 
@@ -60,7 +83,7 @@ export default function Nav() {
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            className="-mr-3 h-11 touch-manipulation px-3 text-[17px] font-medium lg:hidden"
+            className="h-11 touch-manipulation rounded-full bg-white px-5 text-[16px] font-medium text-ink lg:hidden"
           >
             {open ? 'Close' : 'Menu'}
           </button>
@@ -68,17 +91,17 @@ export default function Nav() {
       </header>
 
       {open && (
-        <div className="menu-sheet absolute inset-x-0 top-16 overflow-y-auto bg-white px-5 pb-10 pt-4 md:top-[72px] md:px-8 lg:hidden">
+        <div className="menu-sheet absolute inset-x-0 top-0 flex flex-col overflow-y-auto bg-ink px-5 pb-10 pt-[100px] md:px-10 lg:hidden">
           <nav aria-label="Mobile" className="flex flex-col">
             {[{ to: '/', label: 'Home' }, ...links, { to: '/#enquire', label: 'Contact' }].map((l) => (
-              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-2.5 text-[30px] font-medium leading-tight tracking-[-0.015em] [font-stretch:108%]">
+              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-1.5 text-[46px] font-semibold leading-[1.05] tracking-[-0.05em]">
                 {l.label}
               </Link>
             ))}
           </nav>
-          <div className="mt-8 space-y-2 text-[18px]">
+          <div className="mt-10 space-y-1.5 text-[18px] text-white/80">
             <p>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-medium text-accent">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
                 WhatsApp {CONTACT.whatsappDisplay}
               </a>
             </p>

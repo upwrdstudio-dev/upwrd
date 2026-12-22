@@ -1,7 +1,7 @@
 import SEO from '../components/SEO'
 import PageHeader from '../components/PageHeader'
 import { PicRow } from '../components/Pic'
-import { Container, Split, Btn, TextLink } from '../components/ui'
+import { Split, Btn, TextLink } from '../components/ui'
 import { CONTACT, SITE_URL, whatsappLink } from '../data/site'
 
 // Facts here also appear in llms.txt and the home page structured data, so
@@ -23,7 +23,7 @@ const jsonLd = {
   },
 }
 
-const prose = 'max-w-[36em] space-y-5 text-pretty text-[18px] leading-[1.65] text-ink/85 lg:pt-1.5'
+const prose = 'max-w-[30em] space-y-6 text-pretty text-[20px] leading-[1.55] tracking-[-0.01em] md:text-[24px] lg:pt-2'
 
 export default function AboutPage() {
   return (
@@ -33,23 +33,22 @@ export default function AboutPage() {
         crumbs={[{ to: '/', label: 'Home' }, { label: 'About' }]}
         title="UPWRD is a small web design studio in Kuala Lumpur"
         intro="We started in 2025. We design and build websites, and the packaging, posters and social media posts that go with them, for businesses in KL, Selangor and the rest of Malaysia."
+        pictures={
+          <PicRow
+            eager
+            groups={[
+              [
+                { id: 'ecofoya-sofa', alt: 'Sofa promotion for Eco Foya' },
+                { id: 'chihao-tall', alt: 'Chi Hao website on a phone', ratio: 0.5 },
+                { id: 'ascobeaut-poster', alt: 'Product poster for Asco Beaut', ratio: 0.62 },
+              ],
+              [{ id: 'brick-menu', alt: 'Menu and live music sections on The Brick website' }],
+            ]}
+          />
+        }
       />
 
-      <Container>
-        <PicRow
-          eager
-          groups={[
-            [
-              { id: 'pigking-packaging', alt: 'PigKing blind box packaging' },
-              { id: 'ecofoya-sofa', alt: 'Sofa promotion for Eco Foya' },
-              { id: 'chihao-phone', alt: 'Chi Hao website on a phone', ratio: 0.46 },
-            ],
-            [{ id: 'brick-menu', alt: 'Menu and live music sections on The Brick website' }],
-          ]}
-        />
-      </Container>
-
-      <div className="space-y-16 py-16 md:space-y-28 md:py-28">
+      <div className="space-y-20 py-20 md:space-y-36 md:py-36">
         <Split title="Why we started">
           <div className={prose}>
             <p>
@@ -85,7 +84,7 @@ export default function AboutPage() {
               <TextLink to="/guides/wordpress-vs-wix-vs-custom">WordPress, Wix and custom sites</TextLink> explains when each one makes
               sense.
             </p>
-            <div className="flex flex-wrap items-center gap-x-7 gap-y-4 pt-3 text-[17px]">
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-4 pt-4 text-[18px]">
               <Btn to={whatsappLink("Hi UPWRD! I'd like to chat about a website for my business.")}>WhatsApp us</Btn>
               <TextLink to="/work">See our work</TextLink>
             </div>

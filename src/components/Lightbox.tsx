@@ -34,7 +34,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
 
   if (!item) return null
 
-  const btn = 'h-11 px-3 text-[17px] font-medium hover:text-accent'
+  const btn = 'h-11 px-3 text-[17px] font-medium transition-opacity hover:opacity-70'
   return (
     <dialog
       ref={ref}
@@ -49,7 +49,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
         if (Math.abs(dx) > SWIPE) go(dx < 0 ? 1 : -1)
       }}
       aria-label={item.title}
-      className="m-0 h-[100dvh] max-h-none w-screen max-w-none bg-white p-0 text-ink"
+      className="m-0 h-[100dvh] max-h-none w-screen max-w-none bg-ink p-0 text-white"
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between px-2 py-2 md:px-5">
@@ -66,7 +66,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
           </button>
         </div>
         <div className="grid min-h-0 flex-1 place-items-center px-5" onClick={(e) => e.target === e.currentTarget && onClose()}>
-          <div className="w-full" style={{ maxWidth: `min(92vw, calc((100dvh - 140px) * ${ratioOf(item.id).toFixed(3)}))` }}>
+          <div className="w-full overflow-hidden rounded-lg md:rounded-xl" style={{ maxWidth: `min(92vw, calc((100dvh - 140px) * ${ratioOf(item.id).toFixed(3)}))` }}>
             <Pic key={item.id} id={item.id} alt={item.title} sizes="92vw" eager />
           </div>
         </div>

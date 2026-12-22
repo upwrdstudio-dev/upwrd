@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import { useParams } from 'react-router-dom'
 import SEO from '../components/SEO'
 import PageHeader from '../components/PageHeader'
-import GuideList from '../components/GuideList'
+import GuideTiles from '../components/GuideTiles'
 import { PicRow, type RowItem } from '../components/Pic'
 import { Container, Split, Title, Btn, TextLink, QA, nb } from '../components/ui'
 import NotFoundPage from './NotFoundPage'
@@ -86,26 +86,22 @@ export default function ServicePage() {
     <>
       <SEO path={`/services/${page.slug}`} jsonLd={jsonLd(page)} />
 
-      <PageHeader crumbs={[{ to: '/', label: 'Home' }, { to: '/#pricing', label: 'Services' }, { label: page.label }]} title={page.heading} intro={page.intro}>
-        <Btn to={whatsappLink(page.whatsapp)}>WhatsApp us</Btn>
+      <PageHeader crumbs={[{ to: '/', label: 'Home' }, { to: '/#pricing', label: 'Services' }, { label: page.label }]} title={page.heading} intro={page.intro} pictures={pictures[page.slug] && <PicRow eager groups={pictures[page.slug]} />}>
+        <Btn to={whatsappLink(page.whatsapp)} tone="blue">
+          WhatsApp us
+        </Btn>
         <span>
           {page.price.label}, <span className="font-medium">{page.price.value}</span>
         </span>
       </PageHeader>
 
-      {pictures[page.slug] && (
-        <Container>
-          <PicRow eager groups={pictures[page.slug]} />
-        </Container>
-      )}
-
-      <div className="space-y-16 py-16 md:space-y-28 md:py-28">
+      <div className="space-y-20 py-20 md:space-y-36 md:py-36">
         <Split title={page.includesTitle}>
-          <dl className="border-t border-ink">
+          <dl className="border-t border-ink/15">
             {page.includes.map((item) => (
-              <div key={item.title} className="grid gap-x-6 gap-y-1 border-b border-ink/15 py-4 md:grid-cols-8 md:py-5">
-                <dt className="text-[18px] font-medium leading-snug md:col-span-3">{item.title}</dt>
-                <dd className="max-w-[34em] text-[17px] leading-relaxed text-ink/80 md:col-span-5">{nb(item.body)}</dd>
+              <div key={item.title} className="grid gap-x-6 gap-y-2 border-b border-ink/15 py-6 md:grid-cols-2 md:py-8">
+                <dt className="text-[24px] font-semibold leading-[1.1] tracking-[-0.03em] md:text-[30px]">{item.title}</dt>
+                <dd className="max-w-[34em] text-[18px] leading-relaxed text-ink/75">{nb(item.body)}</dd>
               </div>
             ))}
           </dl>
@@ -113,7 +109,7 @@ export default function ServicePage() {
 
         {page.details && (
           <Split title={page.details.heading}>
-            <div className="max-w-[36em] space-y-5 text-pretty text-[18px] leading-[1.65] text-ink/85 lg:pt-1.5">
+            <div className="max-w-[30em] space-y-6 text-pretty text-[20px] leading-[1.55] tracking-[-0.01em] md:text-[24px] lg:pt-2">
               {page.details.body.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -121,29 +117,37 @@ export default function ServicePage() {
           </Split>
         )}
 
-        <Split title="Price">
-          <div className="max-w-[36em] lg:pt-1.5">
-            <p className="text-[26px] font-medium leading-snug tracking-[-0.012em] [font-stretch:108%] md:text-[32px]">
-              {page.price.label}, {page.price.value}
-            </p>
-            <p className="mt-2 text-[17px] text-ink/70">{nb(page.price.note)}</p>
-            <p className="mt-5 text-[18px] leading-[1.65] text-ink/85">
-              Message us on WhatsApp and we’ll look at what you have now and tell you what we’d do. If you want to go ahead, you get a
-              fixed quote, half to start and half when it’s finished, with three rounds of revisions included.{' '}
-              <TextLink to="/#pricing">All prices</TextLink>
-            </p>
+        <section className="mx-auto max-w-[1760px] px-3 md:px-5">
+          <div className="rounded-[24px] bg-accent px-5 py-12 text-white md:rounded-[40px] md:px-10 md:py-20 lg:grid lg:grid-cols-12 lg:items-end lg:gap-6 lg:px-14">
+            <div className="lg:col-span-7">
+              <h2 className="text-[20px] font-medium md:text-[24px]">{page.price.label}</h2>
+              <p className="mt-3 text-[clamp(46px,13vw,72px)] font-semibold leading-[0.95] tracking-[-0.055em] lg:text-[clamp(72px,7.6vw,132px)]">{nb(page.price.value)}</p>
+              <p className="mt-5 max-w-[30em] text-[18px] text-white/85">{nb(page.price.note)}</p>
+            </div>
+            <div className="mt-10 lg:col-span-5 lg:mt-0">
+              <p className="max-w-[32em] text-[18px] leading-relaxed text-white/90">
+                Message us on WhatsApp and we’ll look at what you have now and tell you what we’d do. If you want to go ahead, you get a
+                fixed quote, half to start and half when it’s finished, with three rounds of revisions included.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+                <Btn to={whatsappLink(page.whatsapp)} tone="white" className="hover:!bg-ink">
+                  WhatsApp us
+                </Btn>
+                <TextLink to="/#pricing">All prices</TextLink>
+              </div>
+            </div>
           </div>
-        </Split>
+        </section>
 
         <Split title="Questions">
-          <QA items={page.faqs} />
+          <QA items={page.faqs} name="faq" />
         </Split>
 
-        <Container className="grid gap-14 lg:grid-cols-12 lg:gap-6">
-          <Title className="lg:col-span-4">Read more</Title>
-          <div className="lg:col-span-8">
-            {related.length > 0 && <GuideList guides={related} />}
-            <p className="mt-6 max-w-[40em] text-[17px] leading-relaxed text-ink/80">
+        <Container>
+          <Title>Read more</Title>
+          <div className="mt-10 md:mt-14">
+            {related.length > 0 && <GuideTiles guides={related} />}
+            <p className="mt-10 max-w-[40em] text-[18px] leading-relaxed text-ink/80">
               We also do{' '}
               {others.map((o, i) => (
                 <Fragment key={o.slug}>

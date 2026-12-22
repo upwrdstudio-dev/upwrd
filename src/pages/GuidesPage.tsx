@@ -1,6 +1,6 @@
 import SEO from '../components/SEO'
 import PageHeader from '../components/PageHeader'
-import GuideList from '../components/GuideList'
+import GuideTiles from '../components/GuideTiles'
 import { Container } from '../components/ui'
 import { guideMeta } from '../data/guideMeta'
 
@@ -13,8 +13,8 @@ export default function GuidesPage() {
         title="Guides for business owners"
         intro="What things cost, which platform to use, how Google Maps works, and when you don’t need a website at all."
       />
-      <Container className="pb-20 md:pb-32">
-        <GuideList guides={guideMeta} full as="h2" />
+      <Container className="py-5 pb-20 md:py-10 md:pb-36">
+        <GuideTiles guides={guideMeta} as="h2" lead />
       </Container>
     </>
   )

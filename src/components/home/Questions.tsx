@@ -1,5 +1,5 @@
-import { Container, Title, TextLink, QA } from '../ui'
-import GuideList from '../GuideList'
+import { Btn, Container, QA, Split, Title } from '../ui'
+import GuideTiles from '../GuideTiles'
 import { faqs } from '../../data/faqs'
 import { guideMeta } from '../../data/guideMeta'
 
@@ -10,26 +10,24 @@ export default function Questions() {
   const list = picks.map((slug) => guideMeta.find((g) => g.slug === slug)).filter((g) => g !== undefined)
 
   return (
-    <section id="faq" className="py-20 md:py-32">
-      <Container className="grid gap-14 lg:grid-cols-12 lg:gap-6">
-        <div className="lg:col-span-8 lg:pr-10">
-          <Title>Questions we get a lot</Title>
-          <div className="mt-8 md:mt-10">
-            <QA items={faqs} />
+    <div className="relative -mt-7 rounded-t-[28px] bg-white lg:-mt-10 lg:rounded-t-[40px]">
+      <Split id="faq" title="Questions we get a lot" className="pt-20 md:pt-32">
+        <QA items={faqs} name="faq" />
+      </Split>
+
+      <section id="guides" className="pb-24 pt-20 md:pb-40 md:pt-36">
+        <Container>
+          <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
+            <Title>Longer answers</Title>
+            <Btn to="/guides" className="self-start md:self-end">
+              All guides
+            </Btn>
           </div>
-        </div>
-        <div id="guides" className="lg:col-span-4">
-          <Title size="md" className="lg:pt-3">
-            Longer answers
-          </Title>
-          <div className="mt-6 md:mt-[42px]">
-            <GuideList guides={list} />
+          <div className="mt-10 md:mt-14">
+            <GuideTiles guides={list} />
           </div>
-          <p className="mt-5 text-[16px]">
-            <TextLink to="/guides">All guides</TextLink>
-          </p>
-        </div>
-      </Container>
-    </section>
+        </Container>
+      </section>
+    </div>
   )
 }

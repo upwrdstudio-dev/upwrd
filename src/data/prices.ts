@@ -28,7 +28,6 @@ export const prices: Price[] = [
     name: 'Social media design',
     to: '/services/social-media-design-malaysia',
     body: '8 posts a month, ready to publish.',
-    time: 'Every month',
     price: 'RM 800 a month',
   },
   {
@@ -40,7 +39,6 @@ export const prices: Price[] = [
   {
     name: 'Care plan',
     body: 'Hosting, SSL, daily backups, security updates and small edits. RM 300 a month if you want edits done first.',
-    time: 'Every month',
     price: 'RM 150 a month',
   },
   {

@@ -12,7 +12,7 @@
 
   body {
     width: 100%;
-    @apply bg-white font-sans text-[17px] text-ink antialiased;
+    @apply bg-white font-sans text-[18px] text-ink antialiased;
   }
 
   section[id] {
@@ -20,9 +20,9 @@
   }
 
   /* UPWRD pages: sections have their own top padding, which already clears
-     the header, so jump links stop just above the heading. */
+     the header. */
   .site section[id] {
-    scroll-margin-top: -3.5rem;
+    scroll-margin-top: -5rem;
   }
 
   ::selection {
@@ -60,6 +60,28 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Home hero: columns of work drifting upwards */
+@keyframes wall {
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+.wall-column {
+  animation: wall linear infinite;
+  will-change: transform;
+}
+.wall-paused .wall-column {
+  animation-play-state: paused;
+}
+
+/* Home: the fan of Mr Pig pouches, which opens a little on hover */
+.pouch {
+  transform: translateY(calc(var(--off) * var(--off) * 5%)) rotate(calc(var(--off) * 7deg));
+}
+.group:hover .pouch {
+  transform: translate(calc(var(--off) * 7%), calc(var(--off) * var(--off) * 5% - 4%)) rotate(calc(var(--off) * 9deg));
 }
 
 /* Ondeh concept: rotating badge text */

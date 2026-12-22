@@ -9,38 +9,51 @@ const pages = [
   { to: '/services/professional-services-website-design', label: 'professional firms' },
 ]
 
+const row = 'grid gap-x-6 gap-y-2 px-5 py-7 md:px-10 md:py-8 lg:grid-cols-12 lg:items-center'
+
 export default function Prices() {
   return (
-    <section id="pricing" className="pt-20 md:pt-32">
+    <section id="pricing" className="relative rounded-t-[28px] bg-ink pb-24 pt-20 text-white md:pb-40 md:pt-32 lg:rounded-t-[40px]">
       <Container>
-        <div id="services" className="grid gap-4 lg:grid-cols-12 lg:gap-6">
-          <Title className="lg:col-span-4">Prices</Title>
-          <p className="max-w-[36em] text-pretty text-[17px] leading-relaxed text-ink/80 lg:col-span-8 lg:pt-2">
+        <div id="services" className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <Title size="xl">Prices</Title>
+          <p className="max-w-[27em] text-pretty text-[18px] leading-relaxed text-white/70 md:text-[20px]">
             You get a fixed quote before anything starts. Half to begin, half when it’s finished, with three rounds of revisions
             included.
           </p>
         </div>
+      </Container>
 
-        <ul className="mt-8 border-t border-ink md:mt-10">
-          {prices.map((p) => (
-            <li key={p.name} className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-1.5 border-b border-ink/15 py-5 md:grid-cols-12 md:py-6">
-              <h3 className="text-[19px] font-medium leading-snug tracking-[-0.01em] md:col-span-3 lg:col-span-4 lg:text-[22px]">
-                {p.to ? (
-                  <Link to={p.to} className="underline decoration-ink/25 decoration-1 underline-offset-[5px] transition-colors hover:text-accent hover:decoration-accent">
-                    {p.name}
-                  </Link>
-                ) : (
-                  p.name
-                )}
-              </h3>
-              <p className="whitespace-nowrap text-right text-[17px] font-medium md:order-last md:col-span-3 lg:col-span-2 lg:pt-0.5 lg:text-[18px]">{p.price}</p>
-              <p className="col-span-2 max-w-[32em] text-[16px] leading-relaxed text-ink/75 md:col-span-4 lg:pt-0.5">{nb(p.body)}</p>
-              <p className="col-span-2 text-[16px] text-ink/65 lg:pt-0.5">{p.time}</p>
+      <ul className="mx-auto mt-12 max-w-site border-t border-white/15 md:mt-20">
+        {prices.map((p) => {
+          const cells = (
+            <>
+              <h3 className="text-[32px] font-semibold leading-[1.02] tracking-[-0.045em] md:text-[44px] lg:col-span-5 lg:text-[clamp(40px,3.5vw,60px)]">{p.name}</h3>
+              <div className="max-w-[32em] text-[17px] leading-relaxed text-white/70 transition-colors group-hover:text-white lg:col-span-4">
+                <p>{nb(p.body)}</p>
+              </div>
+              <div className="mt-2 lg:col-span-3 lg:mt-0 lg:text-right">
+                <p className="text-[24px] font-medium leading-tight tracking-[-0.03em] md:text-[30px]">{nb(p.price)}</p>
+                {p.time && <p className="mt-1 text-[16px] text-white/60 transition-colors group-hover:text-white">{p.time}</p>}
+              </div>
+            </>
+          )
+          return (
+            <li key={p.name} className="border-b border-white/15">
+              {p.to ? (
+                <Link to={p.to} className={`group transition-colors duration-300 hover:bg-accent ${row}`}>
+                  {cells}
+                </Link>
+              ) : (
+                <div className={row}>{cells}</div>
+              )}
             </li>
-          ))}
-        </ul>
+          )
+        })}
+      </ul>
 
-        <p className="mt-6 max-w-[44em] text-[16px] leading-relaxed text-ink/75">
+      <Container className="mt-10 md:mt-14">
+        <p className="max-w-[40em] text-[18px] leading-relaxed text-white/70">
           Already have a website? See <TextLink to="/services/website-redesign-malaysia">redesigns</TextLink>. There’s also more on
           websites for{' '}
           {pages.map((s, i) => (

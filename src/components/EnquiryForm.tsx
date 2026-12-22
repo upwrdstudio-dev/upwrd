@@ -4,9 +4,9 @@ import { whatsappLink } from '../data/site'
 const needs = ['A new website', 'Redesign my website', 'Online store', 'Design / social media', 'Not sure yet']
 
 const field =
-  'w-full border-b border-white/60 bg-transparent pb-2.5 pt-1 text-[18px] text-white placeholder:text-white/60 outline-none transition-colors focus:border-white focus:shadow-[0_1px_0_0_#fff] focus-visible:outline-none'
+  'w-full border-b border-white/35 bg-transparent pb-3.5 pt-2 text-[21px] tracking-[-0.01em] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white focus:shadow-[0_1px_0_0_#fff] focus-visible:outline-none'
 
-const label = 'block text-[15px] text-white/90'
+const label = 'block text-[16px] text-white/70'
 
 // "Free website check" form. There's no backend: submitting composes a
 // WhatsApp message with the details and opens it, because owners reply on
@@ -73,8 +73,8 @@ export default function EnquiryForm() {
               type="button"
               onClick={() => setNeed(n)}
               aria-pressed={need === n}
-              className={`border px-3.5 py-2 text-[15px] transition-colors ${
-                need === n ? 'border-white bg-white text-accent' : 'border-white/60 text-white hover:border-white'
+              className={`rounded-full border px-4 py-2.5 text-[16px] transition-colors ${
+                need === n ? 'border-white bg-white text-ink' : 'border-white/35 text-white hover:border-white'
               }`}
             >
               {n}
@@ -98,11 +98,11 @@ export default function EnquiryForm() {
 
       <button
         type="submit"
-        className="mt-9 inline-flex h-[52px] items-center justify-center bg-white px-7 text-[17px] font-medium text-ink transition-colors hover:bg-ink hover:text-white"
+        className="mt-10 inline-flex h-16 w-full items-center justify-center rounded-full bg-accent px-8 text-[19px] font-medium tracking-[-0.01em] text-white transition-colors duration-300 hover:bg-white hover:text-ink"
       >
         Send on WhatsApp
       </button>
-      <p className="mt-3 text-[15px] text-white/90">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
+      <p className="mt-4 text-[16px] leading-relaxed text-white/65">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
     </form>
   )
 }

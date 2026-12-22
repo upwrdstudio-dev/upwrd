@@ -26,14 +26,14 @@ export default function DesignPage() {
           </>
         }
       >
-        <div className="flex flex-wrap gap-x-6 gap-y-2" role="group" aria-label="Show">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Show">
           {filters.map((f) => (
             <button
               key={f}
               type="button"
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
-              className={`h-10 decoration-1 underline-offset-[6px] hover:text-accent ${filter === f ? 'font-medium underline' : 'text-ink/70'}`}
+              className={`h-11 rounded-full border px-5 text-[16px] font-medium transition-colors duration-300 ${filter === f ? 'border-white bg-white text-ink' : 'border-white/35 hover:border-white'}`}
             >
               {f}
             </button>
@@ -41,10 +41,10 @@ export default function DesignPage() {
         </div>
       </PageHeader>
 
-      <Container className="pb-20 md:pb-32">
+      <Container className="pb-20 pt-5 md:pb-36 md:pt-10">
         {/* Rows of equal height: each picture grows with its own proportions,
             up to --cap times the base height --h. */}
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 md:gap-5">
           {items.map((item, i) => {
             const r = ratioOf(item.id)
             return (
@@ -53,10 +53,10 @@ export default function DesignPage() {
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-label={`View larger: ${item.title}`}
-                className="block bg-mist transition-opacity [--cap:1.9] [--h:180px] hover:opacity-90 sm:[--cap:1.4] sm:[--h:260px] lg:[--h:400px]"
+                className="block overflow-hidden rounded-xl bg-mist transition-opacity duration-300 md:rounded-2xl [--cap:1.9] [--h:180px] hover:opacity-85 sm:[--cap:1.4] sm:[--h:260px] lg:[--cap:1.8] lg:[--h:400px]"
                 style={{ flex: `${r * 100} 1 calc(var(--h) * ${r.toFixed(3)})`, maxWidth: `min(100%, calc(var(--h) * var(--cap) * ${r.toFixed(3)}))`, aspectRatio: r }}
               >
-                <Pic id={item.id} alt={item.title} sizes={`(min-width: 1024px) ${Math.round(r * 460)}px, (min-width: 640px) ${Math.round(r * 320)}px, ${Math.min(96, Math.round(r * 70))}vw`} />
+                <Pic id={item.id} alt={item.title} sizes={`(min-width: 1024px) ${Math.round(r * 640)}px, (min-width: 640px) ${Math.round(r * 320)}px, ${Math.min(96, Math.round(r * 70))}vw`} />
               </button>
             )
           })}

@@ -48,7 +48,7 @@ export type RowItem = {
   ratio?: number
 }
 
-const GAP = 12
+const GAP = 20
 
 /**
  * A row of pictures in their own proportions, all the same height. Pass groups
@@ -60,17 +60,17 @@ export function PicRow({ groups, eager, className = '' }: { groups: RowItem[][];
   const total = groups.reduce((n, g) => n + sum(g), 0)
 
   return (
-    <div className={`flex flex-col gap-3 md:flex-row ${className}`}>
+    <div className={`flex flex-col gap-3 md:flex-row md:gap-5 ${className}`}>
       {groups.map((g) => (
         <div
           key={g[0].id}
-          className="flex min-w-0 gap-3 md:[flex:var(--grow)_1_var(--basis)]"
+          className="flex min-w-0 gap-3 md:gap-5 md:[flex:var(--grow)_1_var(--basis)]"
           style={{ '--grow': sum(g) * 100, '--basis': `${GAP * (g.length - 1)}px` } as React.CSSProperties}
         >
           {g.map((item) => {
             const share = (n: number) => `${Math.ceil((r(item) / n) * 96)}vw`
             const pic = (
-              <span className="block overflow-hidden bg-mist" style={{ aspectRatio: r(item) }}>
+              <span className="block overflow-hidden rounded-xl bg-mist md:rounded-2xl" style={{ aspectRatio: r(item) }}>
                 <Pic
                   id={item.id}
                   alt={item.alt}
@@ -83,7 +83,7 @@ export function PicRow({ groups, eager, className = '' }: { groups: RowItem[][];
             return (
               <figure key={item.id} className="min-w-0" style={{ flex: `${r(item) * 100} 1 0%` }}>
                 {item.to ? <PicLink to={item.to}>{pic}</PicLink> : pic}
-                {item.caption && <figcaption className="mt-2 text-[14px] leading-snug text-ink/70">{item.caption}</figcaption>}
+                {item.caption && <figcaption className="mt-3 text-[16px] leading-snug opacity-70">{item.caption}</figcaption>}
               </figure>
             )
           })}
@@ -94,7 +94,7 @@ export function PicRow({ groups, eager, className = '' }: { groups: RowItem[][];
 }
 
 function PicLink({ to, children }: { to: string; children: React.ReactNode }) {
-  const cls = 'block transition-opacity hover:opacity-90'
+  const cls = 'block transition-opacity duration-300 hover:opacity-85'
   return to.startsWith('/') ? (
     <Link to={to} className={cls}>
       {children}

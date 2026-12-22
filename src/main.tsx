@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route, matchPath } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import Layout from './Layout'
 // Self-hosted fonts: no render-blocking request to Google Fonts.
-import '@fontsource-variable/archivo/wdth.css'
+import '@fontsource-variable/geist/wght.css'
 import './index.css'
 
 type Loader = () => Promise<{ default: React.ComponentType }>

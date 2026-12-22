@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion'
-import { EASE_OUT } from '../lib/motion'
 import { LOCKUP_WIDTH, WORDMARK_PATH } from './logoPaths'
 
 // The mark: a heavy "U" whose right arm is missing a block — that block has

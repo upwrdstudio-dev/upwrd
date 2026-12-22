@@ -5,22 +5,24 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#111111',
+        ink: '#0B0B0D',
+        // The off-white used on the Instagram posts.
+        paper: '#F2F2EE',
         // Placeholder behind pictures while they load.
-        mist: '#EDEDED',
-        // Logo blue: links and the contact section.
+        mist: '#E4E4E0',
+        // Logo blue.
         accent: '#2450F0',
       },
       fontFamily: {
-        // Archivo is close to the logo's lettering. Chinese falls back to the
-        // device's own font.
-        sans: ['"Archivo Variable"', 'Archivo', '"PingFang SC"', '"Microsoft YaHei"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        // Geist is what the logo's wordmark and the Instagram posts are set in.
+        // Chinese falls back to the device's own font.
+        sans: ['"Geist Variable"', 'Geist', '"PingFang SC"', '"Microsoft YaHei"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
       },
       transitionTimingFunction: {
         'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       maxWidth: {
-        site: '1560px',
+        site: '1680px',
       },
     },
   },
