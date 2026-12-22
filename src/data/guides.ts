@@ -55,11 +55,11 @@ export const guides: Guide[] = [
         blocks: [
           {
             list: [
-              'Number of pages — every extra page means more design, writing and testing.',
-              'Custom design vs a template — a template is cheaper; a design made for your brand costs more but looks and converts better.',
-              'Features — online payments, bookings, multiple languages, member areas or calculators all add work.',
-              'Content — whether you supply the text and photos, or the designer writes and sources them.',
-              'Who builds it — freelancers and small studios are usually cheaper than agencies, which carry more overheads.',
+              'Number of pages: every extra page means more design, writing and testing.',
+              'Custom design vs a template: a template is cheaper; a design made for your brand costs more but looks and converts better.',
+              'Features: online payments, bookings, multiple languages, member areas or calculators all add work.',
+              'Content: whether you supply the text and photos, or the designer writes and sources them.',
+              'Who builds it: freelancers and small studios are usually cheaper than agencies, which carry more overheads.',
             ],
           },
         ],
@@ -70,11 +70,11 @@ export const guides: Guide[] = [
           { p: 'Many cheap quotes leave out costs you’ll pay anyway. Before you agree to anything, ask whether the price includes:' },
           {
             list: [
-              'Domain name — usually around RM50–150 a year for a .com or .my ([which to choose](/guides/com-vs-my-vs-com-my-domain)).',
-              'Hosting — the server your site runs on, paid monthly or yearly.',
-              'Copywriting and photos — writing good copy takes time; some quotes assume you’ll provide it.',
-              'Maintenance — security updates, backups and small edits after launch.',
-              'Revisions — how many rounds of changes are included before extra charges apply.',
+              'Domain name: usually around RM50–150 a year for a .com or .my ([which to choose](/guides/com-vs-my-vs-com-my-domain)).',
+              'Hosting: the server your site runs on, paid monthly or yearly.',
+              'Copywriting and photos: writing good copy takes time; some quotes assume you’ll provide it.',
+              'Maintenance: security updates, backups and small edits after launch.',
+              'Revisions: how many rounds of changes are included before extra charges apply.',
             ],
           },
         ],
@@ -84,10 +84,10 @@ export const guides: Guide[] = [
         blocks: [
           {
             list: [
-              'You won’t own the domain or the website — always make sure the domain is registered in your name.',
-              'No clear scope — a single number with no list of pages or features usually leads to surprise bills.',
-              'Very low prices with no portfolio — a website is something you’ll live with for years.',
-              'No mention of mobile — most visitors will see your site on a phone.',
+              'You won’t own the domain or the website: always make sure the domain is registered in your name.',
+              'No clear scope: a single number with no list of pages or features usually leads to surprise bills.',
+              'Very low prices with no portfolio: a website is something you’ll live with for years.',
+              'No mention of mobile: most visitors will see your site on a phone.',
             ],
           },
         ],
@@ -108,7 +108,7 @@ export const guides: Guide[] = [
       },
       {
         q: 'Do I need to pay every month for a website?',
-        a: 'You’ll always pay for a domain (yearly) and hosting (monthly or yearly). A monthly care plan is optional — it covers updates, backups and small edits so you don’t have to.',
+        a: 'You’ll always pay for a domain (yearly) and hosting (monthly or yearly). A monthly care plan is optional. It covers updates, backups and small edits so you don’t have to.',
       },
       {
         q: 'How long does it take to build a website?',
@@ -120,28 +120,28 @@ export const guides: Guide[] = [
       { label: 'Website design in Kuala Lumpur', to: '/services/website-design-kuala-lumpur' },
     ],
     sources: [
-      { label: 'Rebrand — web design pricing for Malaysian SMEs', url: 'https://www.rebrand.com.my/web-design-pricing-malaysia-smes/' },
-      { label: 'Walk Production — Malaysia web design price', url: 'https://www.walkproduction.com/blog/malaysia-web-design-price/' },
-      { label: 'Ulement — website cost in Malaysia (2026)', url: 'https://ulement.com/how-much-does-a-wordpress-website-cost-in-malaysia/' },
-      { label: 'Jumix Design — website maintenance cost (2026)', url: 'https://jumixdesign.com/website-maintenance-cost-malaysia-2026/' },
+      { label: 'Rebrand: web design pricing for Malaysian SMEs', url: 'https://www.rebrand.com.my/web-design-pricing-malaysia-smes/' },
+      { label: 'Walk Production: Malaysia web design price', url: 'https://www.walkproduction.com/blog/malaysia-web-design-price/' },
+      { label: 'Ulement: website cost in Malaysia (2026)', url: 'https://ulement.com/how-much-does-a-wordpress-website-cost-in-malaysia/' },
+      { label: 'Jumix Design: website maintenance cost (2026)', url: 'https://jumixdesign.com/website-maintenance-cost-malaysia-2026/' },
     ],
   },
   {
     ...meta('does-my-business-need-a-website'),
     answer:
-      'For most small businesses, yes. When people hear about you — from a friend, on Instagram or on Google Maps — they search your name before they visit, call or book. A website is the one place online you fully control, it helps you show up on Google, and it makes a new business look established. Social media alone works as a start, but it shouldn’t be your only home online.',
+      'For most small businesses, yes. When people hear about you (from a friend, on Instagram or on Google Maps) they search your name before they visit, call or book. A website is the one place online you fully control, it helps you show up on Google, and it makes a new business look established. Social media alone works as a start, but it shouldn’t be your only home online.',
     sections: [
       {
         heading: '6 reasons a small business needs a website',
         blocks: [
           {
             list: [
-              'Customers Google you first — if nothing comes up, they often choose a competitor who does.',
-              'Instant credibility — a proper site tells people you’re real and established, even if you opened last month.',
-              'Show up on Google Maps and search — a website linked to your Google Business Profile strengthens your local listing.',
-              'You own it — social platforms change their rules and reach; your website and domain stay yours.',
-              'Works 24/7 — menu, prices, hours, location and booking available any time, so you answer fewer repeat questions.',
-              'More enquiries — clear call, WhatsApp, booking and directions buttons turn interest into customers.',
+              'Customers Google you first: if nothing comes up, they often choose a competitor who does.',
+              'Instant credibility: a proper site tells people you’re real and established, even if you opened last month.',
+              'Show up on Google Maps and search: a website linked to your Google Business Profile strengthens your local listing.',
+              'You own it: social platforms change their rules and reach; your website and domain stay yours.',
+              'Works 24/7: menu, prices, hours, location and booking available any time, so you answer fewer repeat questions.',
+              'More enquiries: clear call, WhatsApp, booking and directions buttons turn interest into customers.',
             ],
           },
         ],
@@ -150,7 +150,7 @@ export const guides: Guide[] = [
         heading: 'Isn’t Instagram or Facebook enough?',
         blocks: [
           {
-            p: 'Social media is excellent for being discovered and staying in touch. But it isn’t built to answer the practical questions customers have before they buy — and you don’t control it. Posts get buried, reach drops, and accounts can be restricted. Many businesses start on social media and add a simple website once they want to look more professional and be found on Google.',
+            p: 'Social media is excellent for being discovered and staying in touch. But it isn’t built to answer the practical questions customers have before they buy, and you don’t control it. Posts get buried, reach drops, and accounts can be restricted. Many businesses start on social media and add a simple website once they want to look more professional and be found on Google.',
           },
           { p: 'The best setup is both: social media to attract people, and a website to convince them.' },
         ],
@@ -160,7 +160,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             list: [
-              'Looks great on a phone — that’s where most visitors will see it.',
+              'Looks great on a phone: that’s where most visitors will see it.',
               'Says clearly what you do, where you are and how to reach you, right at the top.',
               'Your services, menu or prices, with real photos.',
               'One-tap ways to contact you: WhatsApp, call, booking or directions.',
@@ -174,7 +174,7 @@ export const guides: Guide[] = [
         heading: 'Start small',
         blocks: [
           {
-            p: 'You don’t need a big website to start. A single, well-made landing page with your key information and contact buttons is often enough for a new business — you can grow it into a full website later. Compare the two in [landing page vs full website](/guides/landing-page-vs-website).',
+            p: 'You don’t need a big website to start. A single, well-made landing page with your key information and contact buttons is often enough for a new business, and you can grow it into a full website later. Compare the two in [landing page vs full website](/guides/landing-page-vs-website).',
           },
         ],
       },
@@ -182,7 +182,7 @@ export const guides: Guide[] = [
     faqs: [
       {
         q: 'What’s the cheapest way to get a professional website?',
-        a: 'A one-page landing page is usually the most affordable starting point. It covers what customers need — who you are, what you offer, where you are and how to contact you — and can be expanded later.',
+        a: 'A one-page landing page is usually the most affordable starting point. It covers what customers need: who you are, what you offer, where you are and how to contact you. You can add to it later.',
       },
       {
         q: 'Will a website help me show up on Google Maps?',
@@ -190,11 +190,11 @@ export const guides: Guide[] = [
       },
       {
         q: 'Can I update the website myself?',
-        a: 'Yes — most small-business sites can be built on a system you can edit yourself, like WordPress.',
+        a: 'Yes, most small-business sites can be built on a system you can edit yourself, like WordPress.',
       },
     ],
     related: [
-      { label: 'Landing Page — RM1,500', to: '/#pricing' },
+      { label: 'Landing Page, RM1,500', to: '/#pricing' },
       { label: 'Websites for restaurants & cafés', to: '/services/restaurant-website-design' },
     ],
   },
@@ -211,7 +211,7 @@ export const guides: Guide[] = [
               head: ['', 'WordPress', 'Wix', 'Custom code'],
               rows: [
                 ['Edit it yourself', 'Yes', 'Yes, very easy', 'Usually needs a developer'],
-                ['Who owns it', 'You — move it to any host', 'Stays on Wix', 'You — host it anywhere'],
+                ['Who owns it', 'You, and you can move it to any host', 'Stays on Wix', 'You, and you can host it anywhere'],
                 ['Ongoing cost', 'Hosting + domain', 'Wix subscription', 'Hosting (often low) + domain'],
                 ['Design freedom', 'High', 'Medium (within Wix)', 'Unlimited'],
                 ['Speed', 'Good when built well', 'Okay', 'Excellent'],
@@ -242,7 +242,7 @@ export const guides: Guide[] = [
         heading: 'Custom-coded',
         blocks: [
           {
-            p: 'A custom-coded site is built from scratch for your business. It can look like anything, load very fast and be cheap to host. The downside is that changing content usually needs a developer, so it suits sites that don’t change often — landing pages, campaign pages or a showcase for a premium brand.',
+            p: 'A custom-coded site is built from scratch for your business. It can look like anything, load very fast and be cheap to host. The downside is that changing content usually needs a developer, so it suits sites that don’t change often: landing pages, campaign pages or a showcase for a premium brand.',
           },
         ],
       },
@@ -266,7 +266,7 @@ export const guides: Guide[] = [
     faqs: [
       {
         q: 'Can I move my Wix website to WordPress later?',
-        a: 'Not directly — Wix sites can’t be exported to another platform, so moving means rebuilding the site in WordPress (your domain can be moved).',
+        a: 'Not directly. Wix sites can’t be exported to another platform, so moving means rebuilding the site in WordPress (your domain can be moved).',
       },
       {
         q: 'Is WordPress secure?',
@@ -285,14 +285,14 @@ export const guides: Guide[] = [
   {
     ...meta('google-business-profile-malaysia'),
     answer:
-      'Create a free Google Business Profile at business.google.com: add your business name, category, location or service area, phone number and website, then verify that you run the business. Google chooses which verification options you get — usually a video, a live video call, a phone or SMS code, or email — and reviews take up to 5 business days. If customers don’t come to you (for example, you work from home), set it up as a service-area business and hide your address.',
+      'Create a free Google Business Profile at business.google.com: add your business name, category, location or service area, phone number and website, then verify that you run the business. Google chooses which verification options you get, usually a video, a live video call, a phone or SMS code, or email. Reviews take up to 5 business days. If customers don’t come to you (for example, you work from home), set it up as a service-area business and hide your address.',
     sections: [
       {
         heading: 'What you need before you start',
         blocks: [
           {
             list: [
-              'A Google account — ideally one you’ll keep using for the business, not a staff member’s personal account.',
+              'A Google account, ideally one you’ll keep using for the business, not a staff member’s personal account.',
               'Your business name exactly as customers see it on your signage, packaging or social media. Google’s rules don’t allow extra keywords in the name (e.g. “Ali Bakery – Best Cakes KL”), and doing it can get your profile suspended.',
               'A phone number customers can reach, and your opening hours.',
               'Your website, if you have one. A profile that links to a proper website with matching details is easier for Google to trust.',
@@ -307,9 +307,9 @@ export const guides: Guide[] = [
           {
             list: [
               'Go to business.google.com and sign in, then choose to add your business.',
-              'Enter your business name and pick the category that describes your main business as specifically as possible — “Bakery” rather than “Store”.',
+              'Enter your business name and pick the category that describes your main business as specifically as possible: “Bakery” rather than “Store”.',
               'Answer whether customers can visit you at a staffed location. Say yes only if you have a shop, office or studio open to customers during your hours.',
-              'Add your address (if customers visit) and/or the areas you serve — cities, postcodes or regions.',
+              'Add your address (if customers visit) and/or the areas you serve: cities, postcodes or regions.',
               'Add your phone number and website.',
               'Verify your business using one of the options Google offers you (see below).',
               'Once verified, finish your profile: hours, photos, services or menu, and a description.',
@@ -321,10 +321,10 @@ export const guides: Guide[] = [
         heading: 'Working from home? Set up a service-area business',
         blocks: [
           {
-            p: 'You don’t need a shop to be on Google Maps. If you deliver, travel to customers or work online — a home baker who delivers, a mobile hairdresser, a cleaning service, a freelance designer — you can create a service-area business. Google’s rules say that if you don’t have a storefront where you receive customers, you must hide your address. Your profile then shows the areas you serve instead, and you can add up to 20 of them (for example Kuala Lumpur, Petaling Jaya, Subang Jaya).',
+            p: 'You don’t need a shop to be on Google Maps. If you deliver, travel to customers or work online (a home baker who delivers, a mobile hairdresser, a cleaning service, a freelance designer) you can create a service-area business. Google’s rules say that if you don’t have a storefront where you receive customers, you must hide your address. Your profile then shows the areas you serve instead, and you can add up to 20 of them (for example Kuala Lumpur, Petaling Jaya, Subang Jaya).',
           },
           {
-            note: 'Google still asks for your real address during setup to verify you — it just won’t be shown to customers. Virtual offices and addresses you don’t actually operate from aren’t allowed.',
+            note: 'Google still asks for your real address during setup to verify you, but it won’t be shown to customers. Virtual offices and addresses you don’t actually operate from aren’t allowed.',
           },
         ],
       },
@@ -334,11 +334,11 @@ export const guides: Guide[] = [
           { p: 'Verification proves you really run the business. Google decides which methods you’re offered, based on your business type and details, and you need to verify before you can edit your profile or reply to customers. Options include:' },
           {
             list: [
-              'Video recording — a short, continuous video recorded on your phone, usually through Google Maps. New profiles are often asked to verify this way.',
-              'Live video call — a Google support agent checks your business with you over video, during your business hours.',
-              'Phone or SMS — a code sent to your business number.',
-              'Email — a code or link sent to your business email.',
-              'Postcard — a code mailed to your address (offered less often).',
+              'Video recording: a short, continuous video recorded on your phone, usually through Google Maps. New profiles are often asked to verify this way.',
+              'Live video call: a Google support agent checks your business with you over video, during your business hours.',
+              'Phone or SMS: a code sent to your business number.',
+              'Email: a code or link sent to your business email.',
+              'Postcard: a code mailed to your address (offered less often).',
             ],
           },
           {
@@ -352,10 +352,10 @@ export const guides: Guide[] = [
           { p: 'Google says local results are based mainly on relevance, distance and prominence. You can’t change how far people are from you, but you can improve the other two:' },
           {
             list: [
-              'Fill in everything — categories, services or menu, hours, description and attributes. A complete profile matches more searches.',
+              'Fill in everything: categories, services or menu, hours, description and attributes. A complete profile matches more searches.',
               'Add special hours for public holidays like Hari Raya, Chinese New Year and Deepavali, so customers don’t turn up to a closed shop.',
               'Upload real photos regularly. Profiles with up-to-date photos look active and trustworthy.',
-              'Ask happy customers for reviews, and reply to every review — good or bad — politely.',
+              'Ask happy customers for reviews, and reply to every review, good or bad, politely.',
               'Link to your website, and keep your name, phone and address exactly the same on your website, profile and social media.',
               'Post updates and offers from time to time.',
             ],
@@ -366,7 +366,7 @@ export const guides: Guide[] = [
         heading: 'Why your profile needs a website behind it',
         blocks: [
           {
-            p: 'Your profile gets you found; your website is what convinces people. It’s where customers check your full menu or services, prices and photos before they call — and a website with clear, matching business details helps Google understand who you are. Read more in [Does my small business need a website?](/guides/does-my-business-need-a-website), or see [what a small-business website costs in Malaysia](/guides/website-cost-malaysia).',
+            p: 'Your profile gets you found; your website is what convinces people. It’s where customers check your full menu or services, prices and photos before they call. A website with clear, matching business details helps Google understand who you are. Read more in [Does my small business need a website?](/guides/does-my-business-need-a-website), or see [what a small-business website costs in Malaysia](/guides/website-cost-malaysia).',
           },
         ],
       },
@@ -394,10 +394,10 @@ export const guides: Guide[] = [
       { label: 'Our pricing', to: '/#pricing' },
     ],
     sources: [
-      { label: 'Google — Verify your business on Google', url: 'https://support.google.com/business/answer/7107242' },
-      { label: 'Google — Sign up for Business Profile (service areas)', url: 'https://support.google.com/business/answer/10514137' },
-      { label: 'Google — Guidelines for representing your business', url: 'https://support.google.com/business/answer/3038177' },
-      { label: 'Google — Tips to improve your local ranking', url: 'https://support.google.com/business/answer/7091' },
+      { label: 'Google: Verify your business on Google', url: 'https://support.google.com/business/answer/7107242' },
+      { label: 'Google: Sign up for Business Profile (service areas)', url: 'https://support.google.com/business/answer/10514137' },
+      { label: 'Google: Guidelines for representing your business', url: 'https://support.google.com/business/answer/3038177' },
+      { label: 'Google: Tips to improve your local ranking', url: 'https://support.google.com/business/answer/7091' },
     ],
   },
   {
@@ -446,7 +446,7 @@ export const guides: Guide[] = [
           {
             list: [
               'Use your business name, so people can guess it.',
-              'Keep it short and easy to say out loud — you’ll be spelling it over the phone.',
+              'Keep it short and easy to say out loud, you’ll be spelling it over the phone.',
               'Avoid hyphens, numbers and unusual spellings that people will get wrong.',
               'Check that the matching Instagram, Facebook or TikTok handle is free.',
               'Make sure it isn’t someone else’s brand name.',
@@ -458,7 +458,7 @@ export const guides: Guide[] = [
         heading: 'Register it in your own name',
         blocks: [
           {
-            p: 'This is the most important part. Your domain should be registered under your name or your business’s name, with a login you control — not your designer’s or a former staff member’s. If someone else holds it, they control your website and email, and getting it back can be difficult. At UPWRD, the client’s domain is always registered in the client’s name, and you own your website once it’s paid.',
+            p: 'This is the most important part. Your domain should be registered under your name or your business’s name, with a login you control, not your designer’s or a former staff member’s. If someone else holds it, they control your website and email, and getting it back can be difficult. At UPWRD, the client’s domain is always registered in the client’s name, and you own your website once it’s paid.',
           },
         ],
       },
@@ -466,7 +466,7 @@ export const guides: Guide[] = [
         heading: 'What a domain costs',
         blocks: [
           {
-            p: 'Prices depend on the extension and the registrar, but most common domains cost roughly RM50–150 a year. First-year promotional prices are often lower than renewal prices, so check the renewal price too. The domain is only the address — you also need hosting for the website itself (see our [website cost guide](/guides/website-cost-malaysia)).',
+            p: 'Prices depend on the extension and the registrar, but most common domains cost roughly RM50–150 a year. First-year promotional prices are often lower than renewal prices, so check the renewal price too. The domain is only the address. You also need hosting for the website itself (see our [website cost guide](/guides/website-cost-malaysia)).',
           },
         ],
       },
@@ -478,7 +478,7 @@ export const guides: Guide[] = [
       },
       {
         q: 'Does a .my domain help me rank on Google in Malaysia?',
-        a: 'Google uses country domains like .my as a signal that a site is aimed at that country, which can help with local searches. A .com can still rank well in Malaysia — your content, Google Business Profile and reviews matter much more.',
+        a: 'Google uses country domains like .my as a signal that a site is aimed at that country, which can help with local searches. A .com can still rank well in Malaysia. Your content, Google Business Profile and reviews matter much more.',
       },
       {
         q: 'Can I change my domain later?',
@@ -494,10 +494,10 @@ export const guides: Guide[] = [
       { label: 'Our pricing', to: '/#pricing' },
     ],
     sources: [
-      { label: 'MYNIC — Domain FAQ', url: 'https://mynic.my/resources/domains/faq' },
-      { label: 'Shinjiru — supporting documents for .MY domains', url: 'https://www.shinjiru.com.my/blog/supporting-document-requirement-for-my-domain-registration-full-guide/' },
-      { label: 'SSM — .COM.MY domain registration', url: 'https://ssm.com.my/Pages/Domain_Registration.aspx' },
-      { label: 'Google Search Central — managing multi-regional sites', url: 'https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites' },
+      { label: 'MYNIC: Domain FAQ', url: 'https://mynic.my/resources/domains/faq' },
+      { label: 'Shinjiru: supporting documents for .MY domains', url: 'https://www.shinjiru.com.my/blog/supporting-document-requirement-for-my-domain-registration-full-guide/' },
+      { label: 'SSM: .COM.MY domain registration', url: 'https://ssm.com.my/Pages/Domain_Registration.aspx' },
+      { label: 'Google Search Central: managing multi-regional sites', url: 'https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites' },
     ],
   },
   {
@@ -542,7 +542,7 @@ export const guides: Guide[] = [
           {
             list: [
               'You offer several services that each deserve their own explanation.',
-              'You want to show up on Google for different searches — for example each service or each area you serve.',
+              'You want to show up on Google for different searches, for example each service or each area you serve.',
               'Customers need more detail before buying: menus, packages, team, case studies or FAQs.',
               'You want room to grow with new pages, guides or an online store.',
             ],
@@ -555,7 +555,7 @@ export const guides: Guide[] = [
           { p: 'A good landing page answers the questions people have, in the order they have them:' },
           {
             list: [
-              'A headline that says what you do and where — “Custom cakes in Petaling Jaya” beats “Welcome”.',
+              'A headline that says what you do and where: “Custom cakes in Petaling Jaya” beats “Welcome”.',
               'A clear button to WhatsApp, call or book, near the top and again at the bottom.',
               'Your main products or services, with prices or “from” prices if you can.',
               'Real photos of your work, products or space.',
@@ -578,7 +578,7 @@ export const guides: Guide[] = [
     faqs: [
       {
         q: 'Can a landing page rank on Google?',
-        a: 'Yes — especially for your business name and a few closely related searches. To show up for many different searches (each service, each area), you’ll want separate pages, which is where a full website helps.',
+        a: 'Yes, especially for your business name and a few closely related searches. To show up for many different searches (each service, each area), you’ll want separate pages, which is where a full website helps.',
       },
       {
         q: 'Is a landing page the same as a link-in-bio page?',
@@ -609,7 +609,7 @@ export const guides: Guide[] = [
               'Opening hours, including rest days and public holiday hours.',
               'One-tap buttons to WhatsApp, call, reserve or order.',
               'Real photos of your dishes, drinks and space.',
-              'Payment options — cash, cards, DuitNow QR or e-wallets — so no one is caught out.',
+              'Payment options: cash, cards, DuitNow QR or e-wallets, so no one is caught out.',
               'Links to your Instagram, TikTok or Facebook, and your delivery app listings.',
             ],
           },
@@ -619,7 +619,7 @@ export const guides: Guide[] = [
         heading: 'Put your menu on the page, not in a PDF',
         blocks: [
           {
-            p: 'PDF or photo menus are hard to read on a phone — customers have to download, pinch and zoom. A menu written on the page loads faster, can be searched by Google (so someone looking for “nasi lemak near me” can find your dishes), and is easy to update when prices change.',
+            p: 'PDF or photo menus are hard to read on a phone: customers have to download, pinch and zoom. A menu written on the page loads faster, can be searched by Google (so someone looking for “nasi lemak near me” can find your dishes), and is easy to update when prices change.',
           },
         ],
       },
@@ -627,7 +627,7 @@ export const guides: Guide[] = [
         heading: 'Make booking and ordering one tap',
         blocks: [
           {
-            p: 'The easiest setup for most cafés is a WhatsApp button that opens a pre-filled message — “Hi, I’d like to book a table for 4 on Saturday at 7pm.” If you already use a reservation system, link to it directly. Delivery apps are great for reach, but they charge commission on every order, so give regulars a way to order or book with you directly too.',
+            p: 'The easiest setup for most cafés is a WhatsApp button that opens a pre-filled message: “Hi, I’d like to book a table for 4 on Saturday at 7pm.” If you already use a reservation system, link to it directly. Delivery apps are great for reach, but they charge commission on every order, so give regulars a way to order or book with you directly too.',
           },
         ],
       },
@@ -637,9 +637,9 @@ export const guides: Guide[] = [
           {
             list: [
               'Halal status. Only show the halal logo if you hold a valid halal certificate from JAKIM or your state religious authority. “Pork-free” or “no pork, no lard” isn’t the same as halal-certified, so describe it accurately.',
-              'Parking — it’s often the first question people ask.',
-              'Language — a bilingual menu (English with Bahasa Malaysia or Chinese) if that’s what your customers read.',
-              'Dietary info — vegetarian options, spice levels and common allergens.',
+              'Parking: it’s often the first question people ask.',
+              'Language: a bilingual menu (English with Bahasa Malaysia or Chinese) if that’s what your customers read.',
+              'Dietary info: vegetarian options, spice levels and common allergens.',
               'Private events, catering or festive menus, with a way to enquire.',
             ],
           },
@@ -649,7 +649,7 @@ export const guides: Guide[] = [
         heading: 'Keep it in sync with Google',
         blocks: [
           {
-            p: 'Most diners find you on Google Maps first, then tap through to your website. Make sure your name, address, phone number and hours match exactly on both — mismatched details confuse customers and Google. Here’s [how to set up your Google Business Profile](/guides/google-business-profile-malaysia).',
+            p: 'Most diners find you on Google Maps first, then tap through to your website. Make sure your name, address, phone number and hours match exactly on both. Mismatched details confuse customers and Google. Here’s [how to set up your Google Business Profile](/guides/google-business-profile-malaysia).',
           },
         ],
       },
@@ -658,7 +658,7 @@ export const guides: Guide[] = [
         blocks: [
           {
             list: [
-              'Outdated prices or hours — update them whenever they change, especially around festive seasons.',
+              'Outdated prices or hours: update them whenever they change, especially around festive seasons.',
               'Huge, slow-loading photos that make the site crawl on mobile data.',
               'No way to contact you without scrolling to the very bottom.',
               'Relying only on Instagram, where your menu and hours get buried under new posts.',
@@ -761,7 +761,7 @@ export const guides: Guide[] = [
               'Tap it on an iPhone and an Android phone: the chat should open with your message already typed.',
               'Click it on a computer: it should open WhatsApp Web or the desktop app.',
               'Check the whole message arrives. If it stops early, a symbol wasn’t encoded.',
-              'Make sure the number belongs to someone who replies quickly — and set up a greeting and away message in WhatsApp Business for after hours.',
+              'Make sure the number belongs to someone who replies quickly, and set up a greeting and away message in WhatsApp Business for after hours.',
             ],
           },
         ],
@@ -803,8 +803,8 @@ export const guides: Guide[] = [
       { label: 'See WhatsApp pre-orders on a concept site', to: '/concepts/ondeh-bakehouse' },
     ],
     sources: [
-      { label: 'WhatsApp Help Center — How to use click to chat', url: 'https://faq.whatsapp.com/5913398998672934/' },
-      { label: 'WhatsApp Help Center — How to create short links', url: 'https://faq.whatsapp.com/smba/account-and-profile/how-to-create-short-links/' },
+      { label: 'WhatsApp Help Center: How to use click to chat', url: 'https://faq.whatsapp.com/5913398998672934/' },
+      { label: 'WhatsApp Help Center: How to create short links', url: 'https://faq.whatsapp.com/smba/account-and-profile/how-to-create-short-links/' },
     ],
   },
   {
@@ -908,8 +908,8 @@ export const guides: Guide[] = [
       { label: 'See a menu built for phones', to: '/concepts/ondeh-bakehouse' },
     ],
     sources: [
-      { label: 'Google Business Profile Help — About the menu editor', url: 'https://support.google.com/business/answer/9455840' },
-      { label: 'Google Search Central — Local business structured data', url: 'https://developers.google.com/search/docs/appearance/structured-data/local-business' },
+      { label: 'Google Business Profile Help: About the menu editor', url: 'https://support.google.com/business/answer/9455840' },
+      { label: 'Google Search Central: Local business structured data', url: 'https://developers.google.com/search/docs/appearance/structured-data/local-business' },
     ],
   },
   {
@@ -1007,10 +1007,10 @@ export const guides: Guide[] = [
       { label: 'Website design in Kuala Lumpur', to: '/services/website-design-kuala-lumpur' },
     ],
     sources: [
-      { label: 'Google Business Profile Help — Tips to get more reviews', url: 'https://support.google.com/business/answer/3474122' },
-      { label: 'Google Business Profile Help — Create a link or QR code to request reviews', url: 'https://support.google.com/business/answer/16816815' },
-      { label: 'Google Maps — Prohibited & restricted content (fake engagement)', url: 'https://support.google.com/contributionpolicy/answer/7400114' },
-      { label: 'Google Business Profile Help — Tips to improve your local ranking', url: 'https://support.google.com/business/answer/7091' },
+      { label: 'Google Business Profile Help: Tips to get more reviews', url: 'https://support.google.com/business/answer/3474122' },
+      { label: 'Google Business Profile Help: Create a link or QR code to request reviews', url: 'https://support.google.com/business/answer/16816815' },
+      { label: 'Google Maps: Prohibited & restricted content (fake engagement)', url: 'https://support.google.com/contributionpolicy/answer/7400114' },
+      { label: 'Google Business Profile Help: Tips to improve your local ranking', url: 'https://support.google.com/business/answer/7091' },
     ],
   },
   {
@@ -1063,7 +1063,7 @@ export const guides: Guide[] = [
                 ['Hard to contact', 'Add a [WhatsApp button](/guides/whatsapp-button-website)', 'The layout has nowhere sensible to put it'],
                 ['Slow', 'Compress images, remove unused plugins', 'The theme or builder itself is slow'],
                 ['“Not secure”', 'Turn on HTTPS (often free from your host)', 'Your host doesn’t support it'],
-                ['Broken on phones', '—', 'Almost always: the layout needs rebuilding'],
+                ['Broken on phones', 'None', 'Almost always: the layout needs rebuilding'],
               ],
             },
           },
@@ -1114,9 +1114,9 @@ export const guides: Guide[] = [
       { label: 'Get a free website check', to: '/#enquire' },
     ],
     sources: [
-      { label: 'web.dev — Web Vitals', url: 'https://web.dev/articles/vitals' },
-      { label: 'Google Search Central — Mobile-first indexing best practices', url: 'https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing' },
-      { label: 'Google Search Central — Site moves with URL changes', url: 'https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes' },
+      { label: 'web.dev: Web Vitals', url: 'https://web.dev/articles/vitals' },
+      { label: 'Google Search Central: Mobile-first indexing best practices', url: 'https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing' },
+      { label: 'Google Search Central: Site moves with URL changes', url: 'https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes' },
       { label: 'Google PageSpeed Insights', url: 'https://pagespeed.web.dev/' },
     ],
   },

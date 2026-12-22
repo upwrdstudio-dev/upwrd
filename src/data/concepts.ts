@@ -1,40 +1,32 @@
-import type { Project } from './projects'
+import type { PicId } from '../components/Pic'
 
-// Self-initiated concept sites for fictional businesses. They live at
-// /concepts/<slug> and are noindexed; the screenshots are captured from
-// those pages.
-export const concepts: Project[] = [
+export type Concept = { name: string; what: string; desc: string; url: string; cover: PicId; phone: PicId }
+
+// Practice sites for made-up businesses. They live at /concepts/<slug> and are
+// noindexed; the pictures are captured from those pages.
+export const concepts: Concept[] = [
   {
     name: 'Ondeh Bakehouse',
-    category: 'Concept · Café & bakery',
-    desc: 'A Malaysian–French bakehouse: live menu tabs, WhatsApp pre-orders and a warm, editorial feel.',
-    tags: ['Concept', 'F&B', 'Ordering'],
+    what: 'Bakery and café',
+    desc: 'A menu you can flip through, with pre-orders on WhatsApp.',
     url: '/concepts/ondeh-bakehouse',
-    shot: 'ondeh',
-    mobile: true,
-    tint: '#DFE6D6',
-    concept: true,
+    cover: 'ondeh-home',
+    phone: 'ondeh-phone',
   },
   {
     name: 'Halia House',
-    category: 'Concept · Spa & skin studio',
-    desc: 'A calm, image-led spa site with an interactive booking picker and treatment previews.',
-    tags: ['Concept', 'Beauty', 'Booking'],
+    what: 'Spa',
+    desc: 'Treatments, prices and a booking picker.',
     url: '/concepts/halia-house',
-    shot: 'halia',
-    mobile: true,
-    tint: '#ECE1D7',
-    concept: true,
+    cover: 'halia-home',
+    phone: 'halia-phone',
   },
   {
     name: 'Northline Advisory',
-    category: 'Concept · Accounting & tax',
-    desc: 'A trust-first site for an SME accounting firm, with a live SME tax estimator and fixed-fee plans.',
-    tags: ['Concept', 'Professional services', 'Calculator'],
+    what: 'Accounting firm',
+    desc: 'Drag the slider to estimate a small company’s tax.',
     url: '/concepts/northline-advisory',
-    shot: 'northline',
-    mobile: true,
-    tint: '#D8E3DD',
-    concept: true,
+    cover: 'northline-home',
+    phone: 'northline-phone',
   },
 ]

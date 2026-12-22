@@ -1,8 +1,7 @@
-import { useCallback, useEffect } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
 import { lockScroll } from '../lib/scroll'
-import { EASE_OUT } from '../lib/motion'
 import type { DesignItem } from '../data/designItems'
+import { Pic, ratioOf } from './Pic'
 
 type LightboxProps = {
   items: DesignItem[]
@@ -11,118 +10,68 @@ type LightboxProps = {
   onNavigate: (index: number) => void
 }
 
-const SWIPE_THRESHOLD = 60
+const SWIPE = 50
 
-function NavButton({ dir, onClick }: { dir: 'prev' | 'next'; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={(e) => {
-        e.stopPropagation()
-        onClick()
-      }}
-      aria-label={dir === 'prev' ? 'Previous' : 'Next'}
-      className={`absolute top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-white/15 text-white/70 transition-colors hover:border-white/40 hover:text-white md:grid ${
-        dir === 'prev' ? 'left-6' : 'right-6'
-      }`}
-    >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d={dir === 'prev' ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6'} strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </button>
-  )
-}
-
+// Full-screen view of one design. Arrow keys, swipe or the buttons move
+// between pieces; Escape or a click outside closes it.
 export default function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
-  const current = index !== null ? items[index] : null
-
-  const go = useCallback(
-    (step: number) => {
-      if (index === null) return
-      onNavigate((index + step + items.length) % items.length)
-    },
-    [index, items.length, onNavigate],
-  )
-
-  const isOpen = index !== null
+  const ref = useRef<HTMLDialogElement>(null)
+  const startX = useRef(0)
+  const open = index !== null
+  const item = open ? items[index] : null
+  const go = (step: number) => index !== null && onNavigate((index + step + items.length) % items.length)
 
   useEffect(() => {
-    if (!isOpen) return
+    if (!open) return
+    const el = ref.current
+    if (el && !el.open) el.showModal()
     lockScroll(true)
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowRight') go(1)
-      if (e.key === 'ArrowLeft') go(-1)
-    }
-    window.addEventListener('keydown', onKey)
     return () => {
-      window.removeEventListener('keydown', onKey)
       lockScroll(false)
+      el?.close()
     }
-  }, [isOpen, onClose, go])
+  }, [open])
 
+  if (!item) return null
+
+  const btn = 'h-11 px-3 text-[17px] font-medium hover:text-accent'
   return (
-    <AnimatePresence>
-      {current && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[350] flex items-center justify-center bg-ink/95 px-4 py-16 backdrop-blur-md md:px-24"
-          onClick={onClose}
-          role="dialog"
-          aria-modal="true"
-          aria-label={current.title}
-        >
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="absolute right-4 top-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:right-8 md:top-8"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d="M18 6 6 18M6 6l12 12" strokeLinecap="round" />
-            </svg>
+    <dialog
+      ref={ref}
+      onCancel={onClose}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') go(1)
+        if (e.key === 'ArrowLeft') go(-1)
+      }}
+      onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
+      onTouchEnd={(e) => {
+        const dx = e.changedTouches[0].clientX - startX.current
+        if (Math.abs(dx) > SWIPE) go(dx < 0 ? 1 : -1)
+      }}
+      aria-label={item.title}
+      className="m-0 h-[100dvh] max-h-none w-screen max-w-none bg-white p-0 text-ink"
+    >
+      <div className="flex h-full flex-col">
+        <div className="flex items-center justify-between px-2 py-2 md:px-5">
+          <div>
+            <button type="button" className={btn} onClick={() => go(-1)}>
+              Previous
+            </button>
+            <button type="button" className={btn} onClick={() => go(1)}>
+              Next
+            </button>
+          </div>
+          <button type="button" className={btn} onClick={onClose}>
+            Close
           </button>
-
-          <NavButton dir="prev" onClick={() => go(-1)} />
-          <NavButton dir="next" onClick={() => go(1)} />
-
-          <AnimatePresence mode="wait">
-            <motion.figure
-              key={current.image}
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.4, ease: EASE_OUT }}
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.4}
-              onDragEnd={(_, info) => {
-                if (info.offset.x < -SWIPE_THRESHOLD) go(1)
-                else if (info.offset.x > SWIPE_THRESHOLD) go(-1)
-              }}
-              className="flex max-h-full max-w-4xl cursor-grab flex-col items-center active:cursor-grabbing"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <img
-                src={current.image}
-                alt={`${current.category} — ${current.title}`}
-                className="max-h-[72vh] w-auto rounded-xl object-contain shadow-2xl"
-                draggable={false}
-              />
-              <figcaption className="mt-5 flex items-center gap-4 text-sm">
-                <span className="text-[13px] text-white/55">{current.category}</span>
-                <span className="text-white">{current.title}</span>
-                <span className="text-[12px] text-white/50">
-                  {String((index ?? 0) + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
-                </span>
-              </figcaption>
-            </motion.figure>
-          </AnimatePresence>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
+        <div className="grid min-h-0 flex-1 place-items-center px-5" onClick={(e) => e.target === e.currentTarget && onClose()}>
+          <div className="w-full" style={{ maxWidth: `min(92vw, calc((100dvh - 140px) * ${ratioOf(item.id).toFixed(3)}))` }}>
+            <Pic key={item.id} id={item.id} alt={item.title} sizes="92vw" eager />
+          </div>
+        </div>
+        <p className="px-5 py-5 text-[16px] md:px-8">{item.title}</p>
+      </div>
+    </dialog>
   )
 }

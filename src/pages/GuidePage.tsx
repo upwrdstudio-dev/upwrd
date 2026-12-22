@@ -1,9 +1,8 @@
 import { Link, useParams } from 'react-router-dom'
 import SEO from '../components/SEO'
-import Reveal from '../components/Reveal'
 import PageHeader from '../components/PageHeader'
-import GuideCard from '../components/GuideCard'
-import { Container, Btn, Kicker, Title } from '../components/ui'
+import GuideList from '../components/GuideList'
+import { Container, Title, TextLink } from '../components/ui'
 import NotFoundPage from './NotFoundPage'
 import { guides, type Block, type Guide } from '../data/guides'
 import { guideMeta } from '../data/guideMeta'
@@ -12,7 +11,7 @@ import { SITE_URL, whatsappLink } from '../data/site'
 const date = (iso: string) =>
   new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
-const linkClass = 'font-medium text-ink underline decoration-accent/50 decoration-[1.5px] underline-offset-4 transition-colors hover:decoration-accent'
+const linkClass = 'underline decoration-ink/30 decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent'
 
 // Turns "[label](/path)" in guide copy into links: internal paths use the
 // router, full URLs open in a new tab.
@@ -36,46 +35,45 @@ function rich(text: string) {
 }
 
 function BlockView({ block }: { block: Block }) {
-  if ('p' in block) return <p className="text-[17px] leading-[1.8] text-ink/75">{rich(block.p)}</p>
-  if ('note' in block) return <p className="break-words rounded-[14px] bg-stone px-5 py-4 text-[15px] leading-relaxed text-ink/65">{rich(block.note)}</p>
+  if ('p' in block) return <p>{rich(block.p)}</p>
+  if ('note' in block) return <p className="break-words text-[16px] leading-relaxed text-ink/70">{rich(block.note)}</p>
   if ('list' in block)
     return (
-      <ul className="space-y-3 text-[17px] leading-[1.75] text-ink/75">
+      <ul className="list-disc space-y-2.5 pl-5 marker:text-ink/50">
         {block.list.map((item) => (
-          <li key={item} className="flex gap-3">
-            <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-ink/40" />
-            <span>{rich(item)}</span>
+          <li key={item} className="pl-1">
+            {rich(item)}
           </li>
         ))}
       </ul>
     )
   return (
     <div>
-    <p className="mb-2 text-xs text-ink/50 md:hidden">Swipe to see all columns →</p>
-    <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
-      <table className="w-full min-w-[540px] border-collapse text-left text-[15px]">
-        <thead>
-          <tr className="bg-ink text-white">
-            {block.table.head.map((h, i) => (
-              <th key={i} className="px-4 py-3 font-medium first:rounded-l-lg last:rounded-r-lg">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {block.table.rows.map((row) => (
-            <tr key={row[0]} className="border-b border-ink/10">
-              {row.map((cell, i) => (
-                <td key={i} className={`px-4 py-3 align-top ${i === 0 ? 'font-medium' : 'text-ink/75'}`}>
-                  {rich(cell)}
-                </td>
+      <p className="mb-2 text-[15px] text-ink/65 md:hidden">Swipe the table to see every column.</p>
+      <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
+        <table className="w-full min-w-[540px] border-collapse text-left text-[16px] leading-snug">
+          <thead>
+            <tr className="border-b border-ink">
+              {block.table.head.map((h, i) => (
+                <th key={i} className="py-3 pr-5 align-bottom font-semibold">
+                  {h}
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {block.table.rows.map((row) => (
+              <tr key={row[0]} className="border-b border-ink/15">
+                {row.map((cell, i) => (
+                  <td key={i} className={`py-3 pr-5 align-top ${i === 0 ? 'font-medium' : ''}`}>
+                    {rich(cell)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }
@@ -94,7 +92,7 @@ function jsonLd(g: Guide) {
         mainEntityOfPage: url,
         datePublished: g.published,
         dateModified: g.updated,
-        image: `${SITE_URL}/brand/upwrd-og.png`,
+        image: `${SITE_URL}/og/upwrd.jpg`,
         author: org,
         publisher: org,
       },
@@ -118,12 +116,13 @@ function jsonLd(g: Guide) {
   }
 }
 
+const h2 = 'text-[24px] font-medium leading-tight tracking-[-0.012em] [font-stretch:108%] md:text-[30px]'
 
 export default function GuidePage() {
   const { slug } = useParams()
   const guide = guides.find((g) => g.slug === slug)
   if (!guide) return <NotFoundPage />
-  const others = guideMeta.filter((g) => g.slug !== guide.slug).slice(0, 3)
+  const others = guideMeta.filter((g) => g.slug !== guide.slug).slice(0, 4)
 
   return (
     <article>
@@ -133,22 +132,19 @@ export default function GuidePage() {
         size="lg"
         crumbs={[{ to: '/', label: 'Home' }, { to: '/guides', label: 'Guides' }, { label: guide.label }]}
         title={guide.title}
-        intro={`By UPWRD Studio · Updated ${date(guide.updated)} · ${guide.readMins} min read`}
+        intro={guide.answer}
       />
 
-      <Container className="grid gap-14 border-t border-ink/10 pb-24 pt-12 md:pb-36 md:pt-16 lg:grid-cols-12">
-        <div className="min-w-0 lg:col-span-8">
-          <Reveal y={16}>
-            <div className="rounded-[22px] bg-stone px-6 py-7 md:px-9 md:py-9">
-              <Kicker>Short answer</Kicker>
-              <p className="mt-4 break-words text-[18px] leading-[1.7] text-ink md:text-[20px]">{guide.answer}</p>
-            </div>
-          </Reveal>
+      <Container className="grid gap-12 pb-20 md:pb-32 lg:grid-cols-12 lg:gap-6">
+        <div className="min-w-0 text-[18px] leading-[1.7] text-ink/90 lg:col-span-7">
+          <p className="border-t border-ink pt-4 text-[15px] text-ink/65">
+            UPWRD Studio, updated {date(guide.updated)}. {guide.readMins} minute read.
+          </p>
 
           {guide.sections.map((s) => (
-            <section key={s.heading} className="mt-12">
-              <h2 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.03em] md:text-[32px]">{s.heading}</h2>
-              <div className="mt-5 space-y-5">
+            <section key={s.heading} className="mt-10 md:mt-12">
+              <h2 className={h2}>{s.heading}</h2>
+              <div className="mt-4 space-y-5">
                 {s.blocks.map((b, i) => (
                   <BlockView key={i} block={b} />
                 ))}
@@ -156,25 +152,25 @@ export default function GuidePage() {
             </section>
           ))}
 
-          <section className="mt-14">
-            <h2 className="font-display text-[26px] font-semibold leading-tight tracking-[-0.03em] md:text-[32px]">Frequently asked questions</h2>
-            <dl className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+          <section className="mt-12 md:mt-14">
+            <h2 className={h2}>Other questions</h2>
+            <dl className="mt-5 space-y-6">
               {guide.faqs.map((f) => (
-                <div key={f.q} className="py-5">
-                  <dt className="text-[17px] font-medium">{f.q}</dt>
-                  <dd className="mt-2 text-[16px] leading-[1.75] text-ink/65">{rich(f.a)}</dd>
+                <div key={f.q}>
+                  <dt className="font-semibold leading-snug">{f.q}</dt>
+                  <dd className="mt-1.5">{rich(f.a)}</dd>
                 </div>
               ))}
             </dl>
           </section>
 
           {guide.sources && (
-            <section className="mt-12">
-              <h2 className="text-[15px] font-medium text-ink/50">Sources</h2>
-              <ul className="mt-3 space-y-1.5 text-sm">
+            <section className="mt-12 text-[16px] leading-relaxed">
+              <h2 className="font-semibold">Sources</h2>
+              <ul className="mt-2 space-y-1">
                 {guide.sources.map((s) => (
                   <li key={s.url}>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="break-words text-ink/70 underline decoration-ink/20 underline-offset-4 hover:text-ink">
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className={`break-words ${linkClass}`}>
                       {s.label}
                     </a>
                   </li>
@@ -184,40 +180,30 @@ export default function GuidePage() {
           )}
         </div>
 
-        <aside className="lg:col-span-4">
-          <div className="rounded-[22px] bg-ink text-white lg:sticky lg:top-28">
-            <div className="p-7 md:p-8">
-              <p className="text-[15px] text-white/50">Need a hand?</p>
-              <p className="mt-3 font-display text-[22px] font-semibold leading-snug tracking-[-0.02em]">Get a free check of your website or Instagram: honest advice, no obligation.</p>
-              <Btn to={whatsappLink(`Hi UPWRD! I read your guide "${guide.label}" and have a question.`)} variant="light" className="mt-7 w-full">
-                Ask on WhatsApp
-              </Btn>
-              {guide.related.length > 0 && (
-                <ul className="mt-7 space-y-2.5 border-t border-white/10 pt-6 text-[15px]">
-                  {guide.related.map((r) => (
-                    <li key={r.to}>
-                      <Link to={r.to} className="text-white/75 underline decoration-white/25 underline-offset-4 hover:text-white">
-                        {r.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+        <aside className="lg:col-span-4 lg:col-start-9">
+          <div className="border-t border-ink pt-4 text-[17px] leading-relaxed">
+            <p>
+              Not sure how this applies to your business? <TextLink to={whatsappLink(`Hi UPWRD! I read your guide "${guide.label}" and have a question.`)}>Ask us on WhatsApp</TextLink>. We’ll also look at
+              your website or Instagram for free.
+            </p>
+            {guide.related.length > 0 && (
+              <ul className="mt-6 space-y-2">
+                {guide.related.map((r) => (
+                  <li key={r.to}>
+                    <TextLink to={r.to}>{r.label}</TextLink>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <Title size="md" className="mt-14">
+            More guides
+          </Title>
+          <div className="mt-5">
+            <GuideList guides={others} />
           </div>
         </aside>
       </Container>
-
-      <section className="bg-stone py-24 md:py-32">
-        <Container>
-          <Title>More guides.</Title>
-          <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-3">
-            {others.map((g) => (
-              <GuideCard key={g.slug} guide={g} />
-            ))}
-          </div>
-        </Container>
-      </section>
     </article>
   )
 }

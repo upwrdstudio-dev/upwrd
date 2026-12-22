@@ -9,43 +9,11 @@ import { LOCKUP_WIDTH, WORDMARK_PATH } from './logoPaths'
 export const MARK_U = 'M7 14h10v15a7 7 0 0 0 14 0V24h10v5a17 17 0 0 1-34 0Z'
 export const MARK_BLOCK = { x: 31, y: 4, size: 10 }
 
-type LogoMarkProps = {
-  className?: string
-  blockClassName?: string
-  intro?: boolean
-  delay?: number
-}
-
-export function LogoMark({
-  className,
-  blockClassName = 'text-accent',
-  intro = false,
-  delay = 0,
-}: LogoMarkProps) {
+export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <motion.g
-        style={{ transformOrigin: '24px 46px', transformBox: 'view-box' }}
-        initial={intro ? { scaleY: 0 } : false}
-        animate={{ scaleY: 1 }}
-        transition={{ duration: 0.8, delay, ease: EASE_OUT }}
-      >
-        <path d={MARK_U} fill="currentColor" />
-      </motion.g>
-      <motion.g
-        initial={intro ? { y: 20, opacity: 0 } : false}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 14, delay: delay + 0.55 }}
-      >
-        <rect
-          x={MARK_BLOCK.x}
-          y={MARK_BLOCK.y}
-          width={MARK_BLOCK.size}
-          height={MARK_BLOCK.size}
-          fill="currentColor"
-          className={`mark-block ${blockClassName}`}
-        />
-      </motion.g>
+      <path d={MARK_U} fill="currentColor" />
+      <rect x={MARK_BLOCK.x} y={MARK_BLOCK.y} width={MARK_BLOCK.size} height={MARK_BLOCK.size} className="fill-accent" />
     </svg>
   )
 }

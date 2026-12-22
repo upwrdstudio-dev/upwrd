@@ -1,12 +1,11 @@
 import SEO from '../components/SEO'
 import Hero from '../components/home/Hero'
-import Work from '../components/home/Work'
-import Services from '../components/home/Services'
-import DesignWork from '../components/home/DesignWork'
-import Approach from '../components/home/Approach'
-import Pricing from '../components/home/Pricing'
-import FAQ, { faqs } from '../components/home/FAQ'
-import HomeGuides from '../components/home/HomeGuides'
+import Websites from '../components/home/Websites'
+import Print from '../components/home/Print'
+import Prices from '../components/home/Prices'
+import Working from '../components/home/Working'
+import Questions from '../components/home/Questions'
+import { faqs } from '../data/faqs'
 import { CONTACT, SITE_URL } from '../data/site'
 import { servicePages } from '../data/servicePages'
 
@@ -28,10 +27,10 @@ const jsonLd = {
       name: 'UPWRD Studio',
       alternateName: 'UPWRD',
       description:
-        'UPWRD Studio designs and builds websites and social media design for Malaysian small businesses — made to work together.',
+        'UPWRD Studio designs and builds websites, packaging, posters and social media posts for Malaysian businesses.',
       url: SITE_URL,
       logo: `${SITE_URL}/brand/upwrd-app-icon.png`,
-      image: `${SITE_URL}/brand/upwrd-og.png`,
+      image: `${SITE_URL}/og/upwrd.jpg`,
       email: CONTACT.email,
       telephone: `+${CONTACT.whatsapp}`,
       priceRange: 'RM 150 – RM 6,500+',
@@ -66,13 +65,11 @@ export default function HomePage() {
     <>
       <SEO path="/" jsonLd={jsonLd} />
       <Hero />
-      <Work />
-      <Services />
-      <DesignWork />
-      <Approach />
-      <Pricing />
-      <FAQ />
-      <HomeGuides />
+      <Websites />
+      <Print />
+      <Prices />
+      <Working />
+      <Questions />
     </>
   )
 }

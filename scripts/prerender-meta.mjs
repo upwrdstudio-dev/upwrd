@@ -81,7 +81,7 @@ writeFileSync(
   render('/404', {
     title: 'Page not found | UPWRD Studio',
     description: "This page doesn't exist or has moved.",
-    image: '/brand/upwrd-og.png',
+    image: '/og/upwrd.jpg',
     noindex: true,
   }),
 )

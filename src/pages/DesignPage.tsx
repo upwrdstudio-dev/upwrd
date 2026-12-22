@@ -2,73 +2,68 @@ import { useState } from 'react'
 import SEO from '../components/SEO'
 import PageHeader from '../components/PageHeader'
 import Lightbox from '../components/Lightbox'
-import { Container } from '../components/ui'
-import { designItems, shuffle } from '../data/designItems'
-import { thumb } from '../lib/images'
+import { Pic, ratioOf } from '../components/Pic'
+import { Container, TextLink } from '../components/ui'
+import { designItems } from '../data/designItems'
 
-const categories = ['All', ...Array.from(new Set(designItems.map((i) => i.category)))]
+const filters = ['Everything', 'Packaging', 'Posters', 'Banners'] as const
 
 export default function DesignPage() {
-  const [active, setActive] = useState('All')
-  const [items] = useState(() => shuffle(designItems))
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
-
-  const filtered = active === 'All' ? items : items.filter((i) => i.category === active)
+  const [filter, setFilter] = useState<(typeof filters)[number]>('Everything')
+  const [index, setIndex] = useState<number | null>(null)
+  const items = filter === 'Everything' ? designItems : designItems.filter((i) => i.kind === filter)
 
   return (
     <>
       <SEO path="/design" />
       <PageHeader
         crumbs={[{ to: '/', label: 'Home' }, { label: 'Design' }]}
-        title="Design for social, print and packaging."
-        intro="Social media campaigns, posters, packaging and menus for F&B, beauty and furniture brands, designed to match their websites."
-      />
+        title="Packaging, posters and banners"
+        intro={
+          <>
+            For food brands, furniture shops, a cabinet maker and a beauty brand. Single designs{' '}
+            <TextLink to="/#pricing">start at RM 150</TextLink>, or RM 800 a month for 8 social media posts.
+          </>
+        }
+      >
+        <div className="flex flex-wrap gap-x-6 gap-y-2" role="group" aria-label="Show">
+          {filters.map((f) => (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={filter === f}
+              onClick={() => setFilter(f)}
+              className={`h-10 decoration-1 underline-offset-[6px] hover:text-accent ${filter === f ? 'font-medium underline' : 'text-ink/70'}`}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+      </PageHeader>
 
-      <section className="pb-24 md:pb-36">
-        <Container>
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter by category">
-            {categories.map((c) => (
+      <Container className="pb-20 md:pb-32">
+        {/* Rows of equal height: each picture grows with its own proportions,
+            up to --cap times the base height --h. */}
+        <div className="flex flex-wrap gap-3">
+          {items.map((item, i) => {
+            const r = ratioOf(item.id)
+            return (
               <button
-                key={c}
+                key={item.id}
                 type="button"
-                role="tab"
-                aria-selected={active === c}
-                onClick={() => setActive(c)}
-                className={`h-10 rounded-full border px-4 text-[14px] font-medium transition-colors ${
-                  active === c ? 'border-ink bg-ink text-white' : 'border-ink/15 text-ink/60 hover:border-ink/40 hover:text-ink'
-                }`}
+                onClick={() => setIndex(i)}
+                aria-label={`View larger: ${item.title}`}
+                className="block bg-mist transition-opacity [--cap:1.9] [--h:180px] hover:opacity-90 sm:[--cap:1.4] sm:[--h:260px] lg:[--h:400px]"
+                style={{ flex: `${r * 100} 1 calc(var(--h) * ${r.toFixed(3)})`, maxWidth: `min(100%, calc(var(--h) * var(--cap) * ${r.toFixed(3)}))`, aspectRatio: r }}
               >
-                {c}
+                <Pic id={item.id} alt={item.title} sizes={`(min-width: 1024px) ${Math.round(r * 460)}px, (min-width: 640px) ${Math.round(r * 320)}px, ${Math.min(96, Math.round(r * 70))}vw`} />
               </button>
-            ))}
-          </div>
+            )
+          })}
+        </div>
+      </Container>
 
-          <div className="mt-10 columns-2 gap-3 md:columns-3 md:gap-4">
-            {filtered.map((item) => (
-              <button
-                key={item.image}
-                type="button"
-                onClick={() => setLightboxIndex(items.indexOf(item))}
-                className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-[14px] bg-stone text-left md:mb-4 md:rounded-[18px]"
-              >
-                <img
-                  loading="lazy"
-                  src={thumb(item.image, 720)}
-                  decoding="async"
-                  alt={`${item.category}: ${item.title}`}
-                  className="block h-auto w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-x-3 bottom-3 translate-y-2 rounded-xl bg-white/90 px-4 py-3 opacity-0 backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  <span className="block text-[14px] font-medium text-ink">{item.title}</span>
-                  <span className="block text-[13px] text-ink/55">{item.category}</span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <Lightbox items={items} index={lightboxIndex} onClose={() => setLightboxIndex(null)} onNavigate={setLightboxIndex} />
+      <Lightbox items={items} index={index} onClose={() => setIndex(null)} onNavigate={setIndex} />
     </>
   )
 }

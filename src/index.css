@@ -12,22 +12,27 @@
 
   body {
     width: 100%;
-    @apply bg-white font-sans text-[16px] text-ink antialiased;
+    @apply bg-white font-sans text-[17px] text-ink antialiased;
   }
 
   section[id] {
     scroll-margin-top: 5rem;
   }
 
+  /* UPWRD pages: sections have their own top padding, which already clears
+     the header, so jump links stop just above the heading. */
+  .site section[id] {
+    scroll-margin-top: -3.5rem;
+  }
+
   ::selection {
-    background-color: #0c0c0d;
+    background-color: #2450f0;
     color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid #2b5bff;
+    outline: 2px solid currentColor;
     outline-offset: 3px;
-    border-radius: 4px;
   }
 
   img {

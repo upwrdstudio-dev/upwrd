@@ -1,69 +1,95 @@
 import React, { Suspense, lazy } from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, matchPath } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import Layout from './Layout'
 // Self-hosted fonts: no render-blocking request to Google Fonts.
-import '@fontsource-variable/inter'
-import '@fontsource-variable/inter-tight'
+import '@fontsource-variable/archivo/wdth.css'
 import './index.css'
 
-const loadHome = () => import('./pages/HomePage')
-const loadWork = () => import('./pages/WorkPage')
-const loadDesign = () => import('./pages/DesignPage')
-const loadService = () => import('./pages/ServicePage')
-const loadAbout = () => import('./pages/AboutPage')
+type Loader = () => Promise<{ default: React.ComponentType }>
 
-const HomePage = lazy(loadHome)
-const WorkPage = lazy(loadWork)
-const DesignPage = lazy(loadDesign)
-const ServicePage = lazy(loadService)
-const AboutPage = lazy(loadAbout)
-const GuidesPage = lazy(() => import('./pages/GuidesPage'))
-const GuidePage = lazy(() => import('./pages/GuidePage'))
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+// The first page's code is loaded before React starts (see the end of this
+// file), so the prerendered page is swapped straight for the live one with no
+// blank frame in between. Every other page loads when it's needed.
+const ready = new Map<Loader, React.ComponentType>()
+const page = (load: Loader) => {
+  const Lazy = lazy(load)
+  return function Page() {
+    const Component = ready.get(load) ?? Lazy
+    return <Component />
+  }
+}
 
+const loadHome: Loader = () => import('./pages/HomePage')
+const loadWork: Loader = () => import('./pages/WorkPage')
+const loadDesign: Loader = () => import('./pages/DesignPage')
+const loadService: Loader = () => import('./pages/ServicePage')
+const loadAbout: Loader = () => import('./pages/AboutPage')
+const loadGuides: Loader = () => import('./pages/GuidesPage')
+const loadGuide: Loader = () => import('./pages/GuidePage')
+const loadNotFound: Loader = () => import('./pages/NotFoundPage')
 // Concept sites render outside the UPWRD layout, so each looks like a
 // standalone client website.
-const OndehBakehouse = lazy(() => import('./concepts/OndehBakehouse'))
-const HaliaHouse = lazy(() => import('./concepts/HaliaHouse'))
-const NorthlineAdvisory = lazy(() => import('./concepts/NorthlineAdvisory'))
-const concept = (Page: React.ComponentType) => (
-  <Suspense fallback={<div className="min-h-screen bg-[#F4F2EC]" />}>
-    <Page />
-  </Suspense>
-)
+const loadOndeh: Loader = () => import('./concepts/OndehBakehouse')
+const loadHalia: Loader = () => import('./concepts/HaliaHouse')
+const loadNorthline: Loader = () => import('./concepts/NorthlineAdvisory')
 
-// Warm the other routes once the first page is idle, so navigation is instant.
-const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500))
-idle(() => {
-  loadHome()
-  loadWork()
-  loadDesign()
-  loadService()
-  loadAbout()
+const pages: [string, Loader][] = [
+  ['/', loadHome],
+  ['/work', loadWork],
+  ['/design', loadDesign],
+  ['/services/:slug', loadService],
+  ['/about', loadAbout],
+  ['/guides', loadGuides],
+  ['/guides/:slug', loadGuide],
+  ['*', loadNotFound],
+]
+const concepts: [string, Loader][] = [
+  ['/concepts/ondeh-bakehouse', loadOndeh],
+  ['/concepts/halia-house', loadHalia],
+  ['/concepts/northline-advisory', loadNorthline],
+]
+
+const pageRoutes = pages.map(([path, load]) => {
+  const Page = page(load)
+  return <Route key={path} path={path} element={<Page />} />
+})
+const conceptRoutes = concepts.map(([path, load]) => {
+  const Page = page(load)
+  return (
+    <Route
+      key={path}
+      path={path}
+      element={
+        <Suspense fallback={<div className="min-h-screen bg-[#F4F2EC]" />}>
+          <Page />
+        </Suspense>
+      }
+    />
+  )
 })
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <HelmetProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/work" element={<WorkPage />} />
-            <Route path="/design" element={<DesignPage />} />
-            <Route path="/services/:slug" element={<ServicePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/guides" element={<GuidesPage />} />
-            <Route path="/guides/:slug" element={<GuidePage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
-          <Route path="/concepts/ondeh-bakehouse" element={concept(OndehBakehouse)} />
-          <Route path="/concepts/halia-house" element={concept(HaliaHouse)} />
-          <Route path="/concepts/northline-advisory" element={concept(NorthlineAdvisory)} />
-        </Routes>
-      </BrowserRouter>
-    </HelmetProvider>
-  </React.StrictMode>,
-)
+function start() {
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      <HelmetProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<Layout />}>{pageRoutes}</Route>
+            {conceptRoutes}
+          </Routes>
+        </BrowserRouter>
+      </HelmetProvider>
+    </React.StrictMode>,
+  )
+
+  // Warm the other main pages once the first one is idle, so navigation is instant.
+  const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500))
+  idle(() => [loadHome, loadWork, loadDesign, loadService, loadAbout].forEach((load) => load()))
+}
+
+const [, first] = [...concepts, ...pages].find(([path]) => matchPath(path, window.location.pathname))!
+first()
+  .then((m) => ready.set(first, m.default))
+  .finally(start)

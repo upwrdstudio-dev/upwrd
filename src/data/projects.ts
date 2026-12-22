@@ -1,77 +1,81 @@
-import type { ShotKind } from '../lib/images'
+import type { PicId, RowItem } from '../components/Pic'
 
 export type Project = {
   name: string
-  category: string
+  what: string
   desc: string
-  tags: string[]
-  /** Live site (client work) or concept route. Omitted when there's no public link yet. */
+  /** Live site or concept page. Left out when the site is offline. */
   url?: string
-  /** Screenshot set under /images/shots (see lib/images). */
-  shot: string
-  /** Whether a phone screenshot exists for this site. */
-  mobile: boolean
-  /** Section close-ups shown on the work page. */
-  details?: { kind: ShotKind; alt: string }[]
-  /** Soft background colour for the mockup panel, picked from the site's palette. */
-  tint: string
-  concept?: boolean
+  /** Shown instead of the link. */
+  note?: string
+  /** First screen of the site. */
+  cover: PicId
+  /** Picture rows on the Work page (see PicRow for how groups work). */
+  rows: RowItem[][][]
 }
+
+// The phone captures are long; show roughly one and a half screens of them.
+const PHONE = 0.4
 
 export const projects: Project[] = [
   {
-    name: 'Chi Hao (吃好)',
-    category: 'Chinese restaurant · TTDI',
-    desc: 'A warm, bilingual site built around the restaurant’s own food photography, with the full menu, private dining rooms and WhatsApp reservations.',
-    tags: ['Website', 'Bilingual', 'Reservations'],
+    name: 'Chi Hao 吃好',
+    what: 'Chinese restaurant, TTDI',
+    desc: 'The full à la carte menu is on the site itself, with photos, prices and the dish names in Chinese and English, so nobody has to pinch and zoom a PDF. The private rooms each have their own photo and seat count, and you can reserve one from the page.',
     url: 'https://www.chihao.my/',
-    shot: 'chihao',
-    mobile: true,
-    details: [
-      { kind: 'detail-1', alt: 'Chi Hao website: signature dishes section' },
-      { kind: 'detail-2', alt: 'Chi Hao website: private dining room section' },
+    cover: 'chihao-home',
+    rows: [
+      [
+        [{ id: 'chihao-menu', alt: 'Menu page of the Chi Hao website with photos of roast duck, snapper and black pepper crab' }],
+        [{ id: 'chihao-phone', alt: 'Chi Hao website on a phone', ratio: PHONE }],
+      ],
+      [
+        [{ id: 'chihao-home', alt: 'First screen of the Chi Hao website' }],
+        [{ id: 'chihao-rooms', alt: 'Private dining rooms on the Chi Hao website' }],
+      ],
     ],
-    tint: '#E9DFCF',
   },
   {
-    name: 'Justwine',
-    category: 'The Brick · steakhouse & wine bar, TTDI',
-    desc: 'A dark, moody site for a steakhouse and wine bar: a photo gallery, the menu, live music nights and a clear path to reservations.',
-    tags: ['Website', 'Gallery', 'Reservations'],
+    name: 'The Brick by Justwine',
+    what: 'Steakhouse and wine bar, TTDI',
+    desc: 'People pick a steakhouse with their eyes, so the photos do most of the work: the grill, the dining room, the band. Then come the menu and the live music, with reservation buttons all the way down.',
     url: 'https://thebrickjw.my/',
-    shot: 'justwine',
-    mobile: true,
-    details: [
-      { kind: 'detail-1', alt: 'The Brick website: photo gallery section' },
-      { kind: 'detail-2', alt: 'The Brick website: menu and live music sections' },
+    cover: 'brick-home',
+    rows: [
+      [
+        [{ id: 'brick-phone', alt: 'The Brick website on a phone', ratio: PHONE }],
+        [{ id: 'brick-inside', alt: 'Food and event photos on The Brick website' }],
+      ],
+      [
+        [{ id: 'brick-chef', alt: 'Section about the chef on The Brick website' }],
+        [{ id: 'brick-menu', alt: 'Menu and live music sections on The Brick website' }],
+      ],
     ],
-    tint: '#E9D3CE',
   },
   {
-    name: 'Virtue Trustee Berhad',
-    category: 'Corporate trust services',
-    desc: 'A multilingual corporate site that explains trusts in plain words, with a full service breakdown, FAQs and an enquiry form.',
-    tags: ['Corporate', 'Multilingual', 'Content'],
+    name: 'Virtue Trustee',
+    what: 'Trust company',
+    desc: 'Wills, trusts and estate planning, explained for people who have never had to think about them. The site is in English, Malay and Chinese, answers the first questions most families have, and takes enquiries through a form.',
     url: 'https://virtuetrustee.my/',
-    shot: 'virtue',
-    mobile: true,
-    details: [
-      { kind: 'detail-1', alt: 'Virtue Trustee website: about section' },
-      { kind: 'detail-2', alt: 'Virtue Trustee website: services and FAQ sections' },
+    cover: 'virtue-home',
+    rows: [
+      [
+        [{ id: 'virtue-about', alt: 'About section of the Virtue Trustee website with a family portrait' }],
+        [{ id: 'virtue-services', alt: 'Services and questions on the Virtue Trustee website' }],
+      ],
     ],
-    tint: '#D9DFE7',
   },
   {
     name: 'Crazy Crabs',
-    category: 'Seafood restaurant · TTDI',
-    desc: 'A bold, appetising site with table booking up front, the signature crab menu and private dining rooms.',
-    tags: ['Website', 'Reservations', 'Menu'],
-    shot: 'crazycrabs',
-    mobile: false,
-    details: [
-      { kind: 'detail-1', alt: 'Crazy Crabs website: signature menu section' },
-      { kind: 'detail-2', alt: 'Crazy Crabs website: private dining rooms' },
+    what: 'Seafood restaurant, TTDI',
+    desc: 'A loud, orange, crab-first site with the booking form on the opening screen, right beside the food.',
+    note: 'This website is no longer online. These are our own screenshots.',
+    cover: 'crabs-home',
+    rows: [
+      [
+        [{ id: 'crabs-home', alt: 'First screen of the Crazy Crabs website with a table booking form' }],
+        [{ id: 'crabs-menu', alt: 'Crab menu on the Crazy Crabs website' }],
+      ],
     ],
-    tint: '#F2DCC4',
   },
 ]

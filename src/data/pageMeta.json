@@ -1,138 +1,138 @@
 {
   "/": {
-    "title": "UPWRD Studio — Website & Design Studio, Kuala Lumpur",
-    "description": "UPWRD Studio designs and builds fast, beautiful websites and on-brand social media design for Malaysian small businesses — made to work together. Fixed prices, from RM 1,500.",
-    "image": "/brand/upwrd-og.png"
+    "title": "UPWRD Studio | Website & Design Studio, Kuala Lumpur",
+    "description": "Website and graphic design for Malaysian businesses, from a small studio in Kuala Lumpur. Fixed prices: landing pages RM 1,500, business websites from RM 3,800.",
+    "image": "/og/upwrd.jpg"
   },
   "/work": {
-    "title": "Our Work — Website Portfolio | UPWRD Studio",
-    "description": "Real client websites by UPWRD Studio — restaurants, a wine bar, a seafood restaurant and corporate trust services in Malaysia — plus concept sites for cafés, spas and accounting firms.",
-    "image": "/og/work.jpg"
+    "title": "Our Work: Website Portfolio | UPWRD Studio",
+    "description": "Websites by UPWRD Studio for a Chinese restaurant, a steakhouse and wine bar, a seafood restaurant and a trust company in Malaysia, plus three practice sites you can try.",
+    "image": "/og/our-work.jpg"
   },
   "/design": {
-    "title": "Design Portfolio — Campaigns & Packaging | UPWRD Studio",
-    "description": "Social media campaigns, packaging design and marketing materials by UPWRD Studio for Malaysian F&B, beauty and furniture brands.",
-    "image": "/og/design.jpg"
+    "title": "Design Portfolio: Campaigns & Packaging | UPWRD Studio",
+    "description": "Packaging, posters and banners by UPWRD Studio for Malaysian food, beauty and furniture brands. Single designs from RM 150.",
+    "image": "/og/our-design.jpg"
   },
   "/services/website-design-kuala-lumpur": {
-    "title": "Website Design Kuala Lumpur — From RM 1,500 | UPWRD Studio",
+    "title": "Website Design Kuala Lumpur, From RM 1,500 | UPWRD Studio",
     "description": "Website design in Kuala Lumpur for small and medium businesses. Fast, mobile-friendly websites with WhatsApp enquiries and SEO, from RM 1,500. Free website check on WhatsApp.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/services/restaurant-website-design": {
     "title": "Restaurant & Café Website Design Malaysia | UPWRD Studio",
-    "description": "Websites for restaurants, cafés, bakeries and bars in Malaysia — easy-to-update menus, WhatsApp reservations and orders, maps and bilingual content.",
-    "image": "/brand/upwrd-og.png"
+    "description": "Websites for restaurants, cafés, bakeries and bars in Malaysia: easy-to-update menus, WhatsApp reservations and orders, maps and bilingual content.",
+    "image": "/og/upwrd.jpg"
   },
   "/services/spa-salon-website-design": {
     "title": "Spa & Salon Website Design Malaysia | UPWRD Studio",
-    "description": "Websites for spas, salons and beauty studios in Malaysia — treatment menus, easy WhatsApp booking, packages and matching social media design.",
-    "image": "/brand/upwrd-og.png"
+    "description": "Websites for spas, salons and beauty studios in Malaysia: treatment menus, easy WhatsApp booking, packages and matching social media design.",
+    "image": "/og/upwrd.jpg"
   },
   "/services/professional-services-website-design": {
     "title": "Websites for Accounting, Law & Advisory Firms | UPWRD Studio",
-    "description": "Trust-first websites for accounting firms, law firms, trust companies and consultancies in Malaysia — clear services, multilingual content and lead capture.",
-    "image": "/brand/upwrd-og.png"
+    "description": "Trust-first websites for accounting firms, law firms, trust companies and consultancies in Malaysia, clear services, multilingual content and lead capture.",
+    "image": "/og/upwrd.jpg"
   },
   "/services/ecommerce-website-malaysia": {
     "title": "E-commerce Website Design Malaysia | UPWRD Studio",
     "description": "Online store design in Malaysia from RM 6,500: FPX and card payments, products you manage yourself, delivery and pickup options, and a mobile-first checkout.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/services/website-redesign-malaysia": {
-    "title": "Website Redesign Malaysia — From RM 1,500 | UPWRD Studio",
+    "title": "Website Redesign Malaysia, From RM 1,500 | UPWRD Studio",
     "description": "Redesign your website to load fast, work on phones and bring in WhatsApp enquiries, with redirects set up to protect your Google rankings. From RM 1,500.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/services/landing-page-design-malaysia": {
-    "title": "Landing Page Design Malaysia — RM 1,500 | UPWRD Studio",
+    "title": "Landing Page Design Malaysia, RM 1,500 | UPWRD Studio",
     "description": "A focused, mobile-first landing page with WhatsApp buttons, Google Maps, basic SEO and copywriting included. RM 1,500, ready in about a week.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/services/social-media-design-malaysia": {
-    "title": "Social Media Design Malaysia — RM 800/Month | UPWRD Studio",
+    "title": "Social Media Design Malaysia, RM 800/Month | UPWRD Studio",
     "description": "On-brand Instagram and Facebook posts for Malaysian businesses: 8 posts a month for RM 800, or single designs from RM 150. Designed to match your website.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/about": {
-    "title": "About UPWRD Studio — Web Design Studio in Kuala Lumpur",
+    "title": "About UPWRD Studio, Web Design Studio in Kuala Lumpur",
     "description": "UPWRD Studio is a founder-led web design studio in Kuala Lumpur, building websites for small businesses since 2025. We work in English, Bahasa Malaysia, Mandarin and Cantonese.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/guides": {
     "title": "Website Guides for Small Businesses | UPWRD Studio",
     "description": "Straight answers for small business owners in Malaysia: website costs, getting on Google Maps, choosing a domain, landing pages vs websites, and more.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/guides/website-cost-malaysia": {
     "title": "How Much Does a Website Cost in Malaysia? | UPWRD Studio",
-    "description": "Real 2026 price ranges for landing pages, business websites and online stores in Malaysia — plus the hidden costs most website quotes leave out.",
-    "image": "/brand/upwrd-og.png"
+    "description": "Real 2026 price ranges for landing pages, business websites and online stores in Malaysia, plus the hidden costs most website quotes leave out.",
+    "image": "/og/upwrd.jpg"
   },
   "/guides/does-my-business-need-a-website": {
     "title": "Does My Small Business Need a Website? | UPWRD Studio",
     "description": "Why most small businesses still need a website alongside social media, and what a good small-business website needs to do.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/guides/wordpress-vs-wix-vs-custom": {
     "title": "WordPress vs Wix vs Custom Website | UPWRD Studio",
-    "description": "A plain-language comparison of WordPress, Wix and custom-coded websites for small businesses — cost, ownership, flexibility and upkeep.",
-    "image": "/brand/upwrd-og.png"
+    "description": "A plain-language comparison of WordPress, Wix and custom-coded websites for small businesses: cost, ownership, flexibility and upkeep.",
+    "image": "/og/upwrd.jpg"
   },
   "/guides/google-business-profile-malaysia": {
     "title": "Get Your Business on Google Maps (Malaysia) | UPWRD Studio",
-    "description": "Set up and verify a free Google Business Profile step by step — categories, verification, service areas for home-based businesses, and tips to rank higher.",
-    "image": "/brand/upwrd-og.png"
+    "description": "Set up and verify a free Google Business Profile step by step: categories, verification, service areas for home-based businesses, and tips to rank higher.",
+    "image": "/og/upwrd.jpg"
   },
   "/guides/com-vs-my-vs-com-my-domain": {
     "title": "Which Domain: .com, .my or .com.my? | UPWRD Studio",
     "description": "Who can register .com, .my and .com.my domains in Malaysia, what documents you need, what they cost, and how to choose a good domain name.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/guides/landing-page-vs-website": {
     "title": "Landing Page vs Website: Which Do You Need? | UPWRD Studio",
-    "description": "When a one-page landing page is enough, when a multi-page business website is worth it, and what to put on each — with Malaysian prices.",
-    "image": "/brand/upwrd-og.png"
+    "description": "When a one-page landing page is enough, when a multi-page business website is worth it, and what to put on each, with Malaysian prices.",
+    "image": "/og/upwrd.jpg"
   },
   "/guides/restaurant-cafe-website-checklist": {
     "title": "Restaurant & Café Website Checklist | UPWRD Studio",
     "description": "What a café, restaurant or bakery website in Malaysia needs: a mobile menu, location and parking, WhatsApp booking, halal status and mistakes to avoid.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/guides/whatsapp-button-website": {
     "title": "Add a WhatsApp Button to Your Website | UPWRD Studio",
     "description": "How to make a WhatsApp click-to-chat link with a pre-filled message, format a Malaysian number correctly, and place the button where customers use it.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/guides/restaurant-menu-online": {
     "title": "Put Your Restaurant Menu Online (Not a PDF) | UPWRD Studio",
     "description": "How to put a café or restaurant menu on your website, Google Maps and table QR codes, so it reads well on a phone and stays up to date.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/guides/get-more-google-reviews": {
     "title": "How to Get More Google Reviews | UPWRD Studio",
     "description": "Get your Google review link and QR code, ask customers at the right moment, reply to reviews, and avoid incentives and other practices Google prohibits.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/guides/website-redesign-signs": {
     "title": "Does Your Website Need a Redesign? 8 Signs | UPWRD Studio",
     "description": "A quick self-check for small business websites: the 5-second phone test, speed, security, outdated info, and when a quick fix is enough.",
-    "image": "/brand/upwrd-og.png"
+    "image": "/og/upwrd.jpg"
   },
   "/concepts/ondeh-bakehouse": {
-    "title": "Ondeh Bakehouse — Concept by UPWRD Studio",
+    "title": "Ondeh Bakehouse, Concept by UPWRD Studio",
     "description": "A concept website for a Malaysian–French bakehouse: menu tabs, WhatsApp pre-orders and a warm, editorial feel. Designed by UPWRD Studio.",
     "image": "/og/ondeh-bakehouse.jpg",
     "noindex": true
   },
   "/concepts/halia-house": {
-    "title": "Halia House — Concept by UPWRD Studio",
+    "title": "Halia House, Concept by UPWRD Studio",
     "description": "A concept website for a spa & skin studio: treatment previews, an online booking picker and a calm, image-led design. Designed by UPWRD Studio.",
     "image": "/og/halia-house.jpg",
     "noindex": true
   },
   "/concepts/northline-advisory": {
-    "title": "Northline Advisory — Concept by UPWRD Studio",
+    "title": "Northline Advisory, Concept by UPWRD Studio",
     "description": "A concept website for an SME accounting firm, with a live SME tax estimator and fixed-fee plans. Designed by UPWRD Studio.",
     "image": "/og/northline-advisory.jpg",
     "noindex": true
