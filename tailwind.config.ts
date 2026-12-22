@@ -6,21 +6,26 @@ export default {
     extend: {
       colors: {
         ink: {
-          DEFAULT: '#111111',
-          900: '#161616',
-          800: '#1C1C1C',
-          700: '#2A2A2A',
+          DEFAULT: '#0C0C0D',
+          900: '#111112',
+          800: '#1B1B1C',
+          700: '#2A2A2B',
         },
-        // Warm neutral for alternate sections and card bodies.
+        // Warm light grey for alternate sections and cards.
+        stone: {
+          DEFAULT: '#F2F1EC',
+          dark: '#E6E4DD',
+        },
+        // Older names, still used by the concept sites.
         sand: {
-          DEFAULT: '#F6F4EF',
-          dark: '#ECE8E0',
+          DEFAULT: '#F2F1EC',
+          dark: '#E6E4DD',
         },
-        // Kept for the concept sites and older class names.
         paper: {
-          DEFAULT: '#F6F4EF',
-          dim: '#ECE8E0',
+          DEFAULT: '#F2F1EC',
+          dim: '#E6E4DD',
         },
+        // Logo blue: used sparingly, for small details only.
         accent: {
           DEFAULT: '#2B5BFF',
           soft: '#8EB0FF',
@@ -28,13 +33,14 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Inter Variable"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Inter Tight Variable"', '"Inter Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       transitionTimingFunction: {
         'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       maxWidth: {
-        site: '1200px',
+        site: '1320px',
       },
     },
   },

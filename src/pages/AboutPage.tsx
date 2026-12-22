@@ -1,10 +1,14 @@
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
-import PageBanner from '../components/PageBanner'
+import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
-import { Container, Eyebrow, Btn, Photo, SectionTitle } from '../components/ui'
+import { Showcase } from '../components/Mockups'
+import { Container, Kicker, Title, Btn } from '../components/ui'
 import { CONTACT, SITE_URL, whatsappLink } from '../data/site'
-import { photo } from '../lib/images'
+import { projects } from '../data/projects'
+import { concepts } from '../data/concepts'
+import { designItems } from '../data/designItems'
+import { thumb } from '../lib/images'
 
 // Facts here also appear in llms.txt and the home page structured data —
 // keep them in sync.
@@ -18,7 +22,7 @@ const facts = [
 const principles = [
   {
     title: 'You work with the maker',
-    body: 'UPWRD is founder-led. The person you talk to is the person who designs and builds your website — no account managers, no messages lost in between.',
+    body: 'UPWRD is founder-led. The person you talk to is the person who designs and builds your website: no account managers, no messages lost in between.',
   },
   {
     title: 'Clear, fixed prices',
@@ -26,7 +30,7 @@ const principles = [
   },
   {
     title: 'Built to be found',
-    body: 'Every site is fast, mobile-first and set up for Google from day one — because a beautiful website nobody finds doesn’t help your business.',
+    body: 'Every site is fast, mobile-first and set up for Google from day one, because a beautiful website nobody finds doesn’t help your business.',
   },
   {
     title: 'You own everything',
@@ -37,15 +41,11 @@ const principles = [
 const howWeBuild = [
   {
     title: 'WordPress',
-    body: 'For most business websites — easy for you to update yourself, and you can move it to any host or developer, any time.',
-    image: photo('laptop-site'),
-    alt: 'A business website open on a laptop',
+    body: 'For most business websites: easy for you to update yourself, and you can move it to any host or developer, any time.',
   },
   {
     title: 'Custom code',
-    body: 'For landing pages and showcase sites where design and speed matter most — like this website and our concept sites.',
-    image: photo('tablet-wireframe'),
-    alt: 'Sketching a page layout on a tablet',
+    body: 'For landing pages and showcase sites where design and speed matter most, like this website and our concept sites.',
   },
 ]
 
@@ -66,95 +66,88 @@ const jsonLd = {
   },
 }
 
+const design = (name: string) => designItems.find((d) => d.image.includes(`/${name}.`))!
+
 export default function AboutPage() {
+  const virtue = projects.find((p) => p.name === 'Virtue Trustee Berhad')!
+  const ondeh = concepts.find((c) => c.name === 'Ondeh Bakehouse')!
+  const posters = [design('pigking-boxes'), design('ecofoya-sofa')]
+
   return (
     <>
       <SEO path="/about" jsonLd={jsonLd} />
-      <PageBanner
-        image={photo('team-table')}
-        imageAlt="People working together on laptops around a table"
-        eyebrow="About UPWRD"
-        title="About Us"
-        intro="UPWRD Studio is a founder-led web design studio in Kuala Lumpur. We design and build websites, and the brand and social media design around them, for small businesses that want to look professional, get found online and win more customers."
+      <PageHeader
         crumbs={[{ to: '/', label: 'Home' }, { label: 'About' }]}
+        title="A small studio with a simple idea."
+        intro="UPWRD Studio is a founder-led web design studio in Kuala Lumpur. We design and build websites, and the brand and social media design around them, for small businesses that want to look professional, get found online and win more customers."
       />
 
-      <section className="bg-white py-20 md:py-28">
-        <Container className="grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
-          <Reveal className="relative pb-12 pr-10 sm:pr-16">
-            <div className="aspect-[4/5] overflow-hidden rounded-2xl">
-              <Photo base={photo('workspace')} alt="A tidy designer’s desk with a laptop and monitor" className="h-full w-full object-cover" />
-            </div>
-            <div className="absolute bottom-0 right-0 w-[52%] overflow-hidden rounded-2xl border-[6px] border-white shadow-xl">
-              <div className="aspect-square">
-                <Photo base={photo('wireframe')} alt="Sketching a website layout on paper" sizes="(min-width: 1024px) 25vw, 50vw" className="h-full w-full object-cover" />
-              </div>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <Eyebrow>Our story</Eyebrow>
-            <h2 className="mt-4 text-[28px] font-semibold leading-[1.25] md:text-[38px]">
-              Small studio, <span className="text-accent">big care.</span>
-            </h2>
-            <div className="mt-6 space-y-5 text-[15px] leading-[1.85] text-ink/70">
-              <p>
-                UPWRD started in 2025 with a simple observation: most small businesses in Malaysia either don’t have a website, or
-                have one that’s slow, outdated and hard to change. Meanwhile, their customers are searching for them on Google,
-                Maps and Instagram every day.
-              </p>
-              <p>
-                So we keep things simple. A clear fixed price, a website that looks great on a phone, works fast, and is set up to
-                be found — and a direct line to the person actually building it.
-              </p>
-              <p>
-                We work in English, Bahasa Malaysia, Mandarin and Cantonese, so we can talk with you — and write for your
-                customers — in the languages your business uses.
-              </p>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
+      <Container>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          <Showcase project={virtue} layout="phone" panelWidth="(min-width: 768px) 23vw, 46vw" eager />
+          <div className="aspect-[4/5] overflow-hidden rounded-[18px] bg-stone md:rounded-[22px]">
+            <img src={thumb(posters[0].image, 720)} alt={`${posters[0].title}, packaging design by UPWRD`} className="h-full w-full object-cover object-top" />
+          </div>
+          <Showcase project={ondeh} layout="phone" panelWidth="(min-width: 768px) 23vw, 46vw" eager />
+          <div className="aspect-[4/5] overflow-hidden rounded-[18px] bg-stone md:rounded-[22px]">
+            <img src={thumb(posters[1].image, 720)} alt={`${posters[1].title}, ${posters[1].category.toLowerCase()} design by UPWRD`} className="h-full w-full object-cover object-top" />
+          </div>
+        </div>
+      </Container>
+
+      <section className="py-24 md:py-36">
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <Kicker>Our story</Kicker>
+            <Title className="mt-5">Small studio, big care.</Title>
+          </div>
+          <div className="space-y-6 text-pretty text-[17px] leading-relaxed text-ink/65 md:text-[18px] lg:col-span-6 lg:col-start-7">
+            <p>
+              UPWRD started in 2025 with a simple observation: most small businesses in Malaysia either don’t have a website, or have
+              one that’s slow, outdated and hard to change. Meanwhile, their customers are searching for them on Google, Maps and
+              Instagram every day.
+            </p>
+            <p>
+              So we keep things simple. A clear fixed price, a website that looks great on a phone, works fast and is set up to be
+              found, and a direct line to the person actually building it.
+            </p>
+            <p>
+              We work in English, Bahasa Malaysia, Mandarin and Cantonese, so we can talk with you, and write for your customers, in
+              the languages your business uses.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-4">
               <Btn to={whatsappLink("Hi UPWRD! I'd like to chat about a website for my business.")}>Chat on WhatsApp</Btn>
               <Btn to="/work" variant="outline">
-                See Our Work
+                See our work
               </Btn>
             </div>
-          </Reveal>
+          </div>
         </Container>
-      </section>
 
-      <section className="bg-sand">
         <Container>
-          <dl className="grid grid-cols-2 divide-ink/10 py-12 md:grid-cols-4 md:divide-x">
+          <dl className="mt-20 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-ink/10 pt-8 md:mt-28 md:grid-cols-4">
             {facts.map(([k, v]) => (
-              <div key={k} className="px-2 py-4 text-center md:px-6">
-                <dt className="text-[12px] font-medium uppercase tracking-[0.12em] text-accent">{k}</dt>
-                <dd className="mt-2 text-base font-semibold md:text-lg">{v}</dd>
+              <div key={k}>
+                <dt className="text-[14px] text-ink/45">{k}</dt>
+                <dd className="mt-1.5 text-[17px] font-medium">{v}</dd>
               </div>
             ))}
           </dl>
         </Container>
       </section>
 
-      <section className="bg-white py-20 md:py-28">
-        <Container className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <SectionTitle eyebrow="How we work" title={<>What you can <span className="text-accent">expect</span></>} />
-              <div className="mt-8 hidden aspect-[4/5] overflow-hidden rounded-2xl lg:block">
-                <Photo base={photo('team-cafe')} alt="A relaxed working session over laptops in a café" sizes="40vw" className="h-full w-full object-cover" />
-              </div>
-            </div>
-          </Reveal>
-          <div className="lg:col-span-7">
+      <section className="bg-stone py-24 md:py-36">
+        <Container className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <Kicker>How we work</Kicker>
+            <Title className="mt-5">What you can expect.</Title>
+          </div>
+          <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
             {principles.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.05}>
-                <div className="flex gap-6 border-b border-ink/10 py-8 first:pt-0">
-                  <span className="num-outline w-[64px] shrink-0 text-[44px] font-medium leading-none" aria-hidden="true">
-                    0{i + 1}
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-semibold">{p.title}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.8] text-ink/65">{p.body}</p>
-                  </div>
+              <Reveal key={p.title} delay={(i % 2) * 0.06}>
+                <div className="border-t border-ink/15 pt-5">
+                  <h3 className="font-display text-[20px] font-semibold tracking-[-0.02em]">{p.title}</h3>
+                  <p className="mt-2.5 text-[16px] leading-relaxed text-ink/60">{p.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -162,42 +155,25 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-ink py-20 text-white md:py-28">
-        <Container>
-          <Reveal>
-            <SectionTitle
-              center
-              tone="dark"
-              eyebrow="How we build"
-              title={
-                <>
-                  The right tool <span className="text-accent-soft">for the job</span>
-                </>
-              }
-              intro={
-                <>
-                  Not sure which you need? Read our{' '}
-                  <Link to="/guides/wordpress-vs-wix-vs-custom" className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
-                    WordPress vs Wix vs custom guide
-                  </Link>
-                  .
-                </>
-              }
-            />
-          </Reveal>
-          <div className="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
-            {howWeBuild.map((h, i) => (
-              <Reveal key={h.title} delay={i * 0.08}>
-                <div className="overflow-hidden rounded-2xl bg-ink-800">
-                  <div className="aspect-[16/10] overflow-hidden">
-                    <Photo base={h.image} alt={h.alt} sizes="(min-width: 768px) 40vw, 100vw" className="h-full w-full object-cover" />
-                  </div>
-                  <div className="p-7">
-                    <h3 className="text-xl font-semibold">{h.title}</h3>
-                    <p className="mt-2 text-[15px] leading-[1.8] text-white/70">{h.body}</p>
-                  </div>
-                </div>
-              </Reveal>
+      <section className="py-24 md:py-36">
+        <Container className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <Kicker>How we build</Kicker>
+            <Title className="mt-5">The right tool for the job.</Title>
+            <p className="mt-6 max-w-md text-[17px] leading-relaxed text-ink/60">
+              Not sure which you need? Read our{' '}
+              <Link to="/guides/wordpress-vs-wix-vs-custom" className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink">
+                WordPress vs Wix vs custom guide
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
+            {howWeBuild.map((h) => (
+              <div key={h.title} className="flex min-h-[240px] flex-col justify-end rounded-[22px] bg-stone p-7 md:p-8">
+                <h3 className="font-display text-[26px] font-semibold tracking-[-0.03em]">{h.title}</h3>
+                <p className="mt-2.5 text-[16px] leading-relaxed text-ink/60">{h.body}</p>
+              </div>
             ))}
           </div>
         </Container>

@@ -1,6 +1,5 @@
-import { Container, SectionTitle, Btn, Check, Photo, Eyebrow } from '../ui'
+import { Container, Kicker, Title, Btn, Check, ArrowRight } from '../ui'
 import Reveal from '../Reveal'
-import { photo } from '../../lib/images'
 import { whatsappLink } from '../../data/site'
 
 type Package = {
@@ -40,24 +39,30 @@ const websites: Package[] = [
   },
 ]
 
-const addOns = [
+const extras = [
   {
+    label: 'Add-on',
     name: 'Social Media Design',
     price: 'RM 800',
-    unit: 'per month · 8 posts',
-    items: ['On-brand posts, ready to publish', 'Single designs from RM 150', 'Posters, menus & packaging on request'],
+    unit: '/ month',
+    body: '8 on-brand posts a month, ready to publish. Single designs from RM 150; posters, menus and packaging on request.',
     ask: "Hi UPWRD! I'm interested in monthly social media design.",
-    image: photo('phone'),
-    alt: 'Scrolling through apps on a phone',
   },
   {
+    label: 'Add-on',
     name: 'Care Plan',
     price: 'RM 150',
-    unit: 'per month',
-    items: ['Hosting, SSL & daily backups', 'Security & plugin updates', 'Small edits each month', 'Care Plus with priority edits: RM 300/mo'],
+    unit: '/ month',
+    body: 'Hosting, SSL, daily backups, security updates and small edits each month. Care Plus with priority edits: RM 300.',
     ask: "Hi UPWRD! I'd like to know more about the Care Plan.",
-    image: photo('analytics'),
-    alt: 'Website analytics on a laptop',
+  },
+  {
+    label: 'Bundle · save RM 1,000',
+    name: 'Digital Foundation',
+    price: 'RM 5,200',
+    unit: '',
+    body: 'A Business Website plus three months of social media design, so your website and socials match from day one.',
+    ask: "Hi UPWRD! I'm interested in the Digital Foundation bundle.",
   },
 ]
 
@@ -66,27 +71,27 @@ const terms = ['50% to start, 50% on completion', '3 rounds of revisions include
 function PackageCard({ p }: { p: Package }) {
   const dark = p.popular
   return (
-    <article className={`relative flex h-full flex-col rounded-2xl p-8 ${dark ? 'bg-ink text-white shadow-2xl shadow-ink/30' : 'border border-ink/10 bg-white'}`}>
-      {p.popular && (
-        <span className="absolute -top-3.5 left-8 rounded-full bg-accent px-4 py-1 text-xs font-medium text-white">Most popular</span>
-      )}
-      <h3 className="text-lg font-semibold">{p.name}</h3>
-      <p className={`mt-2 text-sm leading-relaxed ${dark ? 'text-white/65' : 'text-ink/60'}`}>{p.blurb}</p>
-      <p className="mt-6 flex items-baseline gap-1.5">
-        <span className={`text-sm ${dark ? 'text-white/60' : 'text-ink/55'}`}>{p.from ? 'from RM' : 'RM'}</span>
-        <span className="text-5xl font-semibold tracking-[-0.02em]">{p.price}</span>
+    <article className={`flex h-full flex-col rounded-[22px] p-7 md:p-9 ${dark ? 'bg-ink text-white' : 'border border-ink/10 bg-white'}`}>
+      <div className="flex items-center justify-between gap-4">
+        <h3 className="font-display text-[22px] font-semibold tracking-[-0.02em]">{p.name}</h3>
+        {p.popular && <span className="rounded-full bg-white/10 px-3 py-1 text-[13px] text-white/80">Most popular</span>}
+      </div>
+      <p className={`mt-2 text-[15px] leading-relaxed ${dark ? 'text-white/55' : 'text-ink/55'}`}>{p.blurb}</p>
+      <p className="mt-10 flex items-baseline gap-2">
+        <span className={`text-[15px] ${dark ? 'text-white/50' : 'text-ink/50'}`}>{p.from ? 'from RM' : 'RM'}</span>
+        <span className="font-display text-[56px] font-semibold leading-none tracking-[-0.04em]">{p.price}</span>
       </p>
-      <p className={`mt-1 text-[13px] ${dark ? 'text-accent-soft' : 'text-accent'}`}>{p.timeline}</p>
-      <ul className={`mt-6 flex-1 space-y-2.5 border-t pt-6 text-sm ${dark ? 'border-white/10' : 'border-ink/10'}`}>
+      <p className={`mt-3 text-[14px] ${dark ? 'text-white/50' : 'text-ink/50'}`}>{p.timeline}</p>
+      <ul className={`mt-8 flex-1 space-y-3 border-t pt-7 text-[15px] ${dark ? 'border-white/10 text-white/80' : 'border-ink/10 text-ink/75'}`}>
         {p.items.map((it) => (
-          <li key={it} className="flex gap-2.5">
-            <Check className={dark ? 'text-accent-soft' : 'text-accent'} />
+          <li key={it} className="flex gap-3">
+            <Check className={dark ? 'text-white' : 'text-ink'} />
             {it}
           </li>
         ))}
       </ul>
-      <Btn to={whatsappLink(`Hi UPWRD! I'm interested in the ${p.name} package.`)} variant={dark ? 'primary' : 'outline'} className="mt-8 w-full">
-        Ask About This
+      <Btn to={whatsappLink(`Hi UPWRD! I'm interested in the ${p.name} package.`)} variant={dark ? 'light' : 'outline'} className="mt-9 w-full">
+        Ask about this
       </Btn>
     </article>
   )
@@ -94,107 +99,58 @@ function PackageCard({ p }: { p: Package }) {
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="bg-white py-20 md:py-28">
+    <section id="pricing" className="py-24 md:py-36">
       <Container>
-        <Reveal>
-          <SectionTitle
-            center
-            eyebrow="Pricing"
-            title={
-              <>
-                Clear prices, <span className="text-accent">no surprises.</span>
-              </>
-            }
-            intro="Fixed quotes agreed before we start. Bigger or unusual projects are scoped with you on a quick call."
-          />
-        </Reveal>
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <Kicker>Pricing</Kicker>
+            <Title className="mt-5">Clear prices, agreed before we start.</Title>
+          </div>
+          <p className="max-w-md text-pretty text-[17px] leading-relaxed text-ink/60 lg:col-span-4 lg:col-start-9">
+            Fixed quotes, no hourly billing and no surprise invoices. Bigger or unusual projects are scoped with you on a quick call.
+          </p>
+        </div>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-3 md:gap-6">
+        <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-3">
           {websites.map((p, i) => (
-            <Reveal key={p.name} delay={i * 0.08} className="h-full">
+            <Reveal key={p.name} delay={i * 0.06} className="h-full">
               <PackageCard p={p} />
             </Reveal>
           ))}
         </div>
 
-        <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-ink/65">
+        <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-[15px] text-ink/60">
           {terms.map((t) => (
-            <li key={t} className="flex gap-2">
+            <li key={t} className="flex gap-2.5">
               <Check />
               {t}
             </li>
           ))}
         </ul>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {addOns.map((a, i) => (
-            <Reveal key={a.name} delay={i * 0.08} className="h-full">
+        <div className="mt-14 grid gap-4 md:grid-cols-3">
+          {extras.map((x, i) => (
+            <Reveal key={x.name} delay={i * 0.06} className="h-full">
               <a
-                href={whatsappLink(a.ask)}
+                href={whatsappLink(x.ask)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group grid h-full overflow-hidden rounded-2xl bg-sand sm:grid-cols-[42%_1fr]"
+                className="group flex h-full flex-col rounded-[22px] bg-stone p-7 transition-colors hover:bg-stone-dark md:p-8"
               >
-                <div className="relative aspect-[16/9] overflow-hidden sm:aspect-auto">
-                  <Photo base={a.image} alt={a.alt} sizes="(min-width: 768px) 20vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
-                </div>
-                <div className="p-7">
-                  <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-accent">Add-on</p>
-                  <h3 className="mt-2 text-lg font-semibold">{a.name}</h3>
-                  <p className="mt-1">
-                    <span className="text-2xl font-semibold">{a.price}</span> <span className="text-sm text-ink/55">{a.unit}</span>
-                  </p>
-                  <ul className="mt-4 space-y-2 text-sm text-ink/75">
-                    {a.items.map((it) => (
-                      <li key={it} className="flex gap-2.5">
-                        <Check />
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="mt-5 inline-block text-sm font-medium text-accent group-hover:underline">Ask on WhatsApp →</span>
-                </div>
+                <p className="text-[14px] text-ink/50">{x.label}</p>
+                <h3 className="mt-3 font-display text-[21px] font-semibold tracking-[-0.02em]">{x.name}</h3>
+                <p className="mt-1">
+                  <span className="font-display text-[28px] font-semibold tracking-[-0.03em]">{x.price}</span>
+                  {x.unit && <span className="ml-1 text-[15px] text-ink/50">{x.unit}</span>}
+                </p>
+                <p className="mt-4 flex-1 text-[15px] leading-relaxed text-ink/60">{x.body}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium">
+                  Ask on WhatsApp <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
               </a>
             </Reveal>
           ))}
         </div>
-
-        <Reveal>
-          <div className="relative mt-14 overflow-hidden rounded-2xl bg-ink text-white">
-            <Photo base={photo('team-table')} alt="" sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/50" aria-hidden="true" />
-            <div className="relative flex flex-col gap-10 p-8 md:flex-row md:items-center md:justify-between md:p-14">
-              <div className="max-w-lg">
-                <Eyebrow tone="dark">Signature bundle</Eyebrow>
-                <h3 className="mt-4 text-[30px] font-semibold leading-tight md:text-[40px]">
-                  Digital <span className="text-accent-soft">Foundation</span>
-                </h3>
-                <p className="mt-4 text-[15px] leading-[1.8] text-white/75">
-                  A Business Website plus three months of social media design, so your brand looks the same on your website and
-                  your socials from day one.
-                </p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {['Business Website', '3 months social design', '8 posts / month'].map((x) => (
-                    <li key={x} className="rounded-full border border-white/25 px-3 py-1 text-xs text-white/80">
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="shrink-0 md:text-right">
-                <p className="text-sm text-white/55 line-through">RM 6,200 separately</p>
-                <p className="mt-1 flex items-baseline gap-1.5 md:justify-end">
-                  <span className="text-sm text-white/65">RM</span>
-                  <span className="text-5xl font-semibold">5,200</span>
-                </p>
-                <p className="mt-1 text-sm text-accent-soft">Save RM 1,000</p>
-                <Btn to={whatsappLink("Hi UPWRD! I'm interested in the Digital Foundation bundle.")} className="mt-6">
-                  Ask on WhatsApp
-                </Btn>
-              </div>
-            </div>
-          </div>
-        </Reveal>
       </Container>
     </section>
   )

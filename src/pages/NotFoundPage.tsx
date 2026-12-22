@@ -1,27 +1,42 @@
+import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
-import { Container, Btn, Photo } from '../components/ui'
-import { photo } from '../lib/images'
+import { Container, Btn, Title } from '../components/ui'
+
+const links = [
+  { to: '/work', label: 'Our work' },
+  { to: '/#services', label: 'Services' },
+  { to: '/#pricing', label: 'Pricing' },
+  { to: '/guides', label: 'Guides' },
+]
 
 export default function NotFoundPage() {
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink text-white">
+    <section className="flex min-h-[80svh] items-center pb-24 pt-36">
       <SEO
         path="/404"
         fallback={{ title: 'Page not found | UPWRD Studio', description: "This page doesn't exist or has moved.", image: '/brand/upwrd-og.png', noindex: true }}
       />
-      <Photo base={photo('open-sign')} alt="" eager sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-black/75" aria-hidden="true" />
-      <Container className="relative py-32 text-center">
-        <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-accent-soft">Error 404</p>
-        <h1 className="mx-auto mt-4 max-w-2xl text-[34px] font-semibold leading-tight md:text-[52px]">
-          Sorry, this page has <span className="text-accent-soft">moved.</span>
-        </h1>
-        <p className="mx-auto mt-5 max-w-md text-white/75">The page you were looking for doesn’t exist or has moved. Try the homepage or our work.</p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Btn to="/">Back to Home</Btn>
-          <Btn to="/work" variant="outline-light">
-            See Our Work
+      <Container>
+        <p className="text-[15px] text-ink/45">Error 404</p>
+        <Title as="h1" size="xl" className="mt-6 max-w-4xl">
+          Sorry, this page has moved.
+        </Title>
+        <p className="mt-7 max-w-md text-[18px] leading-relaxed text-ink/60">
+          The page you were looking for doesn’t exist or has moved. Try one of these instead.
+        </p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Btn to="/" arrow>
+            Back to home
           </Btn>
+          {links.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="inline-flex h-12 items-center rounded-full border border-ink/15 px-5 text-[15px] font-medium transition-colors hover:border-ink"
+            >
+              {l.label}
+            </Link>
+          ))}
         </div>
       </Container>
     </section>

@@ -4,7 +4,6 @@ import { MotionConfig } from 'framer-motion'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import ScrollToHash from './components/ScrollToHash'
-import BackToTop from './components/BackToTop'
 import WhatsAppFloat from './components/WhatsAppFloat'
 
 export default function Layout() {
@@ -15,13 +14,12 @@ export default function Layout() {
         <ScrollToHash />
         <Nav />
         <main>
-          <Suspense fallback={<div className="min-h-[100svh] bg-ink" />}>
+          <Suspense fallback={<div className="min-h-[100svh] bg-white" />}>
             <Outlet />
           </Suspense>
         </main>
         <Footer />
         <WhatsAppFloat />
-        <BackToTop />
       </div>
     </MotionConfig>
   )

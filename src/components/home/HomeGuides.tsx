@@ -1,4 +1,4 @@
-import { Container, SectionTitle, Btn } from '../ui'
+import { Container, Kicker, Title, ArrowLink } from '../ui'
 import Reveal from '../Reveal'
 import GuideCard from '../GuideCard'
 import { guideMeta } from '../../data/guideMeta'
@@ -10,26 +10,20 @@ export default function HomeGuides() {
   const list = picks.map((slug) => guideMeta.find((g) => g.slug === slug)).filter((g) => g !== undefined)
 
   return (
-    <section id="guides" className="bg-white py-20 md:py-28">
+    <section id="guides" className="bg-stone py-24 md:py-36">
       <Container>
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <Reveal>
-            <SectionTitle
-              eyebrow="Guides"
-              title={
-                <>
-                  Straight answers, <span className="text-accent">before you spend.</span>
-                </>
-              }
-            />
-          </Reveal>
-          <Btn to="/guides" variant="outline" className="w-fit shrink-0">
-            All Guides
-          </Btn>
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Kicker>Guides</Kicker>
+            <Title className="mt-5 max-w-2xl">Straight answers before you spend.</Title>
+          </div>
+          <ArrowLink to="/guides" className="shrink-0">
+            All guides
+          </ArrowLink>
         </div>
-        <div className="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+        <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-3">
           {list.map((g, i) => (
-            <Reveal key={g.slug} delay={i * 0.08} className="h-full">
+            <Reveal key={g.slug} delay={i * 0.06} className="h-full">
               <GuideCard guide={g} />
             </Reveal>
           ))}

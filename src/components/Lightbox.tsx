@@ -113,7 +113,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
                 draggable={false}
               />
               <figcaption className="mt-5 flex items-center gap-4 text-sm">
-                <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-accent-soft">{current.category}</span>
+                <span className="text-[13px] text-white/55">{current.category}</span>
                 <span className="text-white">{current.title}</span>
                 <span className="text-[12px] text-white/50">
                   {String((index ?? 0) + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}

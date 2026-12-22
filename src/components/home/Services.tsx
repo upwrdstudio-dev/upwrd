@@ -1,88 +1,88 @@
 import { Link } from 'react-router-dom'
-import { Container, SectionTitle, Photo, Check, ArrowRight } from '../ui'
-import Reveal from '../Reveal'
-import { photo } from '../../lib/images'
+import { Container, Kicker, Title, ArrowRight } from '../ui'
 
 const services = [
   {
-    title: 'Website Development',
-    desc: 'Fast, considered websites designed to turn visitors into enquiries, and easy for your team to keep up to date.',
-    items: ['Business & landing pages', 'Website redesigns', 'Google & WhatsApp setup', 'Ongoing maintenance'],
-    from: 'RM 1,500',
-    image: photo('laptop-site'),
-    alt: 'A business website open on a laptop',
+    title: 'Websites',
+    desc: 'Business websites and landing pages that look great on a phone, load fast and turn visitors into WhatsApp enquiries.',
+    price: 'From RM 1,500',
     href: '/services/website-design-kuala-lumpur',
   },
   {
-    title: 'Online Stores',
-    desc: 'E-commerce websites your customers can browse and pay on directly, with FPX and card payments built in.',
-    items: ['Product & stock management', 'FPX & card payments', 'Delivery & pickup options', 'Order walkthrough'],
-    from: 'RM 6,500',
-    image: photo('shop-counter'),
-    alt: 'A customer paying by phone at a shop counter',
+    title: 'Online stores',
+    desc: 'Shops your customers can browse and pay on directly, with FPX and card payments, delivery options and stock management.',
+    price: 'From RM 6,500',
     href: '/services/ecommerce-website-malaysia',
   },
   {
-    title: 'Design',
-    desc: 'Social media, marketing materials and brand assets: on-brand, consistent and ready to publish.',
-    items: ['Social media design', 'Posters & banners', 'Packaging & menus', 'Brand asset kits'],
-    from: 'RM 150',
-    image: photo('swatches'),
-    alt: 'Colour swatches and design work on a desk',
+    title: 'Social media & design',
+    desc: 'Posts, posters, menus and packaging designed to match your website, so your brand looks the same everywhere.',
+    price: 'From RM 150',
     href: '/services/social-media-design-malaysia',
   },
+  {
+    title: 'Care & hosting',
+    desc: 'Hosting, SSL, backups, updates and small edits every month, so your website keeps working while you run the business.',
+    price: 'RM 150 / month',
+    href: '/#pricing',
+  },
+]
+
+const industries = [
+  { to: '/services/restaurant-website-design', label: 'Restaurants & cafés' },
+  { to: '/services/spa-salon-website-design', label: 'Spas & salons' },
+  { to: '/services/professional-services-website-design', label: 'Professional firms' },
+  { to: '/services/website-redesign-malaysia', label: 'Website redesigns' },
+  { to: '/services/landing-page-design-malaysia', label: 'Landing pages' },
+  { to: '/services/website-design-kuala-lumpur', label: 'Website design in KL' },
 ]
 
 export default function Services() {
   return (
-    <section id="services" className="bg-white py-20 md:py-28">
+    <section id="services" className="bg-ink py-24 text-white md:py-36">
       <Container>
-        <Reveal>
-          <SectionTitle
-            center
-            eyebrow="What we do"
-            title={
-              <>
-                Websites & design, <span className="text-accent">made to work together.</span>
-              </>
-            }
-            intro="Most studios do one or the other. We do both, so your website and your social media look and feel like the same brand."
-          />
-        </Reveal>
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <Kicker tone="dark">What we do</Kicker>
+            <Title className="mt-5 text-white">Everything your business needs to look good online.</Title>
+          </div>
+          <p className="max-w-md text-pretty text-[17px] leading-relaxed text-white/55 lg:col-span-4 lg:col-start-9">
+            Most studios do websites or design. We do both, so your website, your Instagram and your printed menu all look like the
+            same brand.
+          </p>
+        </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.08} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-sand">
-                <Link to={s.href} tabIndex={-1} aria-hidden="true" className="block aspect-[4/3] overflow-hidden">
-                  <Photo base={s.image} alt="" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105" />
-                </Link>
-                <div className="flex flex-1 flex-col p-7">
-                  <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-accent">From {s.from}</p>
-                  <h3 className="mt-2 text-xl font-semibold">
-                    <Link to={s.href} className="transition-colors hover:text-accent">
-                      {s.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-3 text-sm leading-[1.8] text-ink/65">{s.desc}</p>
-                  <ul className="mt-5 flex-1 space-y-2 text-sm text-ink/80">
-                    {s.items.map((it) => (
-                      <li key={it} className="flex gap-2.5">
-                        <Check />
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    to={s.href}
-                    className="mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-accent-deep"
-                  >
-                    Learn More <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </article>
-            </Reveal>
+        <ul className="mt-16 border-b border-white/10 md:mt-24">
+          {services.map((s) => (
+            <li key={s.title}>
+              <Link to={s.href} className="group grid gap-3 border-t border-white/10 py-8 md:grid-cols-12 md:items-center md:gap-6 md:py-10">
+                <h3 className="font-display text-[30px] font-semibold tracking-[-0.035em] transition-colors group-hover:text-white/70 md:col-span-5 md:text-[44px]">
+                  {s.title}
+                </h3>
+                <p className="max-w-md text-[16px] leading-relaxed text-white/55 md:col-span-4">{s.desc}</p>
+                <p className="text-[16px] font-medium text-white/85 md:col-span-2 md:text-right">{s.price}</p>
+                <span className="hidden h-11 w-11 place-items-center justify-self-end rounded-full border border-white/20 transition-colors group-hover:border-white group-hover:bg-white group-hover:text-ink md:col-span-1 md:grid">
+                  <ArrowRight />
+                </span>
+              </Link>
+            </li>
           ))}
+        </ul>
+
+        <div className="mt-12 flex flex-col gap-5 md:flex-row md:items-center">
+          <p className="shrink-0 text-[15px] text-white/45">Websites for</p>
+          <ul className="flex flex-wrap gap-2">
+            {industries.map((i) => (
+              <li key={i.to}>
+                <Link
+                  to={i.to}
+                  className="inline-flex h-10 items-center rounded-full border border-white/15 px-4 text-[14px] text-white/75 transition-colors hover:border-white hover:text-white"
+                >
+                  {i.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>

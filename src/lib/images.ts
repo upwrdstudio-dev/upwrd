@@ -6,16 +6,18 @@ export function thumb(src: string, width: number) {
   return src.replace(/^\/images\//, '/images/thumbs/').replace(/\.jpe?g$/i, `-${width}.webp`)
 }
 
-/** srcSet for full-page screenshots, available at 800 and 1200 wide. */
-export function screenshotSrcSet(src: string) {
-  return `${thumb(src, 800)} 800w, ${thumb(src, 1200)} 1200w`
-}
+// Screenshots of our own sites, captured from the live pages and stored as
+// /images/shots/<name>-<kind>-<width>.webp:
+//   desktop  first screen at 1440×900       → 960, 1440
+//   mobile   first screen at 390×844 (2x)   → 390, 780
+//   detail-N a 1440×900 section close-up    → 800, 1440
+export type ShotKind = 'desktop' | 'mobile' | `detail-${number}`
 
-// Photos and client-site crops are stored as <base>-800.webp and
-// <base>-1600.webp, e.g. /images/stock/sketch-800.webp.
-export const photo = (name: string) => `/images/stock/${name}`
-export const workShot = (name: string) => `/images/work/${name}`
+const widths = (kind: ShotKind) =>
+  kind === 'desktop' ? [960, 1440] : kind === 'mobile' ? [390, 780] : [800, 1440]
 
-export function photoSrc(base: string) {
-  return { src: `${base}-800.webp`, srcSet: `${base}-800.webp 800w, ${base}-1600.webp 1600w` }
+export function shotSrc(name: string, kind: ShotKind) {
+  const ws = widths(kind)
+  const url = (w: number) => `/images/shots/${name}-${kind}-${w}.webp`
+  return { src: url(ws[0]), srcSet: ws.map((w) => `${url(w)} ${w}w`).join(', ') }
 }

@@ -1,62 +1,78 @@
-import { Container, Eyebrow, Btn, Photo, Check } from '../ui'
-import BrowserFrame from '../BrowserFrame'
-import { photo } from '../../lib/images'
+import { Link } from 'react-router-dom'
+import { Container, Btn } from '../ui'
+import { Showcase } from '../Mockups'
 import { projects } from '../../data/projects'
 
-const promises = ['Fixed quotes from RM 1,500', 'You own your website', 'Reply within 1 working day']
+const find = (name: string) => projects.find((p) => p.name === name)!
+
+const facts = [
+  ['Websites from', 'RM 1,500'],
+  ['We reply', 'Within 1 working day'],
+  ['Studio', 'Kuala Lumpur, Malaysia'],
+  ['We speak', 'English · BM · 中文 · 粵語'],
+]
+
+function Label({ children }: { children: string }) {
+  return (
+    <span className="absolute left-3 top-3 z-10 rounded-full bg-white/85 px-3 py-1 text-[12px] font-medium text-ink/75 backdrop-blur md:left-4 md:top-4 md:text-[13px]">
+      {children}
+    </span>
+  )
+}
 
 export default function Hero() {
-  const featured = projects[0]
+  const chihao = find('Chi Hao (吃好)')
+  const brick = find('Justwine')
+  const virtue = find('Virtue Trustee Berhad')
 
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink text-white lg:min-h-[760px]">
-      <Photo
-        base={photo('sketch')}
-        alt="A web designer sketching page layouts beside a phone"
-        eager
-        sizes="100vw"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/40" aria-hidden="true" />
-
-      <Container className="relative grid items-center gap-14 pb-16 pt-32 lg:grid-cols-12 lg:pb-24 lg:pt-36">
-        <div className="lg:col-span-7">
-          <Eyebrow tone="dark">Website design studio · Kuala Lumpur</Eyebrow>
-          <h1 className="mt-5 text-balance text-[36px] font-semibold leading-[1.15] tracking-[-0.01em] sm:text-5xl lg:text-[56px]">
-            Websites that move your business <span className="text-accent-soft">upward.</span>
+    <section className="pt-32 md:pt-44">
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <h1 className="text-balance font-display text-[46px] font-semibold leading-[0.96] tracking-[-0.045em] sm:text-[68px] lg:col-span-8 lg:text-[92px]">
+            Websites that win you customers.
           </h1>
-          <p className="mt-6 max-w-xl text-[15px] leading-[1.85] text-white/80 md:text-base">
-            Website design for small businesses in Kuala Lumpur and across Malaysia: fast, mobile-first websites and on-brand
-            social media design, made to work together and bring in more customers.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Btn to="/#enquire">Free Website Check</Btn>
-            <Btn to="/work" variant="outline-light">
-              See Our Work
-            </Btn>
+          <div className="lg:col-span-4 lg:pb-2">
+            <p className="max-w-md text-pretty text-[17px] leading-relaxed text-ink/60 md:text-[18px]">
+              UPWRD is a design studio in Kuala Lumpur. We design and build websites, online stores and social media design for
+              small businesses across Malaysia.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Btn to="/#enquire" arrow>
+                Start a project
+              </Btn>
+              <Btn to="/work" variant="outline">
+                See our work
+              </Btn>
+            </div>
           </div>
-          <ul className="mt-10 flex flex-col gap-2.5 text-sm text-white/80 sm:flex-row sm:flex-wrap sm:gap-x-7">
-            {promises.map((p) => (
-              <li key={p} className="flex gap-2">
-                <Check className="text-accent-soft" />
-                {p}
-              </li>
-            ))}
-          </ul>
+        </div>
+      </Container>
+
+      <Container className="mt-14 md:mt-20">
+        <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-12">
+          <Link to="/work" aria-label="See the Chi Hao project" className="group relative col-span-2 lg:col-span-6 lg:col-start-4 lg:row-start-1">
+            <Label>Chi Hao · Restaurant</Label>
+            <Showcase project={chihao} layout="browser" panelWidth="(min-width: 1024px) 46vw, 92vw" eager />
+          </Link>
+          <Link to="/work" aria-label="See the Justwine project" className="group relative lg:col-span-3 lg:col-start-1 lg:row-start-1">
+            <Label>The Brick · Steakhouse</Label>
+            <Showcase project={brick} layout="phone" panelWidth="(min-width: 1024px) 22vw, 46vw" eager className="h-full lg:aspect-auto" />
+          </Link>
+          <Link to="/work" aria-label="See the Virtue Trustee project" className="group relative lg:col-span-3 lg:col-start-10 lg:row-start-1">
+            <Label>Virtue Trustee · Corporate</Label>
+            <Showcase project={virtue} layout="phone" panelWidth="(min-width: 1024px) 22vw, 46vw" eager className="h-full lg:aspect-auto" />
+          </Link>
         </div>
 
-        {/* Latest project, framed like a page in a browser. The capture is
-            full-page, so hovering scrolls through the whole site. */}
-        <div className="relative hidden lg:col-span-5 lg:block">
-          <a href={featured.url} target="_blank" rel="noopener noreferrer" className="group block" aria-label={`Visit the ${featured.name} website`}>
-            <BrowserFrame image={featured.image} alt={`${featured.name} website designed by UPWRD`} url={featured.url} aspect="aspect-[4/5]" sizes="440px" />
-          </a>
-          <div className="absolute -bottom-6 -left-8 rounded-xl bg-white px-5 py-4 text-ink shadow-xl shadow-black/30">
-            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-accent">Latest project</p>
-            <p className="mt-1 font-semibold">{featured.name}</p>
-            <p className="text-[13px] text-ink/60">{featured.category}</p>
-          </div>
-        </div>
+        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-ink/10 pt-8 md:mt-20 md:grid-cols-4">
+          {facts.map(([k, v]) => (
+            <div key={k}>
+              <dt className="text-[14px] text-ink/45">{k}</dt>
+              <dd className="mt-1.5 text-[16px] font-medium md:text-[17px]">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </section>
   )

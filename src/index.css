@@ -6,21 +6,21 @@
   html {
     overflow-x: clip;
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
     width: 100%;
-    @apply bg-white font-sans text-[15px] text-ink antialiased;
+    @apply bg-white font-sans text-[16px] text-ink antialiased;
   }
 
   section[id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 5rem;
   }
 
   ::selection {
-    background-color: #2b5bff;
+    background-color: #0c0c0d;
     color: #fff;
   }
 
@@ -39,15 +39,8 @@
   .text-balance {
     text-wrap: balance;
   }
-
-  /* Big outlined step numbers (01, 02, 03). */
-  .num-outline {
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(17, 17, 17, 0.28);
-  }
-  .num-outline-light {
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
+  .text-pretty {
+    text-wrap: pretty;
   }
 }
 

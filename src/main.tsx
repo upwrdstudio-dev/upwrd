@@ -4,9 +4,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import Layout from './Layout'
 // Self-hosted fonts: no render-blocking request to Google Fonts.
-import '@fontsource/poppins/latin-400.css'
-import '@fontsource/poppins/latin-500.css'
-import '@fontsource/poppins/latin-600.css'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/inter-tight'
 import './index.css'
 
 const loadHome = () => import('./pages/HomePage')

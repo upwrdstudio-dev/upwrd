@@ -1,7 +1,5 @@
-import { Container, Eyebrow, Btn, Photo } from '../ui'
+import { Container, Kicker, Title, ArrowLink } from '../ui'
 import Accordion from '../Accordion'
-import Reveal from '../Reveal'
-import { photo } from '../../lib/images'
 import { whatsappLink } from '../../data/site'
 
 export const faqs = [
@@ -45,28 +43,23 @@ export const faqs = [
 
 export default function FAQ() {
   return (
-    <section id="faq" className="bg-sand py-20 md:py-28">
-      <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:order-2 lg:col-span-5">
+    <section id="faq" className="border-t border-ink/10 py-24 md:py-36">
+      <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <Eyebrow>FAQs</Eyebrow>
-            <h2 className="mt-4 text-[28px] font-semibold leading-[1.25] md:text-[38px]">
-              Frequently asked <span className="text-accent">questions</span>
-            </h2>
-            <p className="mt-4 text-[15px] leading-[1.8] text-ink/65">
-              Quick answers to what business owners ask us most. Something else on your mind? Ask us on WhatsApp.
+            <Kicker>FAQ</Kicker>
+            <Title className="mt-5">Questions, answered.</Title>
+            <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-ink/60">
+              What business owners ask us most. Something else on your mind? Ask us directly.
             </p>
-            <Btn to={whatsappLink('Hi UPWRD! I have a question about a website for my business.')} className="mt-7">
+            <ArrowLink to={whatsappLink('Hi UPWRD! I have a question about a website for my business.')} className="mt-7">
               Ask on WhatsApp
-            </Btn>
-            <div className="mt-10 hidden aspect-[4/3] overflow-hidden rounded-2xl lg:block">
-              <Photo base={photo('typing')} alt="Typing a question on a laptop" sizes="40vw" className="h-full w-full object-cover" />
-            </div>
+            </ArrowLink>
           </div>
-        </Reveal>
-        <Reveal delay={0.1} className="lg:order-1 lg:col-span-7">
+        </div>
+        <div className="lg:col-span-7 lg:col-start-6">
           <Accordion items={faqs} />
-        </Reveal>
+        </div>
       </Container>
     </section>
   )

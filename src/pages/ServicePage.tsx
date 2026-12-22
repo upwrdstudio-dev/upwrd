@@ -1,26 +1,32 @@
 import { Link, useParams } from 'react-router-dom'
 import SEO from '../components/SEO'
-import PageBanner from '../components/PageBanner'
-import ProjectCard from '../components/ProjectCard'
+import PageHeader from '../components/PageHeader'
 import GuideCard from '../components/GuideCard'
 import Accordion from '../components/Accordion'
 import Reveal from '../components/Reveal'
-import { Container, SectionTitle, Eyebrow, Btn, Photo, Check } from '../components/ui'
+import { Showcase, ProjectTile } from '../components/Mockups'
+import { Container, Kicker, Title, Btn, Check, ArrowLink } from '../components/ui'
 import NotFoundPage from './NotFoundPage'
 import { servicePages, type ServicePage as Page } from '../data/servicePages'
 import { guideMeta } from '../data/guideMeta'
 import { projects } from '../data/projects'
 import { concepts } from '../data/concepts'
-import { fallbackServiceImage, serviceImages } from '../data/pageImages'
+import { designItems } from '../data/designItems'
 import { SITE_URL, whatsappLink } from '../data/site'
-import { photo } from '../lib/images'
+import { thumb } from '../lib/images'
 
 const allWork = [...projects, ...concepts]
 
+// Pages with no client example of their own borrow the closest one for
+// their header picture; the design page shows design work instead.
+const visualFallback: Record<string, string> = { 'ecommerce-website-malaysia': 'Ondeh Bakehouse' }
+const DESIGN_SLUG = 'social-media-design-malaysia'
+const designPicks = ['pigking-packaging', 'ascobeaut-banner', 'mrpig-packaging', 'ecofoya-sofa']
+
 const steps = [
-  { n: '01', title: 'Free check', body: 'Tell us about your business on WhatsApp. We look at what you have and suggest what would help most.' },
-  { n: '02', title: 'Fixed quote', body: 'A clear scope and price before anything starts. 50% to begin, 50% on completion.' },
-  { n: '03', title: 'Build & launch', body: 'We design, build and refine with you — three rounds of revisions included.' },
+  { title: 'Free check', body: 'Tell us about your business on WhatsApp. We look at what you have and suggest what would help most.' },
+  { title: 'Fixed quote', body: 'A clear scope and price before anything starts. 50% to begin, 50% on completion.' },
+  { title: 'Build & launch', body: 'We design, build and refine with you, with three rounds of revisions included.' },
 ]
 
 function jsonLd(page: Page) {
@@ -62,47 +68,61 @@ export default function ServicePage() {
 
   const work = page.work.map((name) => allWork.find((w) => w.name === name)).filter((w) => w !== undefined)
   const others = servicePages.filter((p) => p.slug !== page.slug)
-  const related = (page.guides ?? []).map((slug) => guideMeta.find((g) => g.slug === slug)).filter((g) => g !== undefined)
-  const banner = serviceImages[page.slug] ?? fallbackServiceImage
-  const detailImage = work[0] ? { base: work[0].cover, alt: `${work[0].name}, a website by UPWRD` } : { base: photo('wireframe'), alt: 'Sketching a website layout' }
+  const related = (page.guides ?? []).map((s) => guideMeta.find((g) => g.slug === s)).filter((g) => g !== undefined)
+  const isDesign = page.slug === DESIGN_SLUG
+  const lead = work[0] ?? allWork.find((w) => w.name === visualFallback[page.slug])
+  const second = work[1] ?? lead
+  const design = designPicks.map((p) => designItems.find((d) => d.image.includes(`/${p}.`))!).filter(Boolean)
 
   return (
     <>
       <SEO path={`/services/${page.slug}`} jsonLd={jsonLd(page)} />
 
-      <PageBanner
-        image={banner.base}
-        imageAlt={banner.alt}
-        eyebrow={page.eyebrow}
-        title={
-          <>
-            {page.heading} <span className="text-accent-soft">{page.headingAccent}</span>
-          </>
-        }
-        intro={page.intro}
+      <PageHeader
         crumbs={[{ to: '/', label: 'Home' }, { to: '/#services', label: 'Services' }, { label: page.label }]}
+        title={`${page.heading} ${page.headingAccent}`}
+        intro={page.intro}
       >
-        <Btn to={whatsappLink(page.whatsapp)}>Chat on WhatsApp</Btn>
-        <Btn to="/#enquire" variant="outline-light">
-          Free Website Check
+        <Btn to={whatsappLink(page.whatsapp)} arrow>
+          Chat on WhatsApp
         </Btn>
-      </PageBanner>
+        <Btn to="/#enquire" variant="outline">
+          Free website check
+        </Btn>
+      </PageHeader>
+
+      <Container>
+        {isDesign ? (
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {design.map((d) => (
+              <div key={d.image} className="aspect-[4/5] overflow-hidden rounded-[18px] bg-stone md:rounded-[22px]">
+                <img
+                  src={thumb(d.image, 720)}
+                  alt={`${d.title}, ${d.category.toLowerCase()} design by UPWRD`}
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          lead && <Showcase project={lead} layout="wide" panelWidth="92vw" eager />
+        )}
+      </Container>
 
       {/* Includes */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="py-24 md:py-36">
         <Container>
-          <Reveal>
-            <SectionTitle center eyebrow="What you get" title={page.includesTitle} />
-          </Reveal>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="max-w-3xl">
+            <Kicker>What you get</Kicker>
+            <Title className="mt-5">{page.includesTitle}</Title>
+          </div>
+          <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
             {page.includes.map((item, i) => (
-              <Reveal key={item.title} delay={(i % 3) * 0.06} className="h-full">
-                <div className="h-full rounded-2xl bg-sand p-7">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-accent text-sm font-semibold text-white">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="mt-5 text-lg font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-[1.8] text-ink/65">{item.body}</p>
+              <Reveal key={item.title} delay={(i % 3) * 0.05}>
+                <div className="border-t border-ink/15 pt-5">
+                  <h3 className="font-display text-[20px] font-semibold tracking-[-0.02em]">{item.title}</h3>
+                  <p className="mt-2.5 text-[16px] leading-relaxed text-ink/60">{item.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -112,21 +132,27 @@ export default function ServicePage() {
 
       {/* Page-specific detail */}
       {page.details && (
-        <section className="bg-sand py-20 md:py-28">
-          <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <Reveal>
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl shadow-xl shadow-ink/10">
-                <Photo base={detailImage.base} alt={detailImage.alt} className="h-full w-full object-cover object-top" />
-              </div>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <Eyebrow>Why it matters</Eyebrow>
-              <h2 className="mt-4 text-[26px] font-semibold leading-[1.25] md:text-[34px]">{page.details.heading}</h2>
-              <div className="mt-5 space-y-4 text-[15px] leading-[1.85] text-ink/70">
+        <section className="bg-stone py-24 md:py-36">
+          <Container className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-6">
+              <Kicker>Why it matters</Kicker>
+              <Title size="md" className="mt-5">
+                {page.details.heading}
+              </Title>
+              <div className="mt-6 space-y-5 text-pretty text-[17px] leading-relaxed text-ink/65">
                 {page.details.body.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
+            </div>
+            <Reveal className="lg:col-span-5 lg:col-start-8">
+              {isDesign ? (
+                <div className="aspect-[4/5] overflow-hidden rounded-[22px] bg-white">
+                  <img src={thumb(design[1].image, 720)} alt={`${design[1].title}, ${design[1].category.toLowerCase()} design by UPWRD`} loading="lazy" className="h-full w-full object-cover object-top" />
+                </div>
+              ) : (
+                second && <Showcase project={second} layout={second.mobile ? 'phone' : 'browser'} panelWidth="(min-width: 1024px) 38vw, 92vw" />
+              )}
             </Reveal>
           </Container>
         </section>
@@ -134,68 +160,70 @@ export default function ServicePage() {
 
       {/* Relevant work */}
       {work.length > 0 && (
-        <section className="bg-ink py-20 text-white md:py-28">
+        <section className={`py-24 md:py-36 ${page.details ? '' : 'bg-stone'}`}>
           <Container>
-            <Reveal>
-              <SectionTitle center tone="dark" eyebrow="Relevant work" title="See it in action" />
-            </Reveal>
-            <div className={`mx-auto mt-12 grid gap-12 md:gap-6 ${work.length > 1 ? 'md:grid-cols-2 lg:grid-cols-3' : 'max-w-md'}`}>
+            <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+              <div>
+                <Kicker>Relevant work</Kicker>
+                <Title className="mt-5">See it in action.</Title>
+              </div>
+              <ArrowLink to="/work" className="shrink-0">
+                All projects
+              </ArrowLink>
+            </div>
+            <div className={`mt-14 grid gap-x-5 gap-y-12 md:mt-20 ${work.length > 2 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
               {work.map((p, i) => (
-                <Reveal key={p.name} delay={i * 0.08}>
-                  <ProjectCard project={p} tone="dark" />
+                <Reveal key={p.name} delay={i * 0.06}>
+                  <ProjectTile
+                    project={p}
+                    layout={work.length > 2 ? 'browser' : 'standard'}
+                    panelWidth={work.length > 2 ? '(min-width: 768px) 30vw, 92vw' : '(min-width: 768px) 46vw, 92vw'}
+                  />
                 </Reveal>
               ))}
-            </div>
-            <div className="mt-12 text-center">
-              <Btn to="/work" variant="white">
-                See All Our Work
-              </Btn>
             </div>
           </Container>
         </section>
       )}
 
       {/* Process + price */}
-      <section className="bg-white py-20 md:py-28">
-        <Container className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <SectionTitle eyebrow="How it works" title={<>Three simple <span className="text-accent">steps</span></>} />
-            </Reveal>
-            <ol className="mt-10 space-y-8">
+      <section className="py-24 md:py-36">
+        <Container className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-6">
+            <Kicker>How it works</Kicker>
+            <Title className="mt-5">Three simple steps.</Title>
+            <ol className="mt-12 border-b border-ink/10">
               {steps.map((s, i) => (
-                <Reveal key={s.n} delay={i * 0.06}>
-                  <li className="flex gap-6">
-                    <span className="num-outline w-[72px] shrink-0 text-[48px] font-medium leading-none" aria-hidden="true">
-                      {s.n}
-                    </span>
-                    <div>
-                      <h3 className="text-lg font-semibold">{s.title}</h3>
-                      <p className="mt-1.5 max-w-md text-[15px] leading-[1.8] text-ink/65">{s.body}</p>
-                    </div>
-                  </li>
-                </Reveal>
+                <li key={s.title} className="grid gap-2 border-t border-ink/10 py-7 sm:grid-cols-[120px_1fr]">
+                  <span className="text-[15px] text-ink/45">Step {i + 1}</span>
+                  <div>
+                    <h3 className="font-display text-[22px] font-semibold tracking-[-0.025em]">{s.title}</h3>
+                    <p className="mt-1.5 max-w-md text-[16px] leading-relaxed text-ink/60">{s.body}</p>
+                  </div>
+                </li>
               ))}
             </ol>
           </div>
-          <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="rounded-2xl bg-ink p-8 text-white md:p-10">
-              <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-accent-soft">{page.price.label}</p>
-              <p className="mt-3 text-4xl font-semibold md:text-5xl">{page.price.value}</p>
-              <p className="mt-3 text-sm text-white/60">{page.price.note}</p>
-              <ul className="mt-7 space-y-2.5 border-t border-white/10 pt-6 text-sm text-white/80">
+          <Reveal className="lg:col-span-5 lg:col-start-8">
+            <div className="rounded-[22px] bg-ink p-8 text-white md:p-10">
+              <p className="text-[15px] text-white/50">{page.price.label}</p>
+              <p className="mt-3 font-display text-[44px] font-semibold leading-none tracking-[-0.04em] md:text-[52px]">{page.price.value}</p>
+              <p className="mt-4 text-[15px] text-white/50">{page.price.note}</p>
+              <ul className="mt-8 space-y-3 border-t border-white/10 pt-7 text-[15px] text-white/80">
                 {['50% to start, 50% on completion', '3 rounds of revisions included', 'You own your website & domain'].map((t) => (
-                  <li key={t} className="flex gap-2.5">
-                    <Check className="text-accent-soft" />
+                  <li key={t} className="flex gap-3">
+                    <Check className="text-white" />
                     {t}
                   </li>
                 ))}
               </ul>
-              <div className="mt-8 flex flex-wrap items-center gap-5">
-                <Btn to={whatsappLink(page.whatsapp)}>Get a Quote</Btn>
-                <Link to="/#pricing" className="text-sm text-white/70 underline decoration-white/30 underline-offset-4 hover:text-white">
+              <div className="mt-9 flex flex-wrap items-center gap-6">
+                <Btn to={whatsappLink(page.whatsapp)} variant="light">
+                  Get a quote
+                </Btn>
+                <ArrowLink to="/#pricing" tone="dark">
                   All pricing
-                </Link>
+                </ArrowLink>
               </div>
             </div>
           </Reveal>
@@ -203,32 +231,29 @@ export default function ServicePage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-sand py-20 md:py-28">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:order-2 lg:col-span-5">
-            <Eyebrow>FAQs</Eyebrow>
-            <h2 className="mt-4 text-[28px] font-semibold leading-[1.25] md:text-[36px]">
-              Common <span className="text-accent">questions</span>
-            </h2>
-            <p className="mt-4 text-[15px] leading-[1.8] text-ink/65">Have a question that isn’t answered here? Ask us on WhatsApp.</p>
-            <Btn to={whatsappLink(page.whatsapp)} className="mt-7">
+      <section className="border-t border-ink/10 py-24 md:py-36">
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
+            <Kicker>FAQ</Kicker>
+            <Title className="mt-5">Common questions.</Title>
+            <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-ink/60">Have a question that isn’t answered here? Ask us directly.</p>
+            <ArrowLink to={whatsappLink(page.whatsapp)} className="mt-7">
               Ask on WhatsApp
-            </Btn>
-          </Reveal>
-          <Reveal delay={0.1} className="lg:order-1 lg:col-span-7">
+            </ArrowLink>
+          </div>
+          <div className="lg:col-span-7 lg:col-start-6">
             <Accordion items={page.faqs} />
-          </Reveal>
+          </div>
         </Container>
       </section>
 
       {/* Related guides */}
       {related.length > 0 && (
-        <section className="bg-white py-20 md:py-28">
+        <section className="bg-stone py-24 md:py-36">
           <Container>
-            <Reveal>
-              <SectionTitle eyebrow="Guides" title={<>Helpful <span className="text-accent">reading</span></>} />
-            </Reveal>
-            <div className="mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+            <Kicker>Guides</Kicker>
+            <Title className="mt-5">Helpful reading.</Title>
+            <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-3">
               {related.map((g, i) => (
                 <Reveal key={g.slug} delay={i * 0.06} className="h-full">
                   <GuideCard guide={g} />
@@ -240,15 +265,15 @@ export default function ServicePage() {
       )}
 
       {/* Other services */}
-      <section className="border-t border-ink/10 bg-white">
-        <Container className="py-14">
-          <p className="text-center text-[12px] font-medium uppercase tracking-[0.12em] text-accent">Also from UPWRD</p>
-          <ul className="mt-5 flex flex-wrap justify-center gap-2">
+      <section className="border-t border-ink/10">
+        <Container className="flex flex-col gap-5 py-14 md:flex-row md:items-center">
+          <p className="shrink-0 text-[15px] text-ink/45">Also from UPWRD</p>
+          <ul className="flex flex-wrap gap-2">
             {others.map((o) => (
               <li key={o.slug}>
                 <Link
                   to={`/services/${o.slug}`}
-                  className="inline-block rounded-full border border-ink/15 px-4 py-2 text-sm text-ink/75 transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex h-10 items-center rounded-full border border-ink/15 px-4 text-[14px] text-ink/70 transition-colors hover:border-ink hover:text-ink"
                 >
                   {o.label}
                 </Link>
