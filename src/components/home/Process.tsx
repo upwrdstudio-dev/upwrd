@@ -1,91 +1,71 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import SectionHeading from '../SectionHeading'
+import { Container, Eyebrow, Photo } from '../ui'
+import Reveal from '../Reveal'
+import { photo } from '../../lib/images'
 
 const steps = [
   {
     n: '01',
-    title: 'Discover',
-    desc: "We audit your website, social presence and branding to find where you're actually losing customers.",
-    points: ['Business & customer audit', 'Clear scope and quote'],
+    title: ['Discover &', 'Plan'],
+    desc: 'We look at your website, social presence and branding to find where you’re losing customers, then agree a clear scope and fixed quote.',
+    points: ['Business & customer audit', 'Fixed quote'],
   },
   {
     n: '02',
-    title: 'Build',
-    desc: 'Your website and design are built together, starting with what brings in customers first.',
-    points: ['Design & development', 'Launch & Google setup'],
+    title: ['Design &', 'Build'],
+    desc: 'Your website and design are made together, starting with what brings in customers first. Three rounds of revisions included.',
+    points: ['Design & development', 'Copywriting'],
   },
   {
     n: '03',
-    title: 'Grow',
-    desc: 'Maintenance, updates and monthly design support — your website and socials keep working long after launch.',
-    points: ['Ongoing support', 'Monthly design'],
+    title: ['Launch &', 'Grow'],
+    desc: 'We launch, set up Google and WhatsApp, and stay on for updates and monthly design, so it keeps working after launch.',
+    points: ['Launch & Google setup', 'Ongoing support'],
   },
 ]
 
-function Step({ step, i, progress }: { step: (typeof steps)[number]; i: number; progress: MotionValue<number> }) {
-  const at = i / steps.length + 0.05
-  const lit = useTransform(progress, [at - 0.05, at], [0, 1])
-  const color = useTransform(lit, [0, 1], ['rgba(255,255,255,0.18)', '#2B5BFF'])
-  // Unlit steps stay readable (AA contrast); the marker still lights up.
-  const textOpacity = useTransform(lit, [0, 1], [0.8, 1])
-
-  return (
-    <motion.div style={{ opacity: textOpacity }} className="relative pl-10 md:pl-0 md:pt-14">
-      <motion.span
-        style={{ backgroundColor: color }}
-        className="absolute left-[3px] top-1.5 h-3 w-3 md:left-0 md:top-[-5px]"
-      />
-      <span className="font-mono text-xs text-white/60">({step.n})</span>
-      <h3 className="mt-3 text-4xl font-medium tracking-tightest md:text-5xl">{step.title}</h3>
-      <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/65">{step.desc}</p>
-      <ul className="mt-6 flex flex-wrap gap-2">
-        {step.points.map((p) => (
-          <li key={p} className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/65">
-            {p}
-          </li>
-        ))}
-      </ul>
-    </motion.div>
-  )
-}
-
-// Steps light up one by one as a rail fills with scroll.
 export default function Process() {
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.75', 'end 0.6'] })
-
   return (
-    <section id="process" data-nav="dark" className="bg-ink py-28 text-paper md:py-40">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionHeading
-          index="05"
-          label="Process"
-          tone="dark"
-          lines={['A clear sequence,', 'not a scramble.']}
-          aside={
-            <p className="max-w-xs text-[15px] leading-relaxed text-white/65">
-              A landing page takes about a week. A full business website, 3–4 weeks.
-            </p>
-          }
-        />
+    <section id="process" className="relative overflow-hidden bg-ink py-20 text-white md:py-28">
+      <Photo base={photo('dark-desk')} alt="" sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-black/80" aria-hidden="true" />
 
-        <div ref={ref} className="relative mt-20 grid gap-14 md:mt-28 md:grid-cols-3 md:gap-10">
-          <div className="absolute bottom-0 left-[8px] top-0 w-px bg-white/10 md:bottom-auto md:left-0 md:right-0 md:top-0 md:h-px md:w-auto">
-            <motion.div
-              style={{ scaleY: scrollYProgress }}
-              className="h-full w-full origin-top bg-accent md:hidden"
-            />
-            <motion.div
-              style={{ scaleX: scrollYProgress }}
-              className="hidden h-full w-full origin-left bg-accent md:block"
-            />
-          </div>
+      <Container className="relative">
+        <div className="grid gap-8 md:grid-cols-2 md:gap-16">
+          <Reveal>
+            <Eyebrow tone="dark">How it works</Eyebrow>
+            <h2 className="mt-4 text-balance text-[28px] font-semibold leading-[1.25] md:text-[38px]">
+              A clear process, <span className="text-accent-soft">from first chat to launch.</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1} className="md:pt-9">
+            <p className="text-[15px] leading-[1.85] text-white/75">
+              No jargon and no surprises. You always know what’s happening next and what it costs. A landing page takes about
+              a week; a full business website, three to four weeks.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-3 md:gap-10">
           {steps.map((s, i) => (
-            <Step key={s.n} step={s} i={i} progress={scrollYProgress} />
+            <Reveal key={s.n} delay={i * 0.08}>
+              <p className="num-outline-light text-[64px] font-medium leading-none" aria-hidden="true">
+                {s.n}.
+              </p>
+              <h3 className="mt-4 text-xl">
+                {s.title[0]} <span className="font-semibold text-accent-soft">{s.title[1]}</span>
+              </h3>
+              <p className="mt-3 text-sm leading-[1.8] text-white/70">{s.desc}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {s.points.map((p) => (
+                  <li key={p} className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/75">
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

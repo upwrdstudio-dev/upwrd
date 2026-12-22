@@ -1,12 +1,13 @@
 import { useState, type FormEvent } from 'react'
-import { motion } from 'framer-motion'
 import { whatsappLink } from '../data/site'
-import { Arrow } from './Button'
+import WhatsAppIcon from './WhatsAppIcon'
 
 const needs = ['A new website', 'Redesign my website', 'Online store', 'Design / social media', 'Not sure yet']
 
 const field =
-  'w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-paper placeholder:text-white/35 outline-none transition-colors focus:border-accent-soft/60 focus:bg-white/[0.07]'
+  'w-full rounded-lg border border-ink/15 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-ink/40 outline-none transition-colors focus:border-accent'
+
+const label = 'mb-1.5 block text-[13px] font-medium text-ink/80'
 
 // "Free website check" form. There's no backend: submitting composes a
 // WhatsApp message with the details and opens it, because owners reply on
@@ -42,20 +43,33 @@ export default function EnquiryForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-5 md:p-8">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <input name="name" placeholder="Your name" aria-label="Your name" autoComplete="name" className={field} />
-        <input name="business" placeholder="Business name" aria-label="Business name" autoComplete="organization" className={field} />
+    <form onSubmit={onSubmit} noValidate className="rounded-2xl bg-white p-6 text-ink shadow-2xl shadow-black/30 md:p-8">
+      <p className="text-xl font-semibold">Get your free website check</p>
+      <p className="mt-1 text-sm text-ink/60">We reply on WhatsApp within 1 working day.</p>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="enq-name" className={label}>
+            Your name
+          </label>
+          <input id="enq-name" name="name" placeholder="e.g. Aisyah" autoComplete="name" className={field} />
+        </div>
+        <div>
+          <label htmlFor="enq-business" className={label}>
+            Business name
+          </label>
+          <input id="enq-business" name="business" placeholder="e.g. Kopi Corner" autoComplete="organization" className={field} />
+        </div>
       </div>
-      <input
-        name="link"
-        placeholder="Current website or Instagram (optional)"
-        aria-label="Current website or Instagram"
-        className={`${field} mt-3`}
-      />
+      <div className="mt-4">
+        <label htmlFor="enq-link" className={label}>
+          Current website or Instagram <span className="font-normal text-ink/45">(optional)</span>
+        </label>
+        <input id="enq-link" name="link" placeholder="www.yourbusiness.com or @yourbusiness" className={field} />
+      </div>
 
       <fieldset className="mt-5">
-        <legend className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">What do you need?</legend>
+        <legend className={label}>What do you need?</legend>
         <div className="flex flex-wrap gap-2">
           {needs.map((n) => (
             <button
@@ -63,47 +77,37 @@ export default function EnquiryForm() {
               type="button"
               onClick={() => setNeed(n)}
               aria-pressed={need === n}
-              className={`relative rounded-full border px-4 py-2 text-sm transition-colors ${
-                need === n ? 'border-transparent text-white' : 'border-white/15 text-white/70 hover:border-white/35 hover:text-white'
+              className={`rounded-full border px-4 py-2 text-[13px] transition-colors ${
+                need === n ? 'border-accent bg-accent text-white' : 'border-ink/15 text-ink/70 hover:border-ink/40 hover:text-ink'
               }`}
             >
-              {need === n && (
-                <motion.span
-                  layoutId="enquiry-need"
-                  className="absolute inset-0 rounded-full bg-accent"
-                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                />
-              )}
-              <span className="relative">{n}</span>
+              {n}
             </button>
           ))}
         </div>
       </fieldset>
 
-      <textarea
-        name="notes"
-        rows={3}
-        placeholder="Anything else? (optional)"
-        aria-label="Anything else"
-        className={`${field} mt-5 resize-none`}
-      />
+      <div className="mt-5">
+        <label htmlFor="enq-notes" className={label}>
+          Anything else? <span className="font-normal text-ink/45">(optional)</span>
+        </label>
+        <textarea id="enq-notes" name="notes" rows={3} className={`${field} resize-none`} />
+      </div>
 
       {error && (
-        <p role="alert" className="mt-3 text-sm text-[#FF9A8A]">
+        <p role="alert" className="mt-3 text-sm text-[#C62828]">
           {error}
         </p>
       )}
 
       <button
         type="submit"
-        className="group mt-5 flex w-full items-center justify-between gap-3 rounded-full bg-[#25D366] py-2 pl-6 pr-2 font-medium text-[#062B16] transition-transform duration-500 ease-out-expo hover:scale-[1.01]"
+        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-[#062B16] transition-colors hover:bg-[#1fbe5b]"
       >
-        <span>Send on WhatsApp</span>
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-[#062B16] text-[#25D366] transition-transform duration-500 ease-out-expo group-hover:rotate-45">
-          <Arrow className="h-4 w-4" />
-        </span>
+        <WhatsAppIcon className="h-4 w-4" />
+        Send on WhatsApp
       </button>
-      <p className="mt-3 text-center text-xs text-white/45">Opens WhatsApp with your details filled in — nothing is sent until you tap send.</p>
+      <p className="mt-3 text-center text-xs text-ink/50">Opens WhatsApp with your details filled in. Nothing is sent until you tap send.</p>
     </form>
   )
 }

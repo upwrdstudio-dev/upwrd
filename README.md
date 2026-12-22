@@ -1,6 +1,6 @@
 # UPWRD Studio — Website
 
-Built with React + TypeScript + Tailwind CSS (Vite), animated with Framer Motion, GSAP ScrollTrigger and Lenis smooth scroll.
+Built with React + TypeScript + Tailwind CSS (Vite), with light fade-in animations from Framer Motion.
 
 ## Run locally
 
@@ -25,30 +25,36 @@ Output goes to the `dist/` folder — upload that to any static host
 ```
 src/
   components/
-    home/            — homepage sections (Hero, Services, Work, Process, Pricing, FAQ…)
-    Logo.tsx         — the UPWRD mark + wordmark (single source for the logo geometry)
-    Nav.tsx          — floating nav + mobile menu
-    Footer.tsx       — contact section + footer
-    Preloader.tsx    — first-visit intro (once per session)
-    RouteCurtain.tsx — page-change transition
+    home/            — homepage sections (Hero, Services, Work, Pricing, FAQ…)
+    ui.tsx           — shared pieces: Container, Photo, Eyebrow, SectionTitle, Btn
+    PageBanner.tsx   — photo banner at the top of inner pages
+    Nav.tsx          — top bar (transparent over banners, white on scroll) + mobile menu
+    Footer.tsx       — free-website-check form band + footer
   data/
-    projects.ts      — website portfolio
+    projects.ts      — client websites (screenshots, cover and detail crops)
+    concepts.ts      — concept sites
     designItems.ts   — design portfolio images
-    site.ts          — email, Instagram, site URL
-  pages/             — Home, Work, Design, 404
+    pageImages.ts    — banner/card photos for service pages and guides
+    site.ts          — email, WhatsApp, Instagram, site URL
+  pages/             — Home, Work, Design, About, Services, Guides, 404
+public/images/
+  stock/             — photos (Unsplash, free licence) as <name>-800.webp / -1600.webp
+  work/              — crops of client websites as <name>-800.webp / -1600.webp
 public/brand/        — logo files (SVG), app icon, social share image
 ```
 
 ## Editing content
 
 - **Portfolio projects:** edit `src/data/projects.ts` (screenshots go in `public/images/`)
+- **Photos:** add <name>-800.webp and <name>-1600.webp to public/images/stock/, then use photo('<name>')
 - **Design work:** edit `src/data/designItems.ts` (images go in `public/images/design/`)
 - **Contact details:** edit `src/data/site.ts`
 - **Services / pricing / FAQ copy:** the arrays at the top of each file in `src/components/home/`
 
 ## Brand
 
-- Colours: Ink `#0A0A0A`, Paper `#F3F3EF`, Electric blue `#3651FF`
-- Type: Geist (headings & body), Instrument Serif italic (accent words), Geist Mono (labels)
+- Colours: Ink `#111111`, Sand `#F6F4EF` (alternate sections), Blue `#2B5BFF` (accent, from the logo)
+- Type: Poppins (headings & body)
+- Style: full-width photo banners with a dark overlay, small blue eyebrow labels, two-tone headings, pill buttons
 - Logo files: `public/brand/` — `upwrd-logo.svg` (for light backgrounds), `upwrd-logo-white.svg` (dark),
   `upwrd-mark.svg` / `upwrd-mark-white.svg` (symbol only), `upwrd-app-icon.png` (profile pictures, app icon)

@@ -1,74 +1,63 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import HeroShader from './HeroShader'
-import TextReveal from '../TextReveal'
-import Button from '../Button'
+import { Container, Eyebrow, Btn, Photo, Check } from '../ui'
+import BrowserFrame from '../BrowserFrame'
+import { photo } from '../../lib/images'
+import { projects } from '../../data/projects'
+
+const promises = ['Fixed quotes from RM 1,500', 'You own your website', 'Reply within 1 working day']
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '35%'])
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0])
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.2])
+  const featured = projects[0]
 
   return (
-    <section ref={ref} data-nav="dark" className="relative h-[100svh] min-h-[640px] overflow-hidden bg-ink text-paper">
-      <motion.div style={{ scale: bgScale }} className="absolute inset-0">
-        <HeroShader className="absolute inset-0" />
-      </motion.div>
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink text-white lg:min-h-[760px]">
+      <Photo
+        base={photo('sketch')}
+        alt="A web designer sketching page layouts beside a phone"
+        eager
+        sizes="100vw"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/40" aria-hidden="true" />
 
-      {/* Faint column guides give the open field some architecture. */}
-      <div className="pointer-events-none absolute inset-0 mx-auto hidden max-w-7xl grid-cols-4 px-8 md:grid" aria-hidden="true">
-        {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="border-l border-white/[0.06] last:border-r" />
-        ))}
-      </div>
-
-      <motion.div
-        style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-between px-5 pb-8 pt-28 md:px-8 md:pb-12 md:pt-32"
-      >
-        <div
-          className="flex justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-white/60"
-        >
-          <span className="flex items-center gap-2.5">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-soft opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-soft" />
-            </span>
-            Web design studio
-          </span>
-          <span>Kuala Lumpur</span>
+      <Container className="relative grid items-center gap-14 pb-16 pt-32 lg:grid-cols-12 lg:pb-24 lg:pt-36">
+        <div className="lg:col-span-7">
+          <Eyebrow tone="dark">Website design studio · Kuala Lumpur</Eyebrow>
+          <h1 className="mt-5 text-balance text-[36px] font-semibold leading-[1.15] tracking-[-0.01em] sm:text-5xl lg:text-[56px]">
+            Websites that move your business <span className="text-accent-soft">upward.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-[15px] leading-[1.85] text-white/80 md:text-base">
+            Website design for small businesses in Kuala Lumpur and across Malaysia: fast, mobile-first websites and on-brand
+            social media design, made to work together and bring in more customers.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Btn to="/#enquire">Free Website Check</Btn>
+            <Btn to="/work" variant="outline-light">
+              See Our Work
+            </Btn>
+          </div>
+          <ul className="mt-10 flex flex-col gap-2.5 text-sm text-white/80 sm:flex-row sm:flex-wrap sm:gap-x-7">
+            {promises.map((p) => (
+              <li key={p} className="flex gap-2">
+                <Check className="text-accent-soft" />
+                {p}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div>
-          <TextReveal
-            as="h1"
-            stagger={0.1}
-            lines={[
-              'Websites that',
-              'move your business',
-              <span className="font-serif font-normal italic tracking-[-0.02em] text-accent-soft">upward.</span>,
-            ]}
-            className="text-[9.4vw] font-medium leading-[0.92] tracking-tightest md:text-[7vw] 2xl:text-[7.75rem]"
-          />
-
-          <div className="mt-10 grid gap-8 border-t border-white/15 pt-6 md:mt-14 md:grid-cols-12 md:items-center">
-            <p className="max-w-md text-base leading-relaxed text-white/65 md:col-span-6 md:text-lg">
-              Website design for small businesses in Kuala Lumpur and across Malaysia: fast, mobile-first websites and
-              on-brand social media design, made to work together and bring in more customers.
-            </p>
-            <div className="flex flex-wrap gap-3 md:col-span-6 md:justify-end">
-              <Button to="/#enquire" variant="accent">
-                Free website check
-              </Button>
-              <Button to="/#work" variant="outline-light">
-                See our work
-              </Button>
-            </div>
+        {/* Latest project, framed like a page in a browser. The capture is
+            full-page, so hovering scrolls through the whole site. */}
+        <div className="relative hidden lg:col-span-5 lg:block">
+          <a href={featured.url} target="_blank" rel="noopener noreferrer" className="group block" aria-label={`Visit the ${featured.name} website`}>
+            <BrowserFrame image={featured.image} alt={`${featured.name} website designed by UPWRD`} url={featured.url} aspect="aspect-[4/5]" sizes="440px" />
+          </a>
+          <div className="absolute -bottom-6 -left-8 rounded-xl bg-white px-5 py-4 text-ink shadow-xl shadow-black/30">
+            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-accent">Latest project</p>
+            <p className="mt-1 font-semibold">{featured.name}</p>
+            <p className="text-[13px] text-ink/60">{featured.category}</p>
           </div>
         </div>
-      </motion.div>
+      </Container>
     </section>
   )
 }

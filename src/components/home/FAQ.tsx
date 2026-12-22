@@ -1,9 +1,8 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import SectionHeading from '../SectionHeading'
+import { Container, Eyebrow, Btn, Photo } from '../ui'
+import Accordion from '../Accordion'
 import Reveal from '../Reveal'
-import { EASE_OUT } from '../../lib/motion'
-import { CONTACT, whatsappLink } from '../../data/site'
+import { photo } from '../../lib/images'
+import { whatsappLink } from '../../data/site'
 
 export const faqs = [
   {
@@ -44,86 +43,31 @@ export const faqs = [
   },
 ]
 
-function Item({ q, a, open, onToggle, i }: { q: string; a: string; open: boolean; onToggle: () => void; i: number }) {
-  return (
-    <div className="border-b border-ink/10">
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        className="group flex w-full items-center justify-between gap-6 py-6 text-left md:py-8"
-      >
-        <span className="flex items-baseline gap-5">
-          <span className="font-mono text-[11px] text-ink/45">0{i + 1}</span>
-          <span className="text-xl font-medium tracking-[-0.03em] transition-colors duration-300 group-hover:text-accent md:text-2xl">
-            {q}
-          </span>
-        </span>
-        <span
-          className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-colors duration-500 ${
-            open ? 'border-accent bg-accent text-white' : 'border-ink/15 text-ink'
-          }`}
-        >
-          <span className="absolute h-[1.5px] w-3.5 bg-current" />
-          <motion.span
-            className="absolute h-3.5 w-[1.5px] bg-current"
-            animate={{ rotate: open ? 90 : 0, opacity: open ? 0 : 1 }}
-            transition={{ duration: 0.4, ease: EASE_OUT }}
-          />
-        </span>
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.5, ease: EASE_OUT }}
-            className="overflow-hidden"
-          >
-            <p className="max-w-2xl pb-8 pl-10 text-[15px] leading-relaxed text-ink/65 md:text-base">{a}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
-
 export default function FAQ() {
-  const [open, setOpen] = useState<number | null>(0)
-
   return (
-    <section id="faq" className="border-t border-ink/10 bg-paper py-28 md:py-40">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 md:grid-cols-12 md:px-8">
-        <div className="md:col-span-5">
-          <div className="md:sticky md:top-32">
-            <SectionHeading index="07" label="FAQ" lines={['Questions,', 'answered.']} />
-            <Reveal delay={0.2}>
-              <p className="mt-8 max-w-xs text-[15px] leading-relaxed text-ink/65">
-                Something else on your mind?{' '}
-                <a
-                  href={whatsappLink('Hi UPWRD! I have a question about a website for my business.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-accent"
-                >
-                  Ask us on WhatsApp
-                </a>
-                .
-              </p>
-            </Reveal>
+    <section id="faq" className="bg-sand py-20 md:py-28">
+      <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="lg:order-2 lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <Eyebrow>FAQs</Eyebrow>
+            <h2 className="mt-4 text-[28px] font-semibold leading-[1.25] md:text-[38px]">
+              Frequently asked <span className="text-accent">questions</span>
+            </h2>
+            <p className="mt-4 text-[15px] leading-[1.8] text-ink/65">
+              Quick answers to what business owners ask us most. Something else on your mind? Ask us on WhatsApp.
+            </p>
+            <Btn to={whatsappLink('Hi UPWRD! I have a question about a website for my business.')} className="mt-7">
+              Ask on WhatsApp
+            </Btn>
+            <div className="mt-10 hidden aspect-[4/3] overflow-hidden rounded-2xl lg:block">
+              <Photo base={photo('typing')} alt="Typing a question on a laptop" sizes="40vw" className="h-full w-full object-cover" />
+            </div>
           </div>
-        </div>
-        <div className="md:col-span-7">
-          <div className="border-t border-ink/10">
-            {faqs.map((f, i) => (
-              <Reveal key={f.q} delay={i * 0.05} y={16}>
-                <Item q={f.q} a={f.a} i={i} open={open === i} onToggle={() => setOpen(open === i ? null : i)} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
+        </Reveal>
+        <Reveal delay={0.1} className="lg:order-1 lg:col-span-7">
+          <Accordion items={faqs} />
+        </Reveal>
+      </Container>
     </section>
   )
 }

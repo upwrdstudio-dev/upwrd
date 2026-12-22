@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import SEO from '../components/SEO'
-import PageHeader from '../components/PageHeader'
+import PageBanner from '../components/PageBanner'
 import Lightbox from '../components/Lightbox'
+import { Container } from '../components/ui'
 import { designItems, shuffle } from '../data/designItems'
-import { thumb } from '../lib/images'
-import { EASE_OUT } from '../lib/motion'
+import { photo, thumb } from '../lib/images'
 
 const categories = ['All', ...Array.from(new Set(designItems.map((i) => i.category)))]
 
@@ -17,74 +16,62 @@ export default function DesignPage() {
   const filtered = active === 'All' ? items : items.filter((i) => i.category === active)
 
   return (
-    <div className="bg-paper">
+    <>
       <SEO path="/design" />
+      <PageBanner
+        image={photo('swatches')}
+        imageAlt="Colour swatches and design work on a desk"
+        eyebrow="Design portfolio"
+        title="Design Work"
+        intro="Social campaigns, packaging and marketing materials for F&B, beauty and furniture brands."
+        crumbs={[{ to: '/', label: 'Home' }, { label: 'Design' }]}
+      />
 
-      <PageHeader eyebrow="Design portfolio" title="Design" count={designItems.length}>
-        <p className="max-w-md text-[15px] leading-relaxed text-ink/65 md:text-base">
-          Social campaigns, packaging and marketing collateral for F&amp;B, beauty and furniture brands.
-        </p>
-        <div className="-mx-1 flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by category">
-          {categories.map((c) => (
-            <button
-              key={c}
-              type="button"
-              role="tab"
-              aria-selected={active === c}
-              onClick={() => setActive(c)}
-              className={`relative rounded-full px-4 py-2 text-sm transition-colors duration-300 ${
-                active === c ? 'text-paper' : 'text-ink/65 hover:text-ink'
-              }`}
-            >
-              {active === c && (
-                <motion.span
-                  layoutId="design-filter"
-                  className="absolute inset-0 rounded-full bg-ink"
-                  transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                />
-              )}
-              <span className="relative">{c}</span>
-            </button>
-          ))}
-        </div>
-      </PageHeader>
+      <section className="bg-white py-14 md:py-20">
+        <Container>
+          <div className="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Filter by category">
+            {categories.map((c) => (
+              <button
+                key={c}
+                type="button"
+                role="tab"
+                aria-selected={active === c}
+                onClick={() => setActive(c)}
+                className={`rounded-full border px-5 py-2 text-sm transition-colors ${
+                  active === c ? 'border-accent bg-accent text-white' : 'border-ink/15 text-ink/70 hover:border-ink/40 hover:text-ink'
+                }`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
 
-      <section className="mx-auto max-w-7xl px-3 pb-28 md:px-8 md:pb-40">
-        <motion.div layout className="columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((item, i) => (
-              <motion.button
+          <div className="mt-10 columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4">
+            {filtered.map((item) => (
+              <button
                 key={item.image}
                 type="button"
-                layout
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.7, delay: Math.min(i * 0.04, 0.4), ease: EASE_OUT }}
                 onClick={() => setLightboxIndex(items.indexOf(item))}
-                data-cursor="Open"
-                className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl bg-ink/5 text-left md:mb-4"
+                className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl bg-ink/5 text-left md:mb-4"
               >
                 <img
                   loading="lazy"
                   src={thumb(item.image, 720)}
                   decoding="async"
-                  alt={`${item.category} — ${item.title}`}
-                  className="block h-auto w-full transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+                  alt={`${item.category}: ${item.title}`}
+                  className="block h-auto w-full transition-transform duration-700 ease-out-expo group-hover:scale-105"
                 />
-                <div className="absolute inset-x-2 bottom-2 translate-y-2 rounded-xl bg-ink/75 px-3 py-2 opacity-0 backdrop-blur-md transition-all duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100">
-                  <span className="block font-mono text-[10px] uppercase leading-snug tracking-[0.12em] text-accent-soft">
-                    {item.category}
-                  </span>
-                  <span className="mt-0.5 block text-xs leading-snug text-white md:text-sm">{item.title}</span>
+                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/75 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-accent-soft">{item.category}</span>
+                  <span className="text-sm font-medium text-white">{item.title}</span>
                 </div>
-              </motion.button>
+              </button>
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </div>
+        </Container>
       </section>
 
       <Lightbox items={items} index={lightboxIndex} onClose={() => setLightboxIndex(null)} onNavigate={setLightboxIndex} />
-    </div>
+    </>
   )
 }

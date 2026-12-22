@@ -6,14 +6,20 @@ export default {
     extend: {
       colors: {
         ink: {
-          DEFAULT: '#0A0A0A',
-          900: '#111111',
-          800: '#1A1A1A',
+          DEFAULT: '#111111',
+          900: '#161616',
+          800: '#1C1C1C',
           700: '#2A2A2A',
         },
+        // Warm neutral for alternate sections and card bodies.
+        sand: {
+          DEFAULT: '#F6F4EF',
+          dark: '#ECE8E0',
+        },
+        // Kept for the concept sites and older class names.
         paper: {
-          DEFAULT: '#F3F3EF',
-          dim: '#E8E8E2',
+          DEFAULT: '#F6F4EF',
+          dim: '#ECE8E0',
         },
         accent: {
           DEFAULT: '#2B5BFF',
@@ -22,16 +28,13 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Geist Variable"', 'Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
-        mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
+        sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       transitionTimingFunction: {
         'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
-        'in-out-quart': 'cubic-bezier(0.76, 0, 0.24, 1)',
       },
-      letterSpacing: {
-        tightest: '-0.055em',
+      maxWidth: {
+        site: '1200px',
       },
     },
   },

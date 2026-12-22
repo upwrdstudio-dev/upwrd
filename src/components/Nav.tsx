@@ -1,95 +1,33 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Logo from './Logo'
-import RollText from './RollText'
+import WhatsAppIcon from './WhatsAppIcon'
 import { lockScroll } from '../lib/scroll'
-import { EASE_IN_OUT, EASE_OUT, hasFinePointer } from '../lib/motion'
 import { CONTACT, whatsappLink } from '../data/site'
 
 const links = [
+  { to: '/', label: 'Home' },
   { to: '/#services', label: 'Services' },
   { to: '/work', label: 'Work' },
   { to: '/design', label: 'Design' },
-  { to: '/guides', label: 'Guides' },
   { to: '/#pricing', label: 'Pricing' },
+  { to: '/guides', label: 'Guides' },
   { to: '/about', label: 'About' },
 ]
 
-// Vertical centre of the floating bar, where we sample what's underneath.
-const PROBE_Y = 44
-
-const themes = {
-  dark: {
-    bar: 'border-white/10 bg-ink/80 text-paper shadow-[0_10px_40px_-12px_rgba(0,0,0,0.6)]',
-    link: 'text-white/65 hover:text-white',
-    active: 'text-white',
-    hover: 'bg-white/10',
-    button: 'bg-white/10 hover:bg-white/15',
-  },
-  light: {
-    bar: 'border-ink/[0.08] bg-white/80 text-ink shadow-[0_10px_40px_-14px_rgba(10,10,10,0.22)]',
-    link: 'text-ink/65 hover:text-ink',
-    active: 'text-ink',
-    hover: 'bg-ink/[0.06]',
-    button: 'bg-ink/[0.06] hover:bg-ink/10',
-  },
-}
-
 export default function Nav() {
   const [open, setOpen] = useState(false)
-  const [hidden, setHidden] = useState(false)
-  const [hovered, setHovered] = useState<string | null>(null)
-  const [surface, setSurface] = useState<'dark' | 'light'>('dark')
-  const { pathname } = useLocation()
-  const { scrollY } = useScroll()
-
-  // Sections marked data-nav="dark" flip the bar to its dark skin; everything
-  // else gets the light one, so it always contrasts with what's behind it.
-  const probe = useCallback(() => {
-    const overDark = Array.from(document.querySelectorAll<HTMLElement>('[data-nav="dark"]')).some((el) => {
-      const r = el.getBoundingClientRect()
-      return r.top <= PROBE_Y && r.bottom >= PROBE_Y
-    })
-    setSurface(overDark ? 'dark' : 'light')
-  }, [])
-
-  // Hide-on-scroll is for mouse/trackpad only. On iOS Safari, a fixed bar that
-  // has been slid away and back with a transform keeps receiving taps at its
-  // old position, so the visible menu button stops responding anywhere but
-  // the top of the page. On touch screens the bar simply stays pinned.
-  const [autoHide] = useState(hasFinePointer)
-
-  // Hide only after sustained downward travel, so small scroll jitter can't
-  // pull the bar away just as someone reaches for it.
-  const travel = useRef(0)
-  const holdUntil = useRef(0)
-  useMotionValueEvent(scrollY, 'change', (y) => {
-    probe()
-    if (!autoHide) return
-    const d = y - (scrollY.getPrevious() ?? y)
-    if (d !== 0) travel.current = d > 0 === travel.current > 0 ? travel.current + d : d
-    if (y < 160 || travel.current < -6) setHidden(false)
-    else if (travel.current > 48 && performance.now() > holdUntil.current) setHidden(true)
-  })
-
-  // Touching the bar pins it in place long enough for the tap to land.
-  const holdVisible = () => {
-    holdUntil.current = performance.now() + 1200
-    travel.current = 0
-    setHidden(false)
-  }
+  const [scrolled, setScrolled] = useState(false)
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
-    setOpen(false)
-    // Pages are lazy-loaded, so re-sample a few times while content mounts.
-    const timers = [0, 120, 450, 1000].map((t) => setTimeout(probe, t))
-    window.addEventListener('resize', probe)
-    return () => {
-      timers.forEach(clearTimeout)
-      window.removeEventListener('resize', probe)
-    }
-  }, [pathname, probe])
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => setOpen(false), [pathname, hash])
 
   useEffect(() => {
     if (!open) return
@@ -97,138 +35,104 @@ export default function Nav() {
     return () => lockScroll(false)
   }, [open])
 
-  const t = themes[open ? 'dark' : surface]
+  // Every page opens on a dark photo banner, so the bar starts transparent
+  // with white text and turns solid white once the page scrolls.
+  const solid = scrolled || open
+  const isActive = (to: string) => (to === '/' ? pathname === '/' && !hash : to.startsWith('/#') ? pathname === '/' && hash === to.slice(1) : pathname.startsWith(to))
 
   return (
-    <>
-      {/* A zero-height sticky rail rather than position: fixed. Recent iOS
-          Safari can paint a fixed top bar well below where it hit-tests
-          (drawn ~100pt down the page, taps still going to the top), which
-          made the menu button unresponsive once scrolled. Sticky elements
-          scroll with the document itself, so paint and hit area stay in
-          sync; the zero height lets the bar float over the hero as before. */}
-      <div className="sticky top-0 z-[300] h-0">
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="menu-sheet absolute inset-x-0 top-0 flex flex-col justify-between bg-ink px-6 pb-8 pt-28 text-paper md:px-10 lg:hidden"
-            initial={{ clipPath: 'circle(0% at 92% 6%)' }}
-            animate={{ clipPath: 'circle(150% at 92% 6%)' }}
-            exit={{ clipPath: 'circle(0% at 92% 6%)' }}
-            transition={{ duration: 0.8, ease: EASE_IN_OUT }}
-          >
-            <nav className="flex flex-col">
-              {[...links, { to: '/#enquire', label: 'Contact' }].map((l, i) => (
-                <div key={l.to} className="overflow-hidden border-b border-white/10">
-                  <motion.div
-                    initial={{ y: '100%' }}
-                    animate={{ y: 0 }}
-                    exit={{ y: '100%' }}
-                    transition={{ duration: 0.7, delay: 0.15 + i * 0.05, ease: EASE_OUT }}
-                  >
-                    <Link
-                      to={l.to}
-                      onClick={() => setOpen(false)}
-                      className="flex items-baseline justify-between py-3 text-[2.6rem] font-medium leading-tight tracking-tightest md:text-6xl"
-                    >
-                      {l.label}
-                      <span className="font-mono text-xs tracking-normal text-white/50">0{i + 1}</span>
-                    </Link>
-                  </motion.div>
-                </div>
-              ))}
-            </nav>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, delay: 0.5, ease: EASE_OUT }}
-              className="flex flex-col gap-2 text-sm text-white/65"
-            >
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-paper">
-                WhatsApp {CONTACT.whatsappDisplay}
-              </a>
-              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-              <a href={CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer">
-                Instagram — {CONTACT.instagram}
-              </a>
-              <a href={CONTACT.facebookUrl} target="_blank" rel="noopener noreferrer">
-                Facebook — UPWRD Studio
-              </a>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <motion.header
-        onPointerDownCapture={holdVisible}
-        // No animate prop on touch screens: the header never gets a transform.
-        animate={autoHide ? { y: hidden && !open ? '-140%' : '0%' } : undefined}
-        transition={{ duration: 0.6, ease: EASE_OUT }}
-        className="relative px-3 pt-3 md:px-6 md:pt-5"
+    // A zero-height sticky rail rather than position: fixed. Recent iOS
+    // Safari can paint a fixed top bar below where it hit-tests, which made
+    // the menu button unresponsive once scrolled; sticky stays in sync.
+    <div className="sticky top-0 z-[300] h-0">
+      <header
+        className={`transition-[background-color,box-shadow,color] duration-300 ${
+          solid ? 'bg-white text-ink shadow-[0_2px_20px_-8px_rgba(0,0,0,0.18)]' : 'bg-transparent text-white'
+        }`}
       >
-        <div
-          className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border pl-5 pr-2 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,color,box-shadow] duration-500 md:pl-6 ${t.bar}`}
-        >
+        <div className={`mx-auto flex max-w-site items-center justify-between px-5 transition-[height] duration-300 md:px-8 ${solid ? 'h-16' : 'h-20'}`}>
           <Link to="/" aria-label="UPWRD Studio home" className="-my-2 py-2">
-            <Logo className="w-[100px]" />
+            <Logo className="w-[104px]" />
           </Link>
 
-          <nav className="hidden items-center lg:flex" onMouseLeave={() => setHovered(null)}>
+          <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
             {links.map((l) => {
-              const active = pathname === l.to
+              const active = isActive(l.to)
               return (
                 <Link
                   key={l.to}
                   to={l.to}
-                  onMouseEnter={() => setHovered(l.to)}
-                  className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 ${active ? t.active : t.link}`}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative py-2 text-[14px] font-medium transition-colors ${
+                    active ? (solid ? 'text-accent' : 'text-white') : solid ? 'text-ink/75 hover:text-accent' : 'text-white/85 hover:text-white'
+                  }`}
                 >
-                  {hovered === l.to && (
-                    <motion.span
-                      layoutId="nav-hover"
-                      className={`absolute inset-0 rounded-full transition-colors duration-500 ${t.hover}`}
-                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                    />
-                  )}
-                  <span className="relative">{l.label}</span>
-                  {active && <span className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 bg-accent" />}
+                  {l.label}
+                  {active && <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-accent" />}
                 </Link>
               )
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Link
               to="/#enquire"
-              className="group hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-deep sm:inline-flex"
+              className={`hidden rounded-full px-5 py-2.5 text-[13px] font-medium transition-colors sm:inline-flex ${
+                solid ? 'bg-accent text-white hover:bg-accent-deep' : 'border border-white/70 text-white hover:bg-white hover:text-ink'
+              }`}
             >
-              <RollText>Free website check</RollText>
+              Free Website Check
             </Link>
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
-              className={`grid h-10 w-10 touch-manipulation place-items-center rounded-full transition-colors duration-500 lg:hidden ${t.button}`}
+              className="grid h-10 w-10 touch-manipulation place-items-center lg:hidden"
             >
-              <span className="relative block h-3 w-5">
-                <motion.span
-                  className="absolute left-0 top-0 h-[1.5px] w-full bg-current"
-                  animate={open ? { y: 5.25, rotate: 45 } : { y: 0, rotate: 0 }}
-                  transition={{ duration: 0.4, ease: EASE_OUT }}
-                />
-                <motion.span
-                  className="absolute bottom-0 left-0 h-[1.5px] w-full bg-current"
-                  animate={open ? { y: -5.25, rotate: -45 } : { y: 0, rotate: 0 }}
-                  transition={{ duration: 0.4, ease: EASE_OUT }}
-                />
+              <span className="relative block h-3.5 w-6">
+                <span className={`absolute left-0 h-[2px] w-full bg-current transition-transform duration-300 ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
+                <span className={`absolute left-0 top-1.5 h-[2px] w-full bg-current transition-opacity duration-300 ${open ? 'opacity-0' : ''}`} />
+                <span className={`absolute left-0 h-[2px] w-full bg-current transition-transform duration-300 ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
               </span>
             </button>
           </div>
         </div>
-      </motion.header>
-      </div>
-    </>
+      </header>
+
+      {open && (
+        <div className="menu-sheet absolute inset-x-0 top-16 overflow-y-auto bg-white px-5 pb-10 pt-4 text-ink lg:hidden">
+          <nav aria-label="Mobile" className="flex flex-col">
+            {[...links, { to: '/#enquire', label: 'Contact' }].map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                onClick={() => setOpen(false)}
+                className={`border-b border-ink/10 py-4 text-lg font-medium ${isActive(l.to) ? 'text-accent' : ''}`}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="mt-8 flex flex-col gap-3">
+            <Link to="/#enquire" onClick={() => setOpen(false)} className="rounded-full bg-accent px-6 py-3.5 text-center text-sm font-medium text-white">
+              Free Website Check
+            </Link>
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-medium text-[#062B16]"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              WhatsApp {CONTACT.whatsappDisplay}
+            </a>
+          </div>
+          <p className="mt-8 text-sm text-ink/60">
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </p>
+        </div>
+      )}
+    </div>
   )
 }

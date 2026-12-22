@@ -1,4 +1,5 @@
 import type { Project } from './projects'
+import { photo } from '../lib/images'
 
 // Self-initiated concept sites for fictional businesses. They live at
 // /concepts/<slug> and are noindexed; the card screenshots are generated
@@ -11,6 +12,7 @@ export const concepts: Project[] = [
     tags: ['Concept', 'F&B', 'Ordering'],
     url: '/concepts/ondeh-bakehouse',
     image: '/images/concepts/ondeh-bakehouse.jpg',
+    cover: photo('ondeh-space'),
   },
   {
     name: 'Halia House',
@@ -19,6 +21,7 @@ export const concepts: Project[] = [
     tags: ['Concept', 'Beauty', 'Booking'],
     url: '/concepts/halia-house',
     image: '/images/concepts/halia-house.jpg',
+    cover: photo('halia-facial'),
   },
   {
     name: 'Northline Advisory',
@@ -27,5 +30,6 @@ export const concepts: Project[] = [
     tags: ['Concept', 'Professional services', 'Calculator'],
     url: '/concepts/northline-advisory',
     image: '/images/concepts/northline-advisory.jpg',
+    cover: photo('northline-meeting'),
   },
 ]

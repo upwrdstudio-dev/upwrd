@@ -1,59 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import TextReveal from './TextReveal'
-import Reveal from './Reveal'
-import Magnetic from './Magnetic'
-import CircleText from './CircleText'
-import { Eyebrow } from './SectionHeading'
-import { Arrow } from './Button'
-import { MARK_BLOCK, MARK_U } from './Logo'
-import { LOCKUP_WIDTH, WORDMARK_PATH } from './logoPaths'
+import Logo from './Logo'
 import EnquiryForm from './EnquiryForm'
 import WhatsAppIcon from './WhatsAppIcon'
+import { Container, Eyebrow, Photo, Btn } from './ui'
 import { CONTACT, whatsappLink } from '../data/site'
 import { servicePages } from '../data/servicePages'
-
-function LocalTime() {
-  const [time, setTime] = useState('')
-
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Kuala_Lumpur',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-    })
-    const update = () => setTime(fmt.format(new Date()))
-    update()
-    const id = setInterval(update, 1000)
-    return () => clearInterval(id)
-  }, [])
-
-  return <span className="tabular-nums">{time}</span>
-}
-
-function SpinningCTA() {
-  return (
-    <Magnetic strength={0.35}>
-      <a
-        href={whatsappLink()}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group relative grid h-36 w-36 place-items-center rounded-full bg-accent text-white transition-transform duration-500 ease-out-expo hover:scale-105 md:h-44 md:w-44"
-        aria-label="Start a project — chat with us on WhatsApp"
-      >
-        <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
-          <CircleText
-            text="Start a project • Start a project • "
-            className="animate-[spin-slow_18s_linear_infinite] font-mono text-[10px] uppercase [--r:61px] md:text-[11px] md:[--r:76px]"
-          />
-        </span>
-        <Arrow className="h-7 w-7 transition-transform duration-500 ease-out-expo group-hover:rotate-45" />
-      </a>
-    </Magnetic>
-  )
-}
+import { photo } from '../lib/images'
 
 const nextSteps = [
   { title: 'Send us your details', body: 'Use the form or WhatsApp. A link to your current website or Instagram helps.' },
@@ -62,182 +14,181 @@ const nextSteps = [
 ]
 
 const footerLinks = [
+  { to: '/', label: 'Home' },
   { to: '/#services', label: 'Services' },
   { to: '/work', label: 'Work' },
   { to: '/design', label: 'Design' },
-  { to: '/#process', label: 'Process' },
   { to: '/#pricing', label: 'Pricing' },
-  { to: '/#faq', label: 'FAQ' },
-  { to: '/about', label: 'About' },
   { to: '/guides', label: 'Guides' },
+  { to: '/about', label: 'About' },
 ]
 
-export default function Footer() {
-  const wordmarkRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: wordmarkRef, offset: ['start end', 'end end'] })
-  const wordY = useTransform(scrollYProgress, [0, 1], ['45%', '0%'])
-  // The block starts in the gap of the U and lifts into place as the footer lands.
-  const blockY = useTransform(scrollYProgress, [0.35, 1], [10, 0])
-
+function SocialIcon({ name }: { name: 'instagram' | 'facebook' | 'google' }) {
+  if (name === 'instagram')
+    return (
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+      </svg>
+    )
+  if (name === 'facebook')
+    return (
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+        <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3Z" />
+      </svg>
+    )
   return (
-    <footer id="contact" data-nav="dark" className="relative overflow-hidden bg-ink text-paper">
-      <div className="mx-auto max-w-7xl px-5 pt-28 md:px-8 md:pt-40">
-        <Reveal y={12}>
-          <Eyebrow label="Let's talk" tone="dark" />
-        </Reveal>
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+      <path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3ZM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Zm-5.6-8a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9l3.3-2.5ZM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6Z" />
+    </svg>
+  )
+}
 
-        <div className="mt-8 flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
-          <TextReveal
-            lines={[
-              "Let's build",
-              'something',
-              <span className="font-serif font-normal italic tracking-[-0.02em] text-accent-soft">upward.</span>,
-            ]}
-            className="text-[15vw] font-medium leading-[0.9] tracking-tightest md:text-[8.5rem]"
-          />
-          <Reveal delay={0.3} className="self-start md:self-end">
-            <SpinningCTA />
-          </Reveal>
+function EnquiryBand() {
+  return (
+    <section id="enquire" className="relative overflow-hidden bg-ink text-white">
+      <Photo base={photo('coffee-bar')} alt="A small café counter, the kind of business UPWRD builds websites for" sizes="100vw" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-black/75" aria-hidden="true" />
+      <Container className="relative grid gap-12 py-20 md:py-28 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-5">
+          <Eyebrow tone="dark">Free website check</Eyebrow>
+          <h2 className="mt-4 text-balance text-[30px] font-semibold leading-[1.2] md:text-[40px]">
+            Not sure where to <span className="text-accent-soft">start?</span>
+          </h2>
+          <p className="mt-4 max-w-md text-[15px] leading-[1.8] text-white/75">
+            Tell us a little about your business. We’ll look at your current website or Instagram and reply on WhatsApp with
+            honest, practical suggestions. No obligation.
+          </p>
+          <ol className="mt-8 space-y-5">
+            {nextSteps.map((s, i) => (
+              <li key={s.title} className="flex gap-4">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold">{i + 1}</span>
+                <div>
+                  <p className="font-medium">{s.title}</p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-white/65">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center gap-3 text-lg font-medium transition-colors hover:text-[#25D366]"
+          >
+            <WhatsAppIcon className="h-6 w-6 text-[#25D366]" />
+            {CONTACT.whatsappDisplay}
+          </a>
         </div>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <EnquiryForm />
+        </div>
+      </Container>
+    </section>
+  )
+}
 
-        <div id="enquire" className="mt-20 grid scroll-mt-28 gap-10 md:mt-28 md:grid-cols-12">
-          <Reveal className="md:col-span-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-soft">Free website check</p>
-            <h3 className="mt-4 text-4xl font-medium leading-[1] tracking-tightest md:text-5xl">
-              Not sure where to start?
-            </h3>
-            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/65">
-              Tell us a little about your business. We’ll look at your current website or Instagram and reply on
-              WhatsApp with honest, practical suggestions — no obligation.
+export default function Footer() {
+  return (
+    <>
+      <EnquiryBand />
+      <footer id="contact" className="bg-ink-900 text-white">
+        <Container className="pt-16 md:pt-20">
+          <div className="flex flex-col items-center text-center">
+            <Link to="/" aria-label="UPWRD Studio home">
+              <Logo className="w-[150px]" />
+            </Link>
+            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/65">
+              Clean, modern websites and design for small businesses in Kuala Lumpur and across Malaysia.
             </p>
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-3 text-lg text-paper transition-colors hover:text-[#25D366]"
-            >
-              <WhatsAppIcon className="h-6 w-6 text-[#25D366]" />
-              {CONTACT.whatsappDisplay}
-            </a>
-            <div className="mt-10 border-t border-white/10 pt-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">What happens next</p>
-              <ol className="mt-4 space-y-4">
-                {nextSteps.map((s, i) => (
-                  <li key={s.title} className="grid grid-cols-[2rem_1fr] gap-2">
-                    <span className="font-mono text-xs text-accent-soft">0{i + 1}</span>
-                    <div>
-                      <p className="font-medium">{s.title}</p>
-                      <p className="mt-0.5 text-sm leading-relaxed text-white/55">{s.body}</p>
-                    </div>
+            <nav aria-label="Footer" className="mt-7">
+              <ul className="flex flex-wrap justify-center gap-x-7 gap-y-2 text-[13px] font-medium uppercase tracking-[0.08em]">
+                {footerLinks.map((l) => (
+                  <li key={l.to}>
+                    <Link to={l.to} className="text-white/80 transition-colors hover:text-accent-soft">
+                      {l.label}
+                    </Link>
                   </li>
                 ))}
-              </ol>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1} className="md:col-span-7">
-            <EnquiryForm />
-          </Reveal>
-        </div>
+              </ul>
+            </nav>
+          </div>
 
-        <div className="mt-20 grid gap-10 border-t border-white/10 pt-10 sm:grid-cols-2 md:mt-24 md:grid-cols-4">
-          <div>
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">Contact</p>
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-fit bg-gradient-to-r from-accent-soft to-accent-soft bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 text-lg transition-[background-size] duration-500 ease-out-expo hover:bg-[length:100%_1px]"
-            >
-              WhatsApp {CONTACT.whatsappDisplay}
-            </a>
-            <a
-              href={`mailto:${CONTACT.email}`}
-              className="mt-1 block w-fit bg-gradient-to-r from-accent-soft to-accent-soft bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 text-white/70 transition-[background-size] duration-500 ease-out-expo hover:bg-[length:100%_1px]"
-            >
-              {CONTACT.email}
-            </a>
+          <div className="mt-14 grid gap-10 border-t border-white/10 pt-12 sm:grid-cols-2 md:grid-cols-3">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.08em]">Based in</p>
+              <p className="mt-4 text-[15px] leading-relaxed text-white/65">
+                Kuala Lumpur, Malaysia
+                <br />
+                Serving the Klang Valley and businesses across Malaysia
+              </p>
+              <p className="mt-3 text-sm text-white/50">English · Bahasa Malaysia · Mandarin · Cantonese</p>
+            </div>
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.08em]">Contact</p>
+              <ul className="mt-4 space-y-2 text-[15px] text-white/65">
+                <li>
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">
+                    WhatsApp {CONTACT.whatsappDisplay}
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-white">
+                    {CONTACT.email}
+                  </a>
+                </li>
+              </ul>
+              <div className="mt-5 flex gap-2.5">
+                {(
+                  [
+                    ['instagram', CONTACT.instagramUrl, `Instagram ${CONTACT.instagram}`],
+                    ['facebook', CONTACT.facebookUrl, 'Facebook'],
+                    ['google', CONTACT.googleProfileUrl, 'Google profile'],
+                  ] as const
+                ).map(([name, href, label]) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-accent"
+                  >
+                    <SocialIcon name={name} />
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.08em]">Start a project</p>
+              <p className="mt-4 text-[15px] leading-relaxed text-white/65">
+                Get a fixed quote before anything starts. 50% to begin, 50% on completion.
+              </p>
+              <Btn to="/#enquire" className="mt-5">
+                Free Website Check
+              </Btn>
+            </div>
           </div>
-          <div>
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">Social</p>
-            <a
-              href={CONTACT.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-gradient-to-r from-accent-soft to-accent-soft bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 text-lg transition-[background-size] duration-500 ease-out-expo hover:bg-[length:100%_1px]"
-            >
-              Instagram {CONTACT.instagram}
-            </a>
-            <a
-              href={CONTACT.facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1 block w-fit bg-gradient-to-r from-accent-soft to-accent-soft bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 text-white/70 transition-[background-size] duration-500 ease-out-expo hover:bg-[length:100%_1px]"
-            >
-              Facebook
-            </a>
-            <a
-              href={CONTACT.googleProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1 block w-fit bg-gradient-to-r from-accent-soft to-accent-soft bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-1 text-white/70 transition-[background-size] duration-500 ease-out-expo hover:bg-[length:100%_1px]"
-            >
-              Google profile
-            </a>
-          </div>
-          <div>
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">Based in</p>
-            <p className="text-lg">
-              Kuala Lumpur <span className="text-white/50">·</span> <LocalTime />
-            </p>
-            <p className="mt-1 text-sm text-white/55">Serving the Klang Valley &amp; Malaysia</p>
-          </div>
-          <div>
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">Explore</p>
-            <ul className="grid grid-cols-2 gap-y-1.5 text-white/70">
-              {footerLinks.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className="transition-colors hover:text-white">
-                    {l.label}
+
+          <nav aria-label="Services" className="mt-12 border-t border-white/10 pt-8">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-white/50">
+              {servicePages.map((s) => (
+                <li key={s.slug}>
+                  <Link to={`/services/${s.slug}`} className="transition-colors hover:text-white">
+                    {s.label}
                   </Link>
                 </li>
               ))}
             </ul>
+          </nav>
+
+          <div className="flex flex-col gap-2 border-t border-white/10 py-7 text-xs text-white/50 md:flex-row md:justify-between">
+            <p>© {new Date().getFullYear()} UPWRD Studio. All rights reserved.</p>
+            <p>Websites · Online stores · Design, made in Malaysia.</p>
           </div>
-        </div>
-
-        <nav aria-label="Services" className="mt-10 border-t border-white/10 pt-8">
-          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">Services</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-white/70">
-            {servicePages.map((s) => (
-              <li key={s.slug}>
-                <Link to={`/services/${s.slug}`} className="transition-colors hover:text-white">
-                  {s.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-
-      <div ref={wordmarkRef} className="mx-auto mt-20 max-w-[1800px] overflow-hidden px-5 md:mt-28 md:px-8" aria-hidden="true">
-        <motion.svg style={{ y: wordY }} viewBox={`7 4 ${LOCKUP_WIDTH - 14} 42`} className="block w-full text-paper">
-          <path d={MARK_U} fill="currentColor" />
-          <motion.rect
-            x={MARK_BLOCK.x}
-            y={MARK_BLOCK.y}
-            width={MARK_BLOCK.size}
-            height={MARK_BLOCK.size}
-            className="fill-accent"
-            style={{ y: blockY }}
-          />
-          <path d={WORDMARK_PATH} fill="currentColor" />
-        </motion.svg>
-      </div>
-
-      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-8 text-xs text-white/60 md:flex-row md:justify-between md:px-8">
-        <p>© {new Date().getFullYear()} UPWRD Studio. All rights reserved.</p>
-        <p>Websites · Online stores · Design — made in Malaysia.</p>
-      </div>
-    </footer>
+        </Container>
+      </footer>
+    </>
   )
 }

@@ -1,15 +1,16 @@
 import SEO from '../components/SEO'
 import Hero from '../components/home/Hero'
-import Ticker from '../components/home/Ticker'
-import Manifesto from '../components/home/Manifesto'
+import QuickLinks from '../components/home/QuickLinks'
+import Welcome from '../components/home/Welcome'
 import Services from '../components/home/Services'
-import Industries from '../components/home/Industries'
 import Work from '../components/home/Work'
 import DesignShowcase from '../components/home/DesignShowcase'
+import Industries from '../components/home/Industries'
 import Process from '../components/home/Process'
 import Pricing from '../components/home/Pricing'
 import FAQ, { faqs } from '../components/home/FAQ'
 import HomeGuides from '../components/home/HomeGuides'
+import InstagramStrip from '../components/home/InstagramStrip'
 import { CONTACT, SITE_URL } from '../data/site'
 import { servicePages } from '../data/servicePages'
 
@@ -69,16 +70,17 @@ export default function HomePage() {
     <>
       <SEO path="/" jsonLd={jsonLd} />
       <Hero />
-      <Ticker />
-      <Manifesto />
+      <QuickLinks />
+      <Welcome />
       <Services />
-      <Industries />
       <Work />
       <DesignShowcase />
+      <Industries />
       <Process />
       <Pricing />
       <FAQ />
       <HomeGuides />
+      <InstagramStrip />
     </>
   )
 }
