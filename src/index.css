@@ -76,14 +76,6 @@
   animation-play-state: paused;
 }
 
-/* Home: the fan of Mr Pig pouches, which opens a little on hover */
-.pouch {
-  transform: translateY(calc(var(--off) * var(--off) * 5%)) rotate(calc(var(--off) * 7deg));
-}
-.group:hover .pouch {
-  transform: translate(calc(var(--off) * 7%), calc(var(--off) * var(--off) * 5% - 4%)) rotate(calc(var(--off) * 9deg));
-}
-
 /* Ondeh concept: rotating badge text */
 @keyframes spin-slow {
   to {

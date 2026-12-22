@@ -64,11 +64,8 @@ export default function HomePage() {
   return (
     <>
       <SEO path="/" jsonLd={jsonLd} />
-      {/* One wrapper, so the hero stays behind while the panels slide over it. */}
-      <div>
-        <Hero />
-        <Websites />
-      </div>
+      <Hero />
+      <Websites />
       <Print />
       <Prices />
       <Working />

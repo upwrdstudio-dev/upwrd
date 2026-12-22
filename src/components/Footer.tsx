@@ -24,16 +24,16 @@ const link = 'underline-offset-4 hover:underline'
 function Contact() {
   return (
     <section id="enquire" className="relative bg-ink text-white">
-      <Container className="grid gap-14 py-20 md:py-36 lg:grid-cols-12 lg:gap-6">
+      <Container className="grid gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-6">
         <div className="lg:col-span-7">
-          <Title size="xl" className="max-w-[7em]">
+          <Title size="xl" className="max-w-[9em]">
             Tell us about your business
           </Title>
-          <p className="mt-7 max-w-[27em] text-[19px] leading-relaxed text-white/75 md:text-[21px]">
+          <p className="mt-6 max-w-[29em] text-[18px] leading-relaxed text-white/75">
             We’ll look at your website or Instagram and reply on WhatsApp within one working day with what we’d change. That part is
             free.
           </p>
-          <p className="mt-10 text-[24px] font-medium leading-[1.35] tracking-[-0.03em] md:mt-14 md:text-[34px]">
+          <p className="mt-9 text-[21px] font-medium leading-[1.45] tracking-[-0.02em] md:mt-12 md:text-[25px]">
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={link}>
               {CONTACT.whatsappDisplay}
             </a>
@@ -42,7 +42,7 @@ function Contact() {
               {CONTACT.email}
             </a>
           </p>
-          <p className="mt-5 text-[18px] text-white/75">English, Bahasa Malaysia, 中文, 粵語</p>
+          <p className="mt-4 text-[17px] text-white/70">English, Bahasa Malaysia, 中文, 粵語</p>
         </div>
         <div className="lg:col-span-5 lg:pt-4">
           <EnquiryForm />
@@ -58,7 +58,12 @@ export default function Footer() {
       <Contact />
       <footer id="contact" className="overflow-hidden bg-ink text-white">
         <Container className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/15 pt-12 text-[17px] md:grid-cols-12 md:pt-16">
-          <p className="col-span-2 max-w-[18em] leading-relaxed text-white/70 md:col-span-4">A small web and graphic design studio in Kuala Lumpur.</p>
+          <div className="col-span-2 md:col-span-4">
+            <Link to="/" aria-label="UPWRD Studio home" className="inline-block">
+              <Logo className="w-[132px]" />
+            </Link>
+            <p className="mt-5 max-w-[20em] leading-relaxed text-white/70">A small web and graphic design studio in Kuala Lumpur.</p>
+          </div>
           <nav aria-label="Pages" className="md:col-span-2">
             <ul className="space-y-2">
               {studioLinks.map((l) => (
@@ -91,11 +96,8 @@ export default function Footer() {
             ))}
           </ul>
         </Container>
-        <Container className="pt-16 md:pt-28">
+        <Container className="pb-10 pt-12 md:pt-16">
           <p className="text-[15px] text-white/60">© {new Date().getFullYear()} UPWRD Studio</p>
-          <Link to="/" aria-label="UPWRD Studio home" className="mt-5 block translate-y-[3%]">
-            <Logo className="w-full" />
-          </Link>
         </Container>
       </footer>
     </>

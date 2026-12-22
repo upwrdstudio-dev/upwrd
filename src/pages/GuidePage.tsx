@@ -116,7 +116,7 @@ function jsonLd(g: Guide) {
   }
 }
 
-const h2 = 'text-[30px] font-semibold leading-[1.08] tracking-[-0.035em] md:text-[40px]'
+const h2 = 'text-[25px] font-semibold leading-[1.15] tracking-[-0.028em] md:text-[31px]'
 
 export default function GuidePage() {
   const { slug } = useParams()
@@ -136,7 +136,7 @@ export default function GuidePage() {
       />
 
       <Container className="grid gap-14 pb-20 pt-10 md:pb-36 md:pt-16 lg:grid-cols-12 lg:gap-6">
-        <div className="min-w-0 text-[19px] leading-[1.65] text-ink/90 lg:col-span-7">
+        <div className="min-w-0 text-[18px] leading-[1.7] text-ink/90 lg:col-span-7">
           <p className="text-[16px] text-ink/65">
             UPWRD Studio, updated {date(guide.updated)}. {guide.readMins} minute read.
           </p>
@@ -181,7 +181,7 @@ export default function GuidePage() {
         </div>
 
         <aside className="lg:col-span-4 lg:col-start-9">
-          <div className="rounded-[24px] bg-paper p-6 text-[18px] leading-relaxed md:p-8">
+          <div className="rounded-2xl bg-paper p-6 text-[18px] leading-relaxed md:p-8">
             <p>
               Not sure how this applies to your business? <TextLink to={whatsappLink(`Hi UPWRD! I read your guide "${guide.label}" and have a question.`)}>Ask us on WhatsApp</TextLink>. We’ll also look at
               your website or Instagram for free.

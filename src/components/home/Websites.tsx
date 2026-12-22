@@ -1,53 +1,42 @@
 import { Pic } from '../Pic'
-import { Btn, Title } from '../ui'
+import { Btn, Container, TextLink, Title } from '../ui'
 import { useScrub } from '../../lib/useScrub'
 import { projects, type Project } from '../../data/projects'
 
 const live = projects.filter((p) => p.long)
 
-// A full-screen panel in the client's own colour. The panel stays put while
-// their website scrolls inside it, then the next one slides over the top.
-function Panel({ p, last }: { p: Project; last: boolean }) {
+// One client site. The picture moves down the page a little as you scroll past.
+function Site({ p, large = false }: { p: Project; large?: boolean }) {
   const ref = useScrub<HTMLElement>()
-  const { long, tall } = p
-  if (!long || !tall) return null
+  const { long, tall, url } = p
+  if (!long || !tall || !url) return null
 
   return (
-    <article
-      ref={ref}
-      className={`relative -mt-7 first:-mt-7 lg:-mt-[100vh] lg:first:-mt-10 ${last ? 'lg:h-[190vh]' : 'lg:h-[250vh]'}`}
-    >
-      <div
-        className="relative overflow-hidden rounded-t-[28px] lg:sticky lg:top-0 lg:h-screen lg:rounded-t-[40px]"
-        style={{ backgroundColor: p.color, color: p.light ? '#0B0B0D' : '#fff' }}
-      >
-        <div className="px-5 pt-12 md:px-10 md:pt-16 lg:absolute lg:inset-y-0 lg:left-0 lg:flex lg:w-[33%] lg:max-w-[560px] lg:flex-col lg:justify-between lg:pb-14 lg:pr-0 lg:pt-20">
-          <div>
-            <Title as="h3" size="lg">
-              {p.name}
-            </Title>
-            <p className="mt-3 text-[18px] opacity-75 md:text-[20px]">{p.what}</p>
-          </div>
-          <div className="mt-6 max-w-[30em] lg:mt-0 lg:pr-16">
-            <p className="text-pretty text-[17px] leading-relaxed md:text-[18px]">{p.short}</p>
-            {p.url && (
-              <Btn to={p.url} tone={p.light ? 'ink' : 'white'} className="mt-6">
-                Visit {p.url.replace(/^https:\/\/(www\.)?|\/$/g, '')}
-              </Btn>
-            )}
-          </div>
-        </div>
-
-        {/* Large screens: the desktop site, with the phone version in front. */}
-        <div className="relative mx-10 mt-12 hidden h-[58vw] overflow-hidden rounded-t-2xl bg-ink shadow-[0_40px_90px_-30px_rgba(0,0,0,0.55)] md:block lg:absolute lg:bottom-0 lg:left-[37%] lg:right-10 lg:top-[11vh] lg:m-0 lg:h-auto">
+    <article ref={ref}>
+      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${p.name} website`} className="block">
+        <div className={`hidden overflow-hidden rounded-2xl bg-mist md:block ${large ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
           <div data-scrub className="will-change-transform">
-            <Pic id={long} alt={`${p.name} website`} sizes="(min-width: 1024px) 62vw, 92vw" />
+            <Pic id={long} alt={`${p.name} website`} sizes={large ? '94vw' : '46vw'} />
           </div>
         </div>
-        <div className="relative mx-auto mt-10 h-[124vw] w-[74%] overflow-hidden rounded-t-[36px] border-[7px] border-b-0 border-ink bg-ink shadow-[0_0_0_1px_rgba(255,255,255,0.28),0_30px_70px_-20px_rgba(0,0,0,0.6)] md:hidden lg:absolute lg:-bottom-[5vh] lg:left-[31.5%] lg:m-0 lg:block lg:h-[clamp(320px,52vh,520px)] lg:w-[clamp(168px,14.5vw,250px)] lg:rounded-[34px]">
-          <div data-scrub className="overflow-hidden rounded-t-[29px] will-change-transform">
-            <Pic id={tall} alt={`${p.name} website on a phone`} sizes="(min-width: 1024px) 15vw, 74vw" />
+        <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-mist md:hidden">
+          <div data-scrub className="will-change-transform">
+            <Pic id={tall} alt={`${p.name} website on a phone`} sizes="92vw" />
           </div>
+        </div>
+      </a>
+      <div className={`mt-5 grid gap-x-6 gap-y-3 md:mt-6 ${large ? 'lg:grid-cols-2' : ''}`}>
+        <div>
+          <Title as="h3" size="sm">
+            {p.name}
+          </Title>
+          <p className="mt-1.5 text-[17px] text-ink/60">{p.what}</p>
+        </div>
+        <div className="max-w-[34em] text-[17px] leading-relaxed text-ink/75">
+          <p className="text-pretty">{p.short}</p>
+          <p className="mt-3 text-ink">
+            <TextLink to={url}>{url.replace(/^https:\/\/(www\.)?|\/$/g, '')}</TextLink>
+          </p>
         </div>
       </div>
     </article>
@@ -55,16 +44,25 @@ function Panel({ p, last }: { p: Project; last: boolean }) {
 }
 
 export default function Websites() {
+  const [first, ...rest] = live
   return (
-    <section id="work" aria-labelledby="websites-title">
-      <h2 id="websites-title" className="sr-only">
-        Websites we’ve built
-      </h2>
-      <div>
-        {live.map((p, i) => (
-          <Panel key={p.name} p={p} last={i === live.length - 1} />
-        ))}
-      </div>
+    <section id="work" className="pt-20 md:pt-32">
+      <Container>
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <Title>Websites</Title>
+          <Btn to="/work" tone="line">
+            All websites
+          </Btn>
+        </div>
+        <div className="mt-9 md:mt-12">
+          <Site p={first} large />
+        </div>
+        <div className="mt-14 grid gap-14 md:mt-20 md:grid-cols-2 md:gap-6">
+          {rest.map((p) => (
+            <Site key={p.name} p={p} />
+          ))}
+        </div>
+      </Container>
     </section>
   )
 }

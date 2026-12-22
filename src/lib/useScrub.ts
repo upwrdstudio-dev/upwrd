@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { prefersReducedMotion } from './motion'
 
+// How far a picture moves, as a share of its frame's height.
+const TRAVEL = 0.6
+
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
 
 /**
- * Scrolls tall pictures inside their frames as the page scrolls. Put the ref
+ * Gently moves tall pictures inside their frames as the page scrolls. Put the ref
  * on the section and data-scrub on each picture's wrapper; the wrapper's
  * parent is the frame.
  */
@@ -15,7 +18,6 @@ export function useScrub<T extends HTMLElement>() {
     const root = ref.current
     if (!root || prefersReducedMotion()) return
     const movers = [...root.querySelectorAll<HTMLElement>('[data-scrub]')]
-    const pinned = window.matchMedia('(min-width: 1024px)')
     let raf = 0
     let visible = false
     let now = -1
@@ -23,16 +25,16 @@ export function useScrub<T extends HTMLElement>() {
     const target = () => {
       const { top, height } = root.getBoundingClientRect()
       const vh = window.innerHeight
-      // Pinned on large screens: runs for as long as the section stays put.
-      // On phones it runs while the section passes through the screen.
-      return clamp(pinned.matches ? -top / (height - vh) : (vh * 0.12 - top) / height)
+      // From when the section enters the screen until it leaves.
+      return clamp((vh * 0.6 - top) / (height + vh * 0.4))
     }
 
     const tick = () => {
       const to = target()
       now = now < 0 || Math.abs(to - now) < 0.0005 ? to : now + (to - now) * 0.16
       for (const el of movers) {
-        const travel = Math.max(0, el.offsetHeight - el.parentElement!.clientHeight)
+        const frame = el.parentElement!.clientHeight
+        const travel = Math.min(frame * TRAVEL, Math.max(0, el.offsetHeight - frame))
         el.style.transform = `translate3d(0, ${(-travel * now).toFixed(1)}px, 0)`
       }
       raf = visible && now !== to ? requestAnimationFrame(tick) : 0

@@ -42,7 +42,7 @@ function Column({ tiles, sizes, seconds, className = '' }: { tiles: Tile[]; size
 }
 
 export default function Hero() {
-  // The next section slides over the hero, so stop the wall once it's covered.
+  // Stop the wall once it has scrolled out of view.
   const [covered, setCovered] = useState(false)
   useEffect(() => {
     const onScroll = () => setCovered(window.scrollY > window.innerHeight)
@@ -51,22 +51,22 @@ export default function Hero() {
   }, [])
 
   return (
-    <section className="relative h-[100svh] min-h-[640px] overflow-hidden bg-ink text-white lg:sticky lg:top-0">
-      <div className={`absolute inset-x-0 bottom-[440px] top-0 md:bottom-[500px] overflow-hidden px-3 lg:bottom-0 lg:left-[47%] lg:px-0 ${covered ? 'wall-paused' : ''}`}>
+    <section className="relative h-[94svh] min-h-[600px] overflow-hidden bg-ink text-white">
+      <div className={`absolute inset-x-0 bottom-[400px] top-0 md:bottom-[430px] overflow-hidden px-3 lg:bottom-0 lg:left-[47%] lg:px-0 ${covered ? 'wall-paused' : ''}`}>
         <div className="flex gap-3 md:gap-5 lg:pr-5">
-          <Column tiles={wide} seconds={90} sizes="(min-width: 1024px) 36vw, 62vw" className="flex-[1.75]" />
-          <Column tiles={narrow} seconds={64} sizes="(min-width: 1024px) 20vw, 36vw" className="flex-1" />
+          <Column tiles={wide} seconds={150} sizes="(min-width: 1024px) 36vw, 62vw" className="flex-[1.75]" />
+          <Column tiles={narrow} seconds={110} sizes="(min-width: 1024px) 20vw, 36vw" className="flex-1" />
         </div>
       </div>
       {/* Darkens the wall towards the text: from below on phones, from the left on large screens. */}
-      <div className="absolute inset-x-0 bottom-[439px] h-56 md:bottom-[499px] bg-[linear-gradient(to_top,#0B0B0D,rgba(11,11,13,0))] lg:inset-y-0 lg:h-auto lg:bg-[linear-gradient(to_right,#0B0B0D_46%,rgba(11,11,13,0.35)_54%,rgba(11,11,13,0)_62%)]" />
+      <div className="absolute inset-x-0 bottom-[399px] h-56 md:bottom-[429px] bg-[linear-gradient(to_top,#0B0B0D,rgba(11,11,13,0))] lg:inset-y-0 lg:h-auto lg:bg-[linear-gradient(to_right,#0B0B0D_46%,rgba(11,11,13,0.35)_54%,rgba(11,11,13,0)_62%)]" />
       <div className="absolute inset-x-0 top-0 h-44 bg-[linear-gradient(to_bottom,rgba(11,11,13,0.92),rgba(11,11,13,0))]" />
 
-      <Container className="relative flex h-full flex-col justify-end pb-9 md:pb-14">
-        <Title as="h1" size="hero" className="max-w-[6.6em]">
+      <Container className="relative flex h-full flex-col justify-end pb-10 md:pb-16">
+        <Title as="h1" size="hero" className="max-w-[8em]">
           Websites and design for Malaysian businesses
         </Title>
-        <p className="mt-5 max-w-[27em] text-pretty text-[18px] leading-relaxed text-white/75 md:text-[20px] lg:mt-[3vh]">
+        <p className="mt-5 max-w-[29em] text-pretty text-[17px] leading-relaxed text-white/75 md:text-[19px] lg:mt-[3vh]">
           We’re a small studio in Kuala Lumpur. We design and build websites, and do the packaging and posters too.{' '}
           {nb('Websites start at RM 1,500.')}
         </p>

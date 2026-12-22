@@ -4,80 +4,62 @@ import { Pic, type PicId } from '../Pic'
 import { Btn, Container, Title } from '../ui'
 
 const pouches: [PicId, string][] = [
-  ['pigking-soup-packaging', 'Pepper pork stomach soup'],
   ['pigking-rendang-packaging', 'Pork rendang'],
   ['pigking-curry-packaging', 'Pork curry'],
   ['pigking-lurou-packaging', 'Taiwan lurou'],
-  ['pigking-blackvinegar-packaging', 'Black vinegar trotter'],
 ]
 
-function Tile({ name, what, color, light, className, children }: { name: string; what: string; color: string; light?: boolean; className: string; children: ReactNode }) {
+function Tile({ name, what, className, height = 'h-[360px]', children }: { name: string; what: string; className: string; height?: string; children: ReactNode }) {
   return (
-    <Link
-      to="/design"
-      className={`group relative block overflow-hidden rounded-[24px] lg:rounded-[32px] ${light ? 'text-ink' : 'text-white'} ${className}`}
-      style={{ backgroundColor: color }}
-    >
-      <div className="relative z-10 p-6 md:p-8">
-        <h3 className="text-[26px] font-semibold leading-none tracking-[-0.035em] md:text-[34px]">{name}</h3>
-        <p className="mt-2 text-[17px] opacity-80">{what}</p>
-      </div>
-      {children}
+    <Link to="/design" className={`group block ${className}`}>
+      <div className={`flex ${height} items-center justify-center overflow-hidden rounded-2xl bg-paper transition-colors duration-300 group-hover:bg-mist md:h-[520px]`}>{children}</div>
+      <h3 className="mt-4 text-[20px] font-medium tracking-[-0.02em]">{name}</h3>
+      <p className="mt-0.5 text-[17px] text-ink/60">{what}</p>
     </Link>
   )
 }
 
-const move = 'transition-transform duration-700 ease-out-expo'
+const sheet = 'overflow-hidden rounded-md shadow-[0_18px_40px_-18px_rgba(0,0,0,0.35)]'
 
 export default function Print() {
   return (
-    <section id="design" className="relative bg-white py-20 md:py-36">
+    <section id="design" className="pt-24 md:pt-40">
       <Container>
-        <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
-          <Title size="xl" className="max-w-[8em]">
-            Packaging, posters and banners
-          </Title>
-          <Btn to="/design" className="self-start md:self-end">
-            See all of it
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <Title className="max-w-[10em]">Packaging, posters and banners</Title>
+          <Btn to="/design" tone="line">
+            All design work
           </Btn>
         </div>
 
-        <div className="mt-10 grid gap-3 md:mt-16 md:gap-5 lg:grid-cols-12">
-          <Tile name="PigKing" what="Blind box packaging" color="#FFC51F" light className="h-[440px] md:h-[600px] lg:col-span-7 lg:h-[680px]">
-            <div className={`absolute inset-x-0 bottom-0 mx-auto w-[96%] translate-y-[2%] drop-shadow-[0_40px_30px_rgba(120,60,0,0.35)] group-hover:-translate-y-[2%] group-hover:scale-[1.03] md:w-[86%] ${move}`}>
-              <Pic id="pigking-cutout" alt="Two red PigKing blind boxes with a pig mascot" sizes="(min-width: 1024px) 50vw, 92vw" />
+        <div className="mt-9 grid gap-x-6 gap-y-10 md:mt-12 md:gap-y-14 lg:grid-cols-12">
+          <Tile name="PigKing" what="Blind box packaging" className="lg:col-span-7">
+            <div className="w-[84%] drop-shadow-[0_24px_24px_rgba(0,0,0,0.16)] md:w-[72%]">
+              <Pic id="pigking-cutout" alt="Two red PigKing blind boxes with a pig mascot" sizes="(min-width: 1024px) 42vw, 84vw" />
             </div>
           </Tile>
-
-          <Tile name="Asco Beaut" what="Product poster" color="#F27FB2" light className="h-[480px] md:h-[600px] lg:col-span-5 lg:h-[680px]">
-            <div className={`absolute left-1/2 top-[25%] w-[74%] max-w-[430px] -translate-x-1/2 rotate-[-5deg] overflow-hidden rounded-lg shadow-[0_40px_70px_-20px_rgba(110,10,60,0.55)] group-hover:rotate-0 ${move}`}>
-              <Pic id="ascobeaut-poster" alt="Pink product poster for Asco Beaut" sizes="(min-width: 1024px) 430px, 74vw" />
+          <Tile name="Asco Beaut" what="Product poster" className="lg:col-span-5">
+            <div className={`w-[212px] md:w-[306px] ${sheet}`}>
+              <Pic id="ascobeaut-poster" alt="Pink product poster for Asco Beaut" sizes="306px" />
             </div>
           </Tile>
-
-          <Tile name="Eco Foya" what="Furniture and mattress posters" color="#17265C" className="h-[480px] md:h-[600px] lg:col-span-5 lg:h-[680px]">
-            <div className={`absolute left-[7%] top-[27%] w-[46%] rotate-[-4deg] overflow-hidden rounded-lg shadow-[0_40px_70px_-20px_rgba(0,0,0,0.7)] group-hover:-translate-y-5 ${move}`}>
-              <Pic id="ecofoya-sofa" alt="Sofa promotion for Eco Foya" sizes="(min-width: 1024px) 20vw, 46vw" />
-            </div>
-            <div className={`absolute left-[50%] top-[34%] w-[44%] rotate-[5deg] overflow-hidden rounded-lg shadow-[0_40px_70px_-20px_rgba(0,0,0,0.7)] group-hover:-translate-y-9 ${move}`}>
-              <Pic id="ecofoya-mattress" alt="Mattress poster for Eco Foya" sizes="(min-width: 1024px) 20vw, 44vw" />
+          <Tile name="Eco Foya" what="Furniture and mattress posters" className="lg:col-span-5">
+            <div className="flex items-center gap-3 md:gap-5">
+              <div className={`w-[148px] md:w-[232px] ${sheet}`}>
+                <Pic id="ecofoya-sofa" alt="Sofa promotion for Eco Foya" sizes="232px" />
+              </div>
+              <div className={`w-[131px] md:w-[206px] ${sheet}`}>
+                <Pic id="ecofoya-mattress" alt="Mattress poster for Eco Foya" sizes="206px" />
+              </div>
             </div>
           </Tile>
-
-          <Tile name="Mr Pig" what="Heat-and-eat pouches" color="#E9572B" className="h-[400px] md:h-[600px] lg:col-span-7 lg:h-[680px]">
-            <div className="absolute inset-x-[4%] top-[33%] flex justify-center md:top-[30%]">
-              {pouches.map(([id, dish], i) => {
-                const off = i - 2
-                return (
-                  <div
-                    key={id}
-                    className={`pouch relative -mx-[8%] w-[46%] md:-mx-[5%] md:w-[31%] shrink-0 overflow-hidden rounded-lg shadow-[0_30px_50px_-15px_rgba(60,10,0,0.6)] ${move}`}
-                    style={{ '--off': off, zIndex: 5 - Math.abs(off) } as React.CSSProperties}
-                  >
-                    <Pic id={id} alt={`${dish} pouch designed for Mr Pig`} sizes="(min-width: 1024px) 18vw, (min-width: 768px) 31vw, 46vw" />
-                  </div>
-                )
-              })}
+          <Tile name="Mr Pig" what="Heat-and-eat pouches" height="h-[230px]" className="lg:col-span-7">
+            <div className="flex w-full items-center justify-center gap-2.5 px-4 md:gap-5 md:px-8">
+              {pouches.map(([id, dish]) => (
+                <div key={id} className={`min-w-0 max-w-[230px] flex-1 ${sheet}`}>
+                  <Pic id={id} alt={`${dish} pouch designed for Mr Pig`} sizes="(min-width: 768px) 230px, 30vw" />
+                </div>
+              ))}
             </div>
           </Tile>
         </div>

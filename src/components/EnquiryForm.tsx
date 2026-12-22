@@ -4,7 +4,7 @@ import { whatsappLink } from '../data/site'
 const needs = ['A new website', 'Redesign my website', 'Online store', 'Design / social media', 'Not sure yet']
 
 const field =
-  'w-full border-b border-white/35 bg-transparent pb-3.5 pt-2 text-[21px] tracking-[-0.01em] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white focus:shadow-[0_1px_0_0_#fff] focus-visible:outline-none'
+  'w-full border-b border-white/35 bg-transparent pb-3 pt-1.5 text-[18px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white focus:shadow-[0_1px_0_0_#fff] focus-visible:outline-none'
 
 const label = 'block text-[16px] text-white/70'
 
@@ -98,7 +98,7 @@ export default function EnquiryForm() {
 
       <button
         type="submit"
-        className="mt-10 inline-flex h-16 w-full items-center justify-center rounded-full bg-accent px-8 text-[19px] font-medium tracking-[-0.01em] text-white transition-colors duration-300 hover:bg-white hover:text-ink"
+        className="mt-10 inline-flex h-14 items-center justify-center rounded-full bg-accent px-8 text-[17px] font-medium tracking-[-0.01em] text-white transition-colors duration-300 hover:bg-white hover:text-ink"
       >
         Send on WhatsApp
       </button>

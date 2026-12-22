@@ -14,7 +14,7 @@ export default function GuidesPage() {
         intro="What things cost, which platform to use, how Google Maps works, and when you don’t need a website at all."
       />
       <Container className="py-5 pb-20 md:py-10 md:pb-36">
-        <GuideTiles guides={guideMeta} as="h2" lead />
+        <GuideTiles guides={guideMeta} as="h2" />
       </Container>
     </>
   )

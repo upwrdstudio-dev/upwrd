@@ -23,7 +23,7 @@ const jsonLd = {
   },
 }
 
-const prose = 'max-w-[30em] space-y-6 text-pretty text-[20px] leading-[1.55] tracking-[-0.01em] md:text-[24px] lg:pt-2'
+const prose = 'max-w-[36em] space-y-5 text-pretty text-[18px] leading-[1.65] text-ink/85 md:text-[19px] lg:pt-1.5'
 
 export default function AboutPage() {
   return (
@@ -48,7 +48,7 @@ export default function AboutPage() {
         }
       />
 
-      <div className="space-y-20 py-20 md:space-y-36 md:py-36">
+      <div className="space-y-20 py-20 md:space-y-32 md:py-32">
         <Split title="Why we started">
           <div className={prose}>
             <p>

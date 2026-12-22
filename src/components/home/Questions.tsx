@@ -10,24 +10,24 @@ export default function Questions() {
   const list = picks.map((slug) => guideMeta.find((g) => g.slug === slug)).filter((g) => g !== undefined)
 
   return (
-    <div className="relative -mt-7 rounded-t-[28px] bg-white lg:-mt-10 lg:rounded-t-[40px]">
-      <Split id="faq" title="Questions we get a lot" className="pt-20 md:pt-32">
+    <>
+      <Split id="faq" title="Questions we get a lot" className="pt-24 md:pt-40">
         <QA items={faqs} name="faq" />
       </Split>
 
-      <section id="guides" className="pb-24 pt-20 md:pb-40 md:pt-36">
+      <section id="guides" className="pb-24 pt-24 md:pb-40 md:pt-40">
         <Container>
-          <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-wrap items-end justify-between gap-5">
             <Title>Longer answers</Title>
-            <Btn to="/guides" className="self-start md:self-end">
+            <Btn to="/guides" tone="line">
               All guides
             </Btn>
           </div>
-          <div className="mt-10 md:mt-14">
+          <div className="mt-9 md:mt-12">
             <GuideTiles guides={list} />
           </div>
         </Container>
       </section>
-    </div>
+    </>
   )
 }

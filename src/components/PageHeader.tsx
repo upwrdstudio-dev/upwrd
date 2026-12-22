@@ -23,7 +23,7 @@ export default function PageHeader({
 }) {
   return (
     <>
-      <section className={`bg-ink pt-32 text-white md:pt-44 ${pictures ? 'pb-12 md:pb-16' : 'pb-16 md:pb-24'}`}>
+      <section className={`bg-ink pt-28 text-white md:pt-40 ${pictures ? 'pb-12 md:pb-16' : 'pb-14 md:pb-20'}`}>
         <Container>
           {crumbs && (
             <nav aria-label="Breadcrumb" className="mb-6 md:mb-8">
@@ -43,10 +43,10 @@ export default function PageHeader({
               </ol>
             </nav>
           )}
-          <Title as="h1" size={size} className={`text-balance ${size === 'xl' ? 'max-w-[10em]' : 'max-w-[15em]'}`}>
+          <Title as="h1" size={size} className={`text-balance ${size === 'xl' ? 'max-w-[13em]' : 'max-w-[18em]'}`}>
             {title}
           </Title>
-          {intro && <div className="mt-6 max-w-[34em] text-pretty text-[19px] leading-relaxed text-white/75 md:mt-9 md:text-[21px]">{intro}</div>}
+          {intro && <div className="mt-5 max-w-[36em] text-pretty text-[18px] leading-relaxed text-white/75 md:mt-7 md:text-[19px]">{intro}</div>}
           {children && <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 text-[18px]">{children}</div>}
         </Container>
       </section>
