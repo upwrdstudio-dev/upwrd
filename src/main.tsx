@@ -13,8 +13,20 @@ type Loader = () => Promise<{ default: React.ComponentType }>
 // file), so the prerendered page is swapped straight for the live one with no
 // blank frame in between. Every other page loads when it's needed.
 const ready = new Map<Loader, React.ComponentType>()
+
+// While a new version is being published, or in a tab left open since before
+// it, a page's file can be missing. Reload once to pick up the new version.
+const orReload = (load: Loader): Loader => () =>
+  load().catch((error) => {
+    const key = 'reloaded-at'
+    if (Date.now() - Number(sessionStorage.getItem(key)) < 15_000) throw error
+    sessionStorage.setItem(key, String(Date.now()))
+    window.location.reload()
+    return new Promise(() => {})
+  })
+
 const page = (load: Loader) => {
-  const Lazy = lazy(load)
+  const Lazy = lazy(orReload(load))
   return function Page() {
     const Component = ready.get(load) ?? Lazy
     return <Component />
@@ -86,10 +98,16 @@ function start() {
 
   // Warm the other main pages once the first one is idle, so navigation is instant.
   const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500))
-  idle(() => [loadHome, loadWork, loadDesign, loadService, loadAbout].forEach((load) => load()))
+  idle(() => [loadHome, loadWork, loadDesign, loadService, loadAbout].forEach((load) => load().catch(() => {})))
 }
 
 const [, first] = [...concepts, ...pages].find(([path]) => matchPath(path, window.location.pathname))!
-first()
-  .then((m) => ready.set(first, m.default))
-  .finally(start)
+orReload(first)().then(
+  (m) => {
+    ready.set(first, m.default)
+    start()
+  },
+  // Still missing after a reload: leave the prerendered page up. Its text,
+  // pictures and links all work without JavaScript.
+  () => {},
+)
