@@ -16,9 +16,29 @@ function Film() {
   useEffect(() => {
     const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData
     if (prefersReducedMotion() || saveData) return
-    const start = () => setSrc(window.matchMedia('(min-width: 640px)').matches ? '/video/hero.mp4' : '/video/hero-phone.mp4')
+    const stop = new AbortController()
+    let url: string | undefined
+    // Downloaded whole and played from memory: Cloudflare ignores range
+    // requests for these files, and Safari won't stream a video without them.
+    const start = async () => {
+      const file = window.matchMedia('(min-width: 640px)').matches ? '/video/hero.mp4' : '/video/hero-phone.mp4'
+      try {
+        const res = await fetch(file, { signal: stop.signal })
+        if (!res.ok) return
+        const film = await res.blob()
+        if (stop.signal.aborted) return
+        url = URL.createObjectURL(film)
+        setSrc(url)
+      } catch {
+        // The still stays up.
+      }
+    }
     const wait = setTimeout(start, 900)
-    return () => clearTimeout(wait)
+    return () => {
+      clearTimeout(wait)
+      stop.abort()
+      if (url) URL.revokeObjectURL(url)
+    }
   }, [])
 
   useEffect(() => {
