@@ -13,7 +13,7 @@ export default function GuidesPage() {
         intro="What websites cost, which system to use, how to get on Google Maps, and when you don’t need a website at all."
       />
       <Container className="pb-20 pt-14 md:pb-36 md:pt-24">
-        <GuideList guides={guideMeta} full as="h2" />
+        <GuideList guides={guideMeta} as="h2" />
       </Container>
     </>
   )

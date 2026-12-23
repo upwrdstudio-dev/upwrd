@@ -1,7 +1,7 @@
 import SEO from '../components/SEO'
 import PageHeader from '../components/PageHeader'
 import { Pic } from '../components/Pic'
-import { Container, Btn, TextLink } from '../components/ui'
+import { ArrowLink, Container, Btn, TextLink } from '../components/ui'
 import { CONTACT, SITE_URL, whatsappLink } from '../data/site'
 
 // Facts here also appear in llms.txt and the home page structured data, so
@@ -23,7 +23,7 @@ const jsonLd = {
   },
 }
 
-const h2 = 'pt-6 text-[26px] font-medium leading-[1.2] md:pt-8 md:text-[30px]'
+const h2 = 'display-sm pt-8 text-[26px] text-ink md:pt-12 md:text-[34px]'
 
 export default function AboutPage() {
   return (
@@ -35,7 +35,7 @@ export default function AboutPage() {
       />
 
       <Container className="grid gap-x-6 gap-y-14 pb-24 pt-14 md:pb-36 md:pt-24 lg:grid-cols-12">
-        <div className="max-w-[36em] space-y-5 text-pretty text-[20px] lg:col-span-6 lg:text-[21px]">
+        <div className="max-w-[36em] space-y-5 text-pretty text-ink/80 md:text-[20px] lg:col-span-6">
           <p>
             The studio is run by its founder. The person you message is the person who designs and builds your website, so nothing gets
             lost on the way.
@@ -61,14 +61,14 @@ export default function AboutPage() {
           </p>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-4 pt-5">
             <Btn to={whatsappLink("Hi UPWRD! I'd like to chat about a website for my business.")}>WhatsApp us</Btn>
-            <TextLink to="/work">See our work</TextLink>
+            <ArrowLink to="/work">See our work</ArrowLink>
           </div>
         </div>
         <div className="space-y-3 md:space-y-5 lg:col-span-5 lg:col-start-8">
-          <Pic id="brick-chef" alt="The chef’s section on The Brick website" sizes="(min-width: 1024px) 40vw, 92vw" />
+          <Pic id="brick-chef" className="block h-auto w-full rounded-[12px] md:rounded-[20px]" alt="The chef’s section on The Brick website" sizes="(min-width: 1024px) 40vw, 92vw" />
           <div className="grid grid-cols-2 items-start gap-3 md:gap-5">
-            <Pic id="ascobeaut-poster" alt="Product poster for Asco Beaut" sizes="(min-width: 1024px) 20vw, 46vw" />
-            <Pic id="ecofoya-sofa" alt="Sofa poster for Eco Foya" sizes="(min-width: 1024px) 20vw, 46vw" />
+            <Pic id="ascobeaut-poster" className="block h-auto w-full rounded-[12px] md:rounded-[20px]" alt="Product poster for Asco Beaut" sizes="(min-width: 1024px) 20vw, 46vw" />
+            <Pic id="ecofoya-sofa" className="block h-auto w-full rounded-[12px] md:rounded-[20px]" alt="Sofa poster for Eco Foya" sizes="(min-width: 1024px) 20vw, 46vw" />
           </div>
         </div>
       </Container>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Logo from './Logo'
+import WhatsAppIcon from './WhatsAppIcon'
 import { lockScroll } from '../lib/scroll'
 import { CONTACT, whatsappLink } from '../data/site'
 
@@ -14,8 +15,8 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
-  // Every page starts on the stone wall, so the bar is clear at the top. It
-  // slides away while scrolling down and comes back, white, on the way up.
+  // Every page starts in the dark room, so the bar is clear at the top. It
+  // slides away while scrolling down and comes back as a dark strip on the way up.
   const [solid, setSolid] = useState(false)
   const [hidden, setHidden] = useState(false)
   const last = useRef(0)
@@ -56,26 +57,27 @@ export default function Nav() {
     // the menu button unresponsive once scrolled; sticky stays in sync.
     <div className="sticky top-0 z-[300] h-0">
       <header
-        className={`relative z-10 transition-[transform,background-color] duration-500 ease-out-expo focus-within:translate-y-0 ${open ? 'bg-stone' : solid ? 'bg-white' : ''} ${
+        className={`relative z-10 transition-[transform,background-color] duration-500 ease-out-expo focus-within:translate-y-0 text-white ${open ? 'bg-night' : solid ? 'bg-night/80 backdrop-blur-xl' : ''} ${
           hidden && !open ? '-translate-y-full' : ''
         }`}
       >
-        <div className="mx-auto flex h-[68px] max-w-site items-center justify-between px-5 md:h-[84px] md:px-10">
+        <div className={`mx-auto flex h-[68px] max-w-site items-center justify-between px-5 transition-[height] duration-500 ease-out-expo md:px-10 ${solid ? 'md:h-[72px]' : 'md:h-[96px]'}`}>
           <Link to="/" aria-label="UPWRD Studio home" className="-my-2 py-2">
             <Logo className="w-[112px] md:w-[132px]" />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-9 text-[19px] lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-8 text-[16px] lg:flex">
             {links.map((l) => {
               const active = isActive(l.to)
               return (
-                <Link key={l.to} to={l.to} aria-current={active ? 'page' : undefined} className={`underline-offset-[6px] hover:underline ${active ? 'underline' : ''}`}>
+                <Link key={l.to} to={l.to} aria-current={active ? 'page' : undefined} className={`transition-colors hover:text-white ${active ? 'text-white' : 'text-white/70'}`}>
                   {l.label}
                 </Link>
               )
             })}
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-medium underline-offset-[6px] hover:underline">
-              WhatsApp {CONTACT.whatsappDisplay.replace('+60 ', '0')}
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="ml-1 inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 font-medium text-ink transition-colors hover:bg-sky">
+              <WhatsAppIcon className="-ml-1 h-[18px] w-[18px]" />
+              {CONTACT.whatsappDisplay.replace('+60 ', '0')}
             </a>
           </nav>
 
@@ -83,7 +85,7 @@ export default function Nav() {
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            className="-mr-3 h-12 touch-manipulation px-3 text-[19px] font-medium lg:hidden"
+            className="-mr-3 h-12 touch-manipulation px-3 text-[17px] font-medium lg:hidden"
           >
             {open ? 'Close' : 'Menu'}
           </button>
@@ -91,10 +93,10 @@ export default function Nav() {
       </header>
 
       {open && (
-        <div className="menu-sheet absolute inset-x-0 top-0 flex flex-col overflow-y-auto bg-stone px-5 pb-10 pt-[100px] md:px-10 lg:hidden">
+        <div className="menu-sheet absolute inset-x-0 top-0 flex flex-col overflow-y-auto bg-night px-5 pb-10 pt-[104px] text-white md:px-10 lg:hidden">
           <nav aria-label="Mobile" className="flex flex-col">
             {[{ to: '/', label: 'Home' }, ...links, { to: '/#enquire', label: 'Contact' }].map((l) => (
-              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-1.5 text-[40px] leading-[1.1] tracking-[-0.02em]">
+              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="display py-2 text-[38px]">
                 {l.label}
               </Link>
             ))}

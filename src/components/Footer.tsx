@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import EnquiryForm from './EnquiryForm'
-import { Wall } from './PageHeader'
+import WhatsAppIcon from './WhatsAppIcon'
+import { Room } from './PageHeader'
 import { Container, Title } from './ui'
 import { CONTACT, whatsappLink } from '../data/site'
 import { servicePages } from '../data/servicePages'
@@ -20,33 +21,32 @@ const social = [
   { href: CONTACT.googleProfileUrl, label: 'Google' },
 ]
 
-const link = 'underline-offset-4 hover:underline'
+const link = 'text-white/65 transition-colors hover:text-white'
 
 function Contact() {
   return (
     <section id="enquire" className="relative">
-      <Wall />
-      <Container className="relative grid gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-24 xl:gap-36">
+      <Container className="relative grid gap-12 pb-16 pt-24 md:pb-28 md:pt-40 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
         <div>
-          <Title size="xl" className="max-w-[9em]">
+          <Title size="xl" className="max-w-[8em]">
             Tell us about your business
           </Title>
-          <p className="mt-5 max-w-[28em] text-pretty md:text-[21px]">
+          <p className="mt-6 max-w-[27em] text-pretty text-white/75 md:text-[20px]">
             We’ll look at your website or Instagram and tell you what we’d change. It’s free, and we reply on WhatsApp within one working
             day.
           </p>
-          <p className="mt-8 text-[23px] leading-[1.5] md:mt-10 md:text-[26px]">
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={link}>
+          <div className="mt-9 flex flex-col items-start gap-3 text-[20px] font-medium md:mt-12 md:text-[24px]">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 transition-colors hover:text-sky">
+              <WhatsAppIcon className="h-6 w-6" />
               {CONTACT.whatsappDisplay}
             </a>
-            <br />
-            <a href={`mailto:${CONTACT.email}`} className={link}>
+            <a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-sky">
               {CONTACT.email}
             </a>
-          </p>
-          <p className="mt-3">English, Bahasa Malaysia, 中文, 粵語</p>
+          </div>
+          <p className="mt-5 text-white/60">English, Bahasa Malaysia, 中文, 粵語</p>
         </div>
-        <div className="lg:pt-3">
+        <div className="rounded-card bg-white/[.07] p-6 ring-1 ring-inset ring-white/10 backdrop-blur-xl md:p-10">
           <EnquiryForm />
         </div>
       </Container>
@@ -56,51 +56,53 @@ function Contact() {
 
 export default function Footer() {
   return (
-    <>
+    <div className="relative isolate overflow-hidden bg-night text-white">
+      <Room className="inset-0 -z-10" />
       <Contact />
-      <footer id="contact" className="overflow-hidden bg-ink text-white">
-        <Container className="grid grid-cols-2 gap-x-6 gap-y-10 pt-14 text-[18px] leading-snug md:grid-cols-12 md:pt-20">
-          <div className="col-span-2 md:col-span-4">
-            <Link to="/" aria-label="UPWRD Studio home" className="inline-block">
-              <Logo className="w-[132px]" />
-            </Link>
-          </div>
-          <nav aria-label="Pages" className="md:col-span-2">
-            <ul className="space-y-2">
-              {studioLinks.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className={link}>
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <nav aria-label="Services" className="order-last col-span-2 md:order-none md:col-span-4">
-            <ul className="space-y-2">
-              {servicePages.map((s) => (
-                <li key={s.slug}>
-                  <Link to={`/services/${s.slug}`} className={link}>
+      <footer id="contact" className="relative text-[16px] leading-snug">
+        <Container>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-12 md:grid-cols-12 md:pt-16">
+            <div className="col-span-2 md:col-span-4">
+              <Link to="/" aria-label="UPWRD Studio home" className="inline-block">
+                <Logo className="w-[132px]" />
+              </Link>
+              <p className="mt-5 max-w-[20em] text-white/60">Website design and development in Kuala Lumpur, for businesses across Malaysia.</p>
+            </div>
+            <nav aria-label="Pages" className="md:col-span-2">
+              <ul className="space-y-3">
+                {studioLinks.map((l) => (
+                  <li key={l.to}>
+                    <Link to={l.to} className={link}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Services" className="order-last col-span-2 md:order-none md:col-span-4">
+              <ul className="space-y-3">
+                {servicePages.map((s) => (
+                  <li key={s.slug}>
+                    <Link to={`/services/${s.slug}`} className={link}>
+                      {s.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <ul className="space-y-3 md:col-span-2">
+              {social.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className={link}>
                     {s.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
-          </nav>
-          <ul className="space-y-2 md:col-span-2">
-            {social.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className={link}>
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Container>
-        <Container className="pb-10 pt-12 md:pt-16">
-          <p className="text-[17px] text-white/70">© {new Date().getFullYear()} UPWRD Studio, Kuala Lumpur</p>
+          </div>
+          <p className="pb-10 pt-14 text-[15px] text-white/50 md:pt-20">© {new Date().getFullYear()} UPWRD Studio, Kuala Lumpur</p>
         </Container>
       </footer>
-    </>
+    </div>
   )
 }

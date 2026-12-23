@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* See public/fonts/README.txt. */
+@font-face {
+  font-family: 'UPWRD Sans';
+  src: url('/fonts/upwrd-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 100% 118%;
+  font-display: swap;
+}
+
 @layer base {
   html {
     overflow-x: clip;
@@ -12,7 +21,7 @@
 
   body {
     width: 100%;
-    @apply bg-white font-sans text-[19px] leading-[1.55] text-ink antialiased;
+    @apply bg-white font-sans text-[17px] leading-[1.6] text-ink md:text-[18px] antialiased;
   }
 
   section[id] {
@@ -22,7 +31,7 @@
   /* UPWRD pages: sections have their own top padding, which already clears
      the header. */
   .site section[id] {
-    scroll-margin-top: -5rem;
+    scroll-margin-top: -2rem;
   }
 
   ::selection {
@@ -37,6 +46,22 @@
 
   img {
     -webkit-user-drag: none;
+  }
+}
+
+@layer components {
+  /* Headlines: the wide cut of the font, set tight. */
+  .display {
+    font-stretch: 118%;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  .display-sm {
+    font-stretch: 110%;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
 }
 
@@ -62,21 +87,12 @@
   }
 }
 
-/* Home hero. The picture is 16:9 with the sites on its right, so the section
-   never gets narrower than that and the words keep their space on the left.
-   Phones have their own upright picture, with the sites below the words. */
-.hero {
-  height: max(94svh, 190vw);
+/* Questions that open and close. */
+.qa summary::-webkit-details-marker {
+  display: none;
 }
-@media (min-width: 640px) {
-  .hero {
-    height: max(390px, 60vw);
-  }
-}
-@media (min-width: 1024px) {
-  .hero {
-    height: min(94svh, 60vw);
-  }
+.qa[open] .qa-mark {
+  transform: rotate(45deg);
 }
 
 /* Ondeh concept: rotating badge text */

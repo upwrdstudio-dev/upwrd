@@ -1,9 +1,9 @@
 import SEO from '../components/SEO'
 import Hero from '../components/home/Hero'
-import Websites from '../components/home/Websites'
+import Services from '../components/home/Services'
 import Print from '../components/home/Print'
-import Prices from '../components/home/Prices'
-import Working from '../components/home/Working'
+import Built from '../components/home/Built'
+import Process from '../components/home/Process'
 import Questions from '../components/home/Questions'
 import { faqs } from '../data/faqs'
 import { CONTACT, SITE_URL } from '../data/site'
@@ -65,10 +65,10 @@ export default function HomePage() {
     <>
       <SEO path="/" jsonLd={jsonLd} />
       <Hero />
-      <Websites />
+      <Services />
       <Print />
-      <Prices />
-      <Working />
+      <Built />
+      <Process />
       <Questions />
     </>
   )

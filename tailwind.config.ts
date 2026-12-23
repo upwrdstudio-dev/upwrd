@@ -5,23 +5,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#1B1714',
-        // The sunlit wall in the pictures, for behind them while they load.
-        stone: '#C7B7A3',
-        // Placeholder behind pictures while they load.
-        mist: '#E3DDD4',
-        // Logo blue.
+        // The dark room, and behind everything dark.
+        night: '#08080A',
+        ink: '#0C0C0F',
+        // Panels on white, and placeholders while pictures load.
+        fog: '#F2F2F0',
+        // Logo blue, and a lighter one that can be read on black.
         accent: '#2450F0',
+        sky: '#93A8FF',
       },
       fontFamily: {
         // Chinese falls back to the device's own font.
-        sans: ['"Jost Variable"', 'Jost', 'Futura', '"PingFang SC"', '"Microsoft YaHei"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        sans: ['"UPWRD Sans"', '"PingFang SC"', '"Microsoft YaHei"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        card: 'clamp(20px, 2vw, 32px)',
       },
       transitionTimingFunction: {
         'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       maxWidth: {
-        site: '1680px',
+        site: '1560px',
       },
     },
   },

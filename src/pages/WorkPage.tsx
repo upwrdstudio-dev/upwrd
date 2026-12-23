@@ -1,20 +1,27 @@
 import SEO from '../components/SEO'
 import PageHeader from '../components/PageHeader'
 import { PicRow } from '../components/Pic'
-import { Container, Title, TextLink } from '../components/ui'
+import { ArrowLink, Container, Title, TextLink } from '../components/ui'
 import { projects, type Project } from '../data/projects'
 
 function Case({ p }: { p: Project }) {
   return (
     <article>
-      <div className="grid gap-x-6 gap-y-3 md:grid-cols-2">
+      <div className="grid items-end gap-x-10 gap-y-5 lg:grid-cols-[1.35fr_1fr]">
         <div>
           <Title>{p.name}</Title>
-          <p className="mt-1.5 first-letter:uppercase">{p.what}</p>
+          <p className="mt-3 text-ink/60 first-letter:uppercase md:text-[20px]">{p.what}</p>
         </div>
-        <p className="max-w-[34em] text-pretty text-[20px] md:pt-2">
-          {p.desc} {p.url ? <TextLink to={p.url}>Visit {p.url.replace(/^https:\/\/(www\.)?|\/$/g, '')}</TextLink> : p.note}
-        </p>
+        <div className="max-w-[34em]">
+          <p className="text-pretty text-ink/75">{p.desc}</p>
+          {p.url ? (
+            <ArrowLink to={p.url} className="mt-4 text-accent">
+              Visit {p.url.replace(/^https:\/\/(www\.)?|\/$/g, '')}
+            </ArrowLink>
+          ) : (
+            <p className="mt-4 text-ink/60">{p.note}</p>
+          )}
+        </div>
       </div>
       <div className="mt-7 space-y-3 md:mt-10 md:space-y-5">
         {p.rows.map((groups) => (

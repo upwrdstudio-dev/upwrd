@@ -18,11 +18,84 @@ export type ServicePage = {
   whatsapp: string
   /** Copy only this page has, so it isn't just the shared template. */
   details?: { heading: string; body: string[] }
+  /** A worked example or comparison, set as a table. */
+  table?: { heading: string; intro: string; head: string[]; rows: string[][]; note?: string }
   /** Guide slugs (guideMeta.ts) to link from this page. */
   guides?: string[]
 }
 
 export const servicePages: ServicePage[] = [
+  {
+    slug: 'website-development-malaysia',
+    guides: ['website-cost-malaysia', 'wordpress-vs-wix-vs-custom', 'landing-page-vs-website', 'com-vs-my-vs-com-my-domain'],
+    label: 'Website Development Malaysia',
+    inline: 'website development',
+    heading: 'Website development in Malaysia',
+    intro:
+      'We design, write and build websites for Malaysian businesses, from one page to a full online store. This page shows what you get, what it costs in the first year, and what we build with.',
+    includesTitle: 'What’s included',
+    includes: [
+      { title: 'Design', body: 'Made for your business, and for phones first. You see it before we build it.' },
+      { title: 'The words', body: 'We plan the pages and write the text in English, Malay, Mandarin or Cantonese.' },
+      { title: 'Development', body: 'WordPress for sites you’ll edit often. Hand-written code when a page has to be as fast as possible, like this website.' },
+      { title: 'Google setup', body: 'Page titles, descriptions, structured data, a sitemap, and a link to your Google Business Profile.' },
+      { title: 'WhatsApp and forms', body: 'WhatsApp buttons with the first message already typed, so an enquiry takes one tap.' },
+      { title: 'Handover', body: 'The domain, the files and the logins are yours. We show you how to change text, prices and photos.' },
+    ],
+    table: {
+      heading: 'What a business website costs in its first year',
+      intro: 'Most quotes only show the price of building the site. This is the whole first year for a website of up to 8 pages.',
+      head: ['', 'Cost', 'Do you need it?'],
+      rows: [
+        ['Design, writing and development, up to 8 pages', 'from RM 3,800', 'Yes, once'],
+        ['Domain name', 'about RM 50 to 150 a year', 'Yes'],
+        ['Care plan: hosting, SSL, backups, updates, small edits', 'RM 150 a month, RM 1,800 a year', 'Only if you don’t have hosting, or don’t want to look after it'],
+        ['Total with the care plan', 'from about RM 5,650', ''],
+        ['Total with your own hosting', 'from about RM 3,850, plus your hosting', ''],
+      ],
+      note: 'A landing page is RM 1,500 and an online store starts from RM 6,500. You pay half to begin and half when it’s finished.',
+    },
+    price: { label: 'Website development', value: 'from RM 1,500', note: 'Landing pages are RM 1,500, business websites start from RM 3,800 and online stores from RM 6,500.' },
+    details: {
+      heading: 'WordPress or custom code?',
+      body: [
+        'Most of the websites we make run on WordPress. You can change a price or a photo yourself, and any developer can take over later, so you’re never stuck with us.',
+        'For a landing page, or a site that rarely changes, we may write the code by hand. There’s less to load, so it opens faster, and there’s nothing to update every month. The one you’re reading is built that way.',
+        'We’ll tell you which suits you before we quote. If you don’t need a website yet, we’ll say that too.',
+      ],
+    },
+    faqs: [
+      {
+        q: 'How much does website development cost in Malaysia?',
+        a: 'With UPWRD, a landing page is RM 1,500, a business website of up to 8 pages starts from RM 3,800 and an online store from RM 6,500. Larger agencies usually charge more. You get one fixed price before we start.',
+      },
+      {
+        q: 'How long does it take?',
+        a: 'About a week for a landing page, 3 to 4 weeks for a business website and 6 to 8 weeks for an online store. The usual delay is waiting for photos and feedback.',
+      },
+      {
+        q: 'What’s the difference between web design and web development?',
+        a: 'Design is how the website looks and reads. Development is building it so it works: the pages, the forms, the payments, the speed. Here the same person does both, so nothing gets lost between them.',
+      },
+      {
+        q: 'Can you make it in Malay and Chinese as well as English?',
+        a: 'Yes. We work in English, Bahasa Malaysia, Mandarin and Cantonese. Each language needs its own pages, so tell us which ones you want and we’ll include them in the quote.',
+      },
+      {
+        q: 'Can customers pay on the website?',
+        a: 'Yes, on an online store. They pay by FPX or card, and you handle the products, stock and orders yourself.',
+      },
+      {
+        q: 'Does my website need a privacy notice?',
+        a: 'If it collects names, phone numbers or emails through a form, yes. The Personal Data Protection Act asks for a written notice in Malay and English. We can add the page for you. If you collect anything sensitive, have a lawyer check the wording.',
+      },
+      {
+        q: 'Will it be on the first page of Google?',
+        a: 'Nobody can promise that. We set the site up properly so Google can read it. After that it depends on your competitors, your reviews, how useful your pages are and which other websites link to you.',
+      },
+    ],
+    whatsapp: "Hi UPWRD! I'd like a quote for website development.",
+  },
   {
     slug: 'website-design-kuala-lumpur',
     guides: ['website-cost-malaysia', 'does-my-business-need-a-website', 'wordpress-vs-wix-vs-custom'],

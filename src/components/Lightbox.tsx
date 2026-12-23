@@ -34,7 +34,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
 
   if (!item) return null
 
-  const btn = 'h-11 px-3 text-[19px] underline-offset-4 hover:underline'
+  const btn = 'h-11 rounded-full px-4 text-[16px] font-medium transition-colors hover:bg-white/15'
   return (
     <dialog
       ref={ref}
@@ -49,7 +49,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
         if (Math.abs(dx) > SWIPE) go(dx < 0 ? 1 : -1)
       }}
       aria-label={item.title}
-      className="m-0 h-[100dvh] max-h-none w-screen max-w-none bg-ink p-0 text-white"
+      className="m-0 h-[100dvh] max-h-none w-screen max-w-none bg-night p-0 text-white"
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between px-2 py-2 md:px-5">
@@ -70,7 +70,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
             <Pic key={item.id} id={item.id} alt={item.title} sizes="92vw" eager />
           </div>
         </div>
-        <p className="px-5 py-5 text-[18px] md:px-8">{item.title}</p>
+        <p className="px-5 py-5 text-[16px] text-white/70 md:px-8">{item.title}</p>
       </div>
     </dialog>
   )

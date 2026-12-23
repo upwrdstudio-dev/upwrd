@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from 'react'
+import { btn } from './ui'
+import WhatsAppIcon from './WhatsAppIcon'
 import { whatsappLink } from '../data/site'
 
 const needs = ['A new website', 'Redesign my website', 'Online store', 'Design / social media', 'Not sure yet']
 
 const field =
-  'mt-1.5 w-full rounded-none border-0 bg-white px-4 py-3 text-[19px] text-ink outline-none focus:shadow-[inset_0_0_0_2px_#2450F0] focus-visible:outline-none'
+  'mt-2 w-full rounded-2xl border-0 bg-white/[.09] px-5 py-3.5 text-[17px] text-white outline-none transition-shadow focus:bg-white/[.13] focus:shadow-[inset_0_0_0_2px_#93A8FF] focus-visible:outline-none'
 
-const label = 'block text-[18px]'
+const label = 'block text-[16px] text-white/75'
 
 // "Free website check" form. There's no backend: submitting composes a
 // WhatsApp message with the details and opens it, because owners reply on
@@ -73,7 +75,7 @@ export default function EnquiryForm() {
               type="button"
               onClick={() => setNeed(n)}
               aria-pressed={need === n}
-              className={`border border-ink px-4 py-2 text-[18px] transition-colors ${need === n ? 'bg-ink text-white' : 'hover:bg-white/50'}`}
+              className={`rounded-full px-4 py-2.5 text-[16px] transition-colors ${need === n ? 'bg-white text-ink' : 'bg-white/[.09] hover:bg-white/20'}`}
             >
               {n}
             </button>
@@ -96,11 +98,12 @@ export default function EnquiryForm() {
 
       <button
         type="submit"
-        className="mt-7 inline-flex h-[54px] items-center justify-center bg-accent px-7 text-[19px] font-medium text-white transition-colors duration-200 hover:bg-ink"
+        className={`mt-8 w-full sm:w-auto ${btn()}`}
       >
+        <WhatsAppIcon className="-ml-1 h-[21px] w-[21px]" />
         Send on WhatsApp
       </button>
-      <p className="mt-4 text-[17px]">This opens WhatsApp with your details typed in. Nothing is sent until you press send there.</p>
+      <p className="mt-5 text-[15px] text-white/55">This opens WhatsApp with your details typed in. Nothing is sent until you press send there.</p>
     </form>
   )
 }

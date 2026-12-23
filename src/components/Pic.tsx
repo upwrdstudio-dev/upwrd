@@ -70,7 +70,7 @@ export function PicRow({ groups, eager, className = '' }: { groups: RowItem[][];
           {g.map((item) => {
             const share = (n: number) => `${Math.ceil((r(item) / n) * 96)}vw`
             const pic = (
-              <span className="block overflow-hidden bg-mist" style={{ aspectRatio: r(item) }}>
+              <span className="block overflow-hidden rounded-[12px] bg-fog md:rounded-[20px]" style={{ aspectRatio: r(item) }}>
                 <Pic
                   id={item.id}
                   alt={item.alt}
@@ -83,7 +83,7 @@ export function PicRow({ groups, eager, className = '' }: { groups: RowItem[][];
             return (
               <figure key={item.id} className="min-w-0" style={{ flex: `${r(item) * 100} 1 0%` }}>
                 {item.to ? <PicLink to={item.to}>{pic}</PicLink> : pic}
-                {item.caption && <figcaption className="mt-3 text-[16px] leading-snug opacity-70">{item.caption}</figcaption>}
+                {item.caption && <figcaption className="mt-3 text-[15px] leading-snug text-ink/60">{item.caption}</figcaption>}
               </figure>
             )
           })}
@@ -94,7 +94,7 @@ export function PicRow({ groups, eager, className = '' }: { groups: RowItem[][];
 }
 
 function PicLink({ to, children }: { to: string; children: React.ReactNode }) {
-  const cls = 'block transition-opacity duration-300 hover:opacity-85'
+  const cls = 'block transition-transform duration-500 ease-out-expo hover:-translate-y-1.5'
   return to.startsWith('/') ? (
     <Link to={to} className={cls}>
       {children}

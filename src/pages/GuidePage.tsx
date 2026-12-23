@@ -51,7 +51,7 @@ function BlockView({ block }: { block: Block }) {
     <div>
       <p className="mb-2 text-[17px] md:hidden">Swipe the table to see every column.</p>
       <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
-        <table className="w-full min-w-[540px] border-collapse text-left text-[18px] leading-snug">
+        <table className="w-full min-w-[540px] border-collapse text-left text-[16px] leading-snug">
           <thead>
             <tr className="border-b border-ink">
               {block.table.head.map((h, i) => (
@@ -116,7 +116,7 @@ function jsonLd(g: Guide) {
   }
 }
 
-const h2 = 'text-[26px] font-medium leading-[1.2] tracking-[-0.01em] md:text-[31px]'
+const h2 = 'display-sm text-[26px] md:text-[34px]'
 
 export default function GuidePage() {
   const { slug } = useParams()
@@ -136,8 +136,8 @@ export default function GuidePage() {
       />
 
       <Container className="grid gap-14 pb-20 pt-10 md:pb-36 md:pt-16 lg:grid-cols-12 lg:gap-6">
-        <div className="min-w-0 text-[20px] leading-[1.6] lg:col-span-7">
-          <p className="text-[18px]">Updated {date(guide.updated)}</p>
+        <div className="min-w-0 text-[18px] leading-[1.7] text-ink/80 [&_h2]:text-ink [&_dt]:text-ink [&_th]:text-ink lg:col-span-7 lg:text-[19px]">
+          <p className="text-[16px] text-ink/55">Updated {date(guide.updated)}</p>
 
           {guide.sections.map((s) => (
             <section key={s.heading} className="mt-12 md:mt-16">
@@ -179,7 +179,7 @@ export default function GuidePage() {
         </div>
 
         <aside className="lg:col-span-4 lg:col-start-9">
-          <div className="bg-stone p-6 md:p-8">
+          <div className="rounded-card bg-night p-7 text-white md:p-9">
             <p>
               Not sure how this applies to your business? <TextLink to={whatsappLink(`Hi UPWRD! I read your guide "${guide.label}" and have a question.`)}>Ask us on WhatsApp</TextLink>. We’ll also look at
               your website or Instagram for free.
@@ -198,7 +198,7 @@ export default function GuidePage() {
             More guides
           </Title>
           <div className="mt-5">
-            <GuideList guides={others} />
+            <GuideList guides={others} stacked />
           </div>
         </aside>
       </Container>

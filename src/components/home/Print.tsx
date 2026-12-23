@@ -1,39 +1,55 @@
-import { Container, TextLink, Title } from '../ui'
+import { ArrowLink, Container, Title } from '../ui'
+import { Pic, ratioOf, type PicId } from '../Pic'
+import { useThrough } from '../../lib/useThrough'
+import { designItems } from '../../data/designItems'
 
-const widths = [1200, 1920, 2880]
+const rows: PicId[][] = [
+  ['ascobeaut-poster', 'pigking-boxes', 'pigking-rendang-packaging', 'ecofoya-sofa', 'pigking-promo', 'pigking-curry-packaging', 'ecofoya-mattress', 'pigking-packaging'],
+  ['butcher-mothersday', 'butcher-singlesday', 'butcher-1212sale', 'butcher-meatballs'],
+]
 
-// Everything on one wall. On a phone the picture is wider than the screen
-// and you swipe along it.
+// Two rows that slide past each other as the page scrolls. On a phone each
+// row can also be swiped.
 export default function Print() {
+  const ref = useThrough<HTMLDivElement>((el, t) => {
+    for (const [i, row] of [...el.children].entries()) {
+      const strip = row.firstElementChild as HTMLElement
+      const spare = strip.scrollWidth - row.clientWidth
+      const travel = Math.min(spare, window.innerWidth * 0.55)
+      strip.style.transform = `translate3d(${(i ? -spare * 0.5 + travel * (t - 0.5) : -travel * t).toFixed(1)}px,0,0)`
+    }
+  })
+
   return (
-    <section id="design" className="pt-24 md:pt-36">
-      <Container>
-        <Title>We design packaging and posters too</Title>
+    <section id="design" className="overflow-hidden pt-24 md:pt-40">
+      <Container className="grid items-end gap-x-10 gap-y-5 lg:grid-cols-[1.35fr_1fr]">
+        <Title>Packaging, posters and banners too</Title>
+        <div className="lg:justify-self-end">
+          <p className="max-w-[28em] text-pretty text-ink/70 lg:text-[20px]">
+            So your box, your poster and your website look like they come from the same company.
+          </p>
+          <ArrowLink to="/design" className="mt-4 text-accent">
+            See all the designs
+          </ArrowLink>
+        </div>
       </Container>
-      <div
-        role="region"
-        aria-label="Packaging and posters we designed"
-        tabIndex={0}
-        className="mx-auto mt-7 max-w-[1920px] overflow-x-auto bg-stone [scrollbar-width:none] md:mt-10 md:overflow-hidden [&::-webkit-scrollbar]:hidden"
-      >
-        <img
-          src="/images/scene/print-1920.webp"
-          srcSet={widths.map((w) => `/images/scene/print-${w}.webp ${w}w`).join(', ')}
-          sizes="(min-width: 768px) 100vw, 990px"
-          width={2880}
-          height={1280}
-          loading="lazy"
-          decoding="async"
-          alt="A mattress poster and a sofa poster for Eco Foya, a beauty poster for Asco Beaut, a red PigKing blind box and three Mr Pig meal packs, standing against a sunlit wall"
-          className="block h-[440px] w-auto max-w-none md:h-auto md:w-full"
-        />
+      <div ref={ref} className="mt-10 space-y-4 md:mt-16 md:space-y-5">
+        {rows.map((ids, i) => (
+          <div key={i} className="overflow-visible">
+            <div className="flex w-max gap-4 px-5 will-change-transform md:gap-5 md:px-10">
+              {ids.map((id) => (
+                <div
+                  key={id}
+                  className={`shrink-0 overflow-hidden rounded-[16px] bg-fog md:rounded-[24px] ${i ? 'h-[120px] md:h-[clamp(180px,17vw,290px)]' : 'h-[300px] md:h-[clamp(380px,36vw,600px)]'}`}
+                  style={{ aspectRatio: ratioOf(id) }}
+                >
+                  <Pic id={id} alt={designItems.find((d) => d.id === id)!.title} sizes={i ? '(min-width: 768px) 54vw, 380px' : '(min-width: 768px) 30vw, 300px'} className="h-full w-full object-cover" />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
-      <Container className="mt-4 md:mt-5">
-        <p className="max-w-[44em] text-pretty">
-          Mattress and sofa posters for Eco Foya, a beauty poster for Asco Beaut, a blind box for PigKing and meal packs for Mr Pig.{' '}
-          <TextLink to="/design">See all of it</TextLink>
-        </p>
-      </Container>
     </section>
   )
 }

@@ -1,7 +1,7 @@
 {
   "/": {
-    "title": "UPWRD Studio | Website & Design Studio, Kuala Lumpur",
-    "description": "Website and graphic design for Malaysian businesses, from a small studio in Kuala Lumpur. Fixed prices: landing pages RM 1,500, business websites from RM 3,800.",
+    "title": "Website Design & Development Malaysia | UPWRD Studio, KL",
+    "description": "Website development for Malaysian businesses by a small studio in Kuala Lumpur. Landing pages are RM 1,500 and business websites start from RM 3,800.",
     "image": "/og/upwrd.jpg"
   },
   "/work": {
@@ -13,6 +13,11 @@
     "title": "Packaging, Poster & Banner Design | UPWRD Studio",
     "description": "Packaging, posters and banners by UPWRD Studio for Malaysian food, beauty and furniture brands. Single designs from RM 150.",
     "image": "/og/our-design.jpg"
+  },
+  "/services/website-development-malaysia": {
+    "title": "Website Development Malaysia: Packages & Prices | UPWRD",
+    "description": "Website development in Malaysia from RM 1,500: what’s included, what the first year really costs, how long it takes, and whether you need WordPress or custom code.",
+    "image": "/og/upwrd.jpg"
   },
   "/services/website-design-kuala-lumpur": {
     "title": "Website Design Kuala Lumpur, From RM 1,500 | UPWRD Studio",
@@ -56,7 +61,7 @@
   },
   "/about": {
     "title": "About UPWRD Studio, Web Design Studio in Kuala Lumpur",
-    "description": "UPWRD Studio is a small web design studio in Kuala Lumpur, run by its founder and making websites since 2025. We work in English, Bahasa Malaysia, Mandarin and Cantonese.",
+    "description": "UPWRD Studio is a small web design studio in Kuala Lumpur, run by its founder since 2025. We work in English, Bahasa Malaysia, Mandarin and Cantonese.",
     "image": "/og/upwrd.jpg"
   },
   "/guides": {
