@@ -14,8 +14,8 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
-  // Every page starts with a dark header, so the bar is clear at the top. It
-  // slides away while scrolling down and comes back, solid, on the way up.
+  // Every page starts on the stone wall, so the bar is clear at the top. It
+  // slides away while scrolling down and comes back, white, on the way up.
   const [solid, setSolid] = useState(false)
   const [hidden, setHidden] = useState(false)
   const last = useRef(0)
@@ -25,8 +25,13 @@ export default function Nav() {
 
   useEffect(() => {
     if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
     lockScroll(true)
-    return () => lockScroll(false)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      lockScroll(false)
+      window.removeEventListener('keydown', onKey)
+    }
   }, [open])
 
   useEffect(() => {
@@ -49,9 +54,9 @@ export default function Nav() {
     // A zero-height sticky rail rather than position: fixed. Recent iOS
     // Safari can paint a fixed top bar below where it hit-tests, which made
     // the menu button unresponsive once scrolled; sticky stays in sync.
-    <div className="sticky top-0 z-[300] h-0 text-white">
+    <div className="sticky top-0 z-[300] h-0">
       <header
-        className={`relative z-10 transition-[transform,background-color] duration-500 ease-out-expo focus-within:translate-y-0 ${solid || open ? 'bg-ink' : ''} ${
+        className={`relative z-10 transition-[transform,background-color] duration-500 ease-out-expo focus-within:translate-y-0 ${open ? 'bg-stone' : solid ? 'bg-white' : ''} ${
           hidden && !open ? '-translate-y-full' : ''
         }`}
       >
@@ -60,22 +65,17 @@ export default function Nav() {
             <Logo className="w-[112px] md:w-[132px]" />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-8 text-[17px] font-medium tracking-[-0.01em] lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-9 text-[19px] lg:flex">
             {links.map((l) => {
               const active = isActive(l.to)
               return (
-                <Link key={l.to} to={l.to} aria-current={active ? 'page' : undefined} className={`transition-opacity hover:opacity-100 ${active ? '' : 'opacity-75'}`}>
+                <Link key={l.to} to={l.to} aria-current={active ? 'page' : undefined} className={`underline-offset-[6px] hover:underline ${active ? 'underline' : ''}`}>
                   {l.label}
                 </Link>
               )
             })}
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-2 inline-flex h-12 items-center rounded-full bg-white px-6 text-ink transition-colors duration-300 hover:bg-accent hover:text-white"
-            >
-              WhatsApp us
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="font-medium underline-offset-[6px] hover:underline">
+              WhatsApp {CONTACT.whatsappDisplay.replace('+60 ', '0')}
             </a>
           </nav>
 
@@ -83,7 +83,7 @@ export default function Nav() {
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            className="h-11 touch-manipulation rounded-full bg-white px-5 text-[16px] font-medium text-ink lg:hidden"
+            className="-mr-3 h-12 touch-manipulation px-3 text-[19px] font-medium lg:hidden"
           >
             {open ? 'Close' : 'Menu'}
           </button>
@@ -91,15 +91,15 @@ export default function Nav() {
       </header>
 
       {open && (
-        <div className="menu-sheet absolute inset-x-0 top-0 flex flex-col overflow-y-auto bg-ink px-5 pb-10 pt-[100px] md:px-10 lg:hidden">
+        <div className="menu-sheet absolute inset-x-0 top-0 flex flex-col overflow-y-auto bg-stone px-5 pb-10 pt-[100px] md:px-10 lg:hidden">
           <nav aria-label="Mobile" className="flex flex-col">
             {[{ to: '/', label: 'Home' }, ...links, { to: '/#enquire', label: 'Contact' }].map((l) => (
-              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-1.5 text-[46px] font-semibold leading-[1.05] tracking-[-0.05em]">
+              <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="py-1.5 text-[40px] leading-[1.1] tracking-[-0.02em]">
                 {l.label}
               </Link>
             ))}
           </nav>
-          <div className="mt-10 space-y-1.5 text-[18px] text-white/80">
+          <div className="mt-10 space-y-1.5">
             <p>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
                 WhatsApp {CONTACT.whatsappDisplay}

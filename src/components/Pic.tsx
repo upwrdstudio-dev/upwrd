@@ -70,7 +70,7 @@ export function PicRow({ groups, eager, className = '' }: { groups: RowItem[][];
           {g.map((item) => {
             const share = (n: number) => `${Math.ceil((r(item) / n) * 96)}vw`
             const pic = (
-              <span className="block overflow-hidden rounded-xl bg-mist md:rounded-2xl" style={{ aspectRatio: r(item) }}>
+              <span className="block overflow-hidden bg-mist" style={{ aspectRatio: r(item) }}>
                 <Pic
                   id={item.id}
                   alt={item.alt}

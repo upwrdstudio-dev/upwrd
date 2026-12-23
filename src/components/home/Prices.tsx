@@ -1,66 +1,55 @@
-import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { Container, Title, TextLink, nb } from '../ui'
-import { prices } from '../../data/prices'
+import { prices, type Price } from '../../data/prices'
 
-const pages = [
-  { to: '/services/restaurant-website-design', label: 'restaurants and cafés' },
-  { to: '/services/spa-salon-website-design', label: 'spas and salons' },
-  { to: '/services/professional-services-website-design', label: 'professional firms' },
-]
-
-const row = 'grid gap-x-6 gap-y-2 py-6 md:py-7 lg:grid-cols-12 lg:items-baseline'
+// Set like a menu: name and price on one line, what you get underneath.
+function List({ title, items }: { title: string; items: Price[] }) {
+  return (
+    <div>
+      <h3 className="text-[19px]">{title}</h3>
+      <ul className="mt-5 space-y-7 md:mt-7 md:space-y-9">
+        {items.map((p) => (
+          <li key={p.name}>
+            <h4 className="flex items-baseline justify-between gap-5 text-[23px] font-medium leading-tight md:text-[26px]">
+              {p.to ? (
+                <Link to={p.to} className="underline-offset-[6px] hover:underline hover:decoration-1">
+                  {p.name}
+                </Link>
+              ) : (
+                p.name
+              )}
+              <span className="shrink-0 font-normal">{nb(p.price)}</span>
+            </h4>
+            <p className="mt-1.5 max-w-[30em] text-pretty">
+              {nb(p.body)} {p.time}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 export default function Prices() {
   return (
-    <section id="pricing" className="pt-24 md:pt-40">
+    <section id="pricing" className="pt-24 md:pt-36">
       <Container>
-        <div id="services" className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div id="services">
           <Title>Prices</Title>
-          <p className="max-w-[34em] text-pretty text-[17px] leading-relaxed text-ink/75">
-            You get a fixed quote before anything starts. Half to begin, half when it’s finished, with three rounds of revisions
-            included.
+          <p className="mt-4 max-w-[33em] text-pretty">
+            We agree one price before we start. You pay half to begin and half when it’s finished, and you can ask for three rounds of
+            changes.
           </p>
         </div>
-
-        <ul className="mt-9 border-t border-ink/15 md:mt-12">
-        {prices.map((p) => {
-          const cells = (
-            <>
-              <h3 className="text-[22px] font-medium leading-tight tracking-[-0.025em] transition-colors group-hover:text-accent md:text-[26px] lg:col-span-4">{p.name}</h3>
-              <div className="max-w-[32em] text-[17px] leading-relaxed text-ink/70 lg:col-span-5">
-                <p>{nb(p.body)}</p>
-              </div>
-              <div className="mt-1 lg:col-span-3 lg:mt-0 lg:text-right">
-                <p className="text-[20px] font-medium leading-tight tracking-[-0.02em] md:text-[22px]">{nb(p.price)}</p>
-                {p.time && <p className="mt-1 text-[16px] text-ink/60">{p.time}</p>}
-              </div>
-            </>
-          )
-          return (
-            <li key={p.name} className="border-b border-ink/15">
-              {p.to ? (
-                <Link to={p.to} className={`group ${row}`}>
-                  {cells}
-                </Link>
-              ) : (
-                <div className={row}>{cells}</div>
-              )}
-            </li>
-          )
-        })}
-        </ul>
-
-        <p className="mt-8 max-w-[40em] text-[17px] leading-relaxed text-ink/75">
-          Already have a website? See <TextLink to="/services/website-redesign-malaysia">redesigns</TextLink>. There’s also more on
-          websites for{' '}
-          {pages.map((s, i) => (
-            <Fragment key={s.to}>
-              {i > 0 && (i === pages.length - 1 ? ' and ' : ', ')}
-              <TextLink to={s.to}>{s.label}</TextLink>
-            </Fragment>
-          ))}
-          .
+        <div className="mt-12 grid gap-14 md:mt-16 lg:grid-cols-2 lg:gap-24 xl:gap-36">
+          <List title="Websites" items={prices.filter((p) => p.group === 'websites')} />
+          <List title="Design and upkeep" items={prices.filter((p) => p.group === 'design')} />
+        </div>
+        <p className="mt-12 max-w-[40em] md:mt-16">
+          Already have a website? We do <TextLink to="/services/website-redesign-malaysia">redesigns</TextLink>. We also have pages on
+          websites for <TextLink to="/services/restaurant-website-design">restaurants and cafés</TextLink>,{' '}
+          <TextLink to="/services/spa-salon-website-design">spas and salons</TextLink> and{' '}
+          <TextLink to="/services/professional-services-website-design">professional firms</TextLink>.
         </p>
       </Container>
     </section>

@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import SEO from '../components/SEO'
 import PageHeader from '../components/PageHeader'
 import GuideList from '../components/GuideList'
-import { Container, Title, TextLink } from '../components/ui'
+import { Container, Title, TextLink, nb } from '../components/ui'
 import NotFoundPage from './NotFoundPage'
 import { guides, type Block, type Guide } from '../data/guides'
 import { guideMeta } from '../data/guideMeta'
@@ -16,8 +16,8 @@ const linkClass = 'underline decoration-ink/30 decoration-1 underline-offset-4 t
 // Turns "[label](/path)" in guide copy into links: internal paths use the
 // router, full URLs open in a new tab.
 function rich(text: string) {
-  const parts = text.split(/\[([^\]]+)\]\(([^)]+)\)/)
-  if (parts.length === 1) return text
+  const parts = nb(text).split(/\[([^\]]+)\]\(([^)]+)\)/)
+  if (parts.length === 1) return parts[0]
   return parts.map((part, i) => {
     if (i % 3 === 0) return part
     if (i % 3 === 2) return null
@@ -36,7 +36,7 @@ function rich(text: string) {
 
 function BlockView({ block }: { block: Block }) {
   if ('p' in block) return <p>{rich(block.p)}</p>
-  if ('note' in block) return <p className="break-words text-[16px] leading-relaxed text-ink/70">{rich(block.note)}</p>
+  if ('note' in block) return <p className="break-words text-[18px]">{rich(block.note)}</p>
   if ('list' in block)
     return (
       <ul className="list-disc space-y-2.5 pl-5 marker:text-ink/50">
@@ -49,9 +49,9 @@ function BlockView({ block }: { block: Block }) {
     )
   return (
     <div>
-      <p className="mb-2 text-[15px] text-ink/65 md:hidden">Swipe the table to see every column.</p>
+      <p className="mb-2 text-[17px] md:hidden">Swipe the table to see every column.</p>
       <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:px-0">
-        <table className="w-full min-w-[540px] border-collapse text-left text-[16px] leading-snug">
+        <table className="w-full min-w-[540px] border-collapse text-left text-[18px] leading-snug">
           <thead>
             <tr className="border-b border-ink">
               {block.table.head.map((h, i) => (
@@ -116,7 +116,7 @@ function jsonLd(g: Guide) {
   }
 }
 
-const h2 = 'text-[25px] font-semibold leading-[1.15] tracking-[-0.028em] md:text-[31px]'
+const h2 = 'text-[26px] font-medium leading-[1.2] tracking-[-0.01em] md:text-[31px]'
 
 export default function GuidePage() {
   const { slug } = useParams()
@@ -130,16 +130,14 @@ export default function GuidePage() {
 
       <PageHeader
         size="lg"
-        crumbs={[{ to: '/', label: 'Home' }, { to: '/guides', label: 'Guides' }, { label: guide.label }]}
+        crumbs={[{ to: '/guides', label: 'Guides' }, { label: guide.label }]}
         title={guide.title}
-        intro={guide.answer}
+        intro={nb(guide.answer)}
       />
 
       <Container className="grid gap-14 pb-20 pt-10 md:pb-36 md:pt-16 lg:grid-cols-12 lg:gap-6">
-        <div className="min-w-0 text-[18px] leading-[1.7] text-ink/90 lg:col-span-7">
-          <p className="text-[16px] text-ink/65">
-            UPWRD Studio, updated {date(guide.updated)}. {guide.readMins} minute read.
-          </p>
+        <div className="min-w-0 text-[20px] leading-[1.6] lg:col-span-7">
+          <p className="text-[18px]">Updated {date(guide.updated)}</p>
 
           {guide.sections.map((s) => (
             <section key={s.heading} className="mt-12 md:mt-16">
@@ -165,7 +163,7 @@ export default function GuidePage() {
           </section>
 
           {guide.sources && (
-            <section className="mt-12 text-[16px] leading-relaxed">
+            <section className="mt-12 text-[18px]">
               <h2 className="font-semibold">Sources</h2>
               <ul className="mt-2 space-y-1">
                 {guide.sources.map((s) => (
@@ -181,7 +179,7 @@ export default function GuidePage() {
         </div>
 
         <aside className="lg:col-span-4 lg:col-start-9">
-          <div className="rounded-2xl bg-paper p-6 text-[18px] leading-relaxed md:p-8">
+          <div className="bg-stone p-6 md:p-8">
             <p>
               Not sure how this applies to your business? <TextLink to={whatsappLink(`Hi UPWRD! I read your guide "${guide.label}" and have a question.`)}>Ask us on WhatsApp</TextLink>. We’ll also look at
               your website or Instagram for free.

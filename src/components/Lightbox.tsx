@@ -34,7 +34,7 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
 
   if (!item) return null
 
-  const btn = 'h-11 px-3 text-[17px] font-medium transition-opacity hover:opacity-70'
+  const btn = 'h-11 px-3 text-[19px] underline-offset-4 hover:underline'
   return (
     <dialog
       ref={ref}
@@ -66,11 +66,11 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
           </button>
         </div>
         <div className="grid min-h-0 flex-1 place-items-center px-5" onClick={(e) => e.target === e.currentTarget && onClose()}>
-          <div className="w-full overflow-hidden rounded-lg md:rounded-xl" style={{ maxWidth: `min(92vw, calc((100dvh - 140px) * ${ratioOf(item.id).toFixed(3)}))` }}>
+          <div className="w-full" style={{ maxWidth: `min(92vw, calc((100dvh - 140px) * ${ratioOf(item.id).toFixed(3)}))` }}>
             <Pic key={item.id} id={item.id} alt={item.title} sizes="92vw" eager />
           </div>
         </div>
-        <p className="px-5 py-5 text-[16px] md:px-8">{item.title}</p>
+        <p className="px-5 py-5 text-[18px] md:px-8">{item.title}</p>
       </div>
     </dialog>
   )

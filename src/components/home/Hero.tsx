@@ -1,82 +1,78 @@
-import { useEffect, useState } from 'react'
-import { Btn, Container, Title, nb } from '../ui'
-import { Pic, type PicId } from '../Pic'
+import { useEffect, useRef, useState } from 'react'
+import { Btn, Container, TextLink, nb } from '../ui'
+import { prefersReducedMotion } from '../../lib/motion'
 import { whatsappLink } from '../../data/site'
 
-type Tile = { id: PicId; alt: string; ratio?: number }
+const scene = (name: string, widths: number[]) => widths.map((w) => `/images/scene/${name}-${w}.webp ${w}w`).join(', ')
 
-const wide: Tile[] = [
-  { id: 'chihao-menu', alt: 'Menu page of the Chi Hao website with photos of each dish', ratio: 1.35 },
-  { id: 'brick-inside', alt: 'Food photos on The Brick website', ratio: 1.5 },
-  { id: 'chihao-rooms', alt: 'Private rooms on the Chi Hao website' },
-  { id: 'brick-chef', alt: 'Chef section on The Brick website' },
-  { id: 'chihao-home', alt: 'Website for Chi Hao, a Chinese restaurant' },
-  { id: 'virtue-home', alt: 'Website for Virtue Trustee, a trust company' },
-]
-const narrow: Tile[] = [
-  { id: 'ascobeaut-poster', alt: 'Product poster for Asco Beaut' },
-  { id: 'chihao-tall', alt: 'Chi Hao website on a phone', ratio: 0.5 },
-  { id: 'ecofoya-sofa', alt: 'Sofa promotion for Eco Foya' },
-  { id: 'brick-tall', alt: 'The Brick website on a phone', ratio: 0.5 },
-  { id: 'ecofoya-mattress', alt: 'Mattress poster for Eco Foya' },
-]
+/** The moving version of the picture: the three sites scroll and the light shifts. */
+function Film() {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [src, setSrc] = useState<string>()
+  const [playing, setPlaying] = useState(false)
 
-// One column of work drifting upwards. The list is drawn twice so the loop
-// has no visible join.
-function Column({ tiles, sizes, seconds, className = '' }: { tiles: Tile[]; sizes: string; seconds: number; className?: string }) {
+  // Fetched once the page has settled, and not at all for people who ask for
+  // less movement or less data. The still underneath is its first frame.
+  useEffect(() => {
+    const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData
+    if (prefersReducedMotion() || saveData) return
+    const start = () => setSrc(window.matchMedia('(min-width: 640px)').matches ? '/video/hero.mp4' : '/video/hero-phone.mp4')
+    const wait = setTimeout(start, 900)
+    return () => clearTimeout(wait)
+  }, [])
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !src) return
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? el.play().catch(() => {}) : el.pause()))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [src])
+
+  if (!src) return null
   return (
-    <div className={`min-w-0 ${className}`}>
-      <div className="wall-column" style={{ animationDuration: `${seconds}s` }}>
-        {[0, 1].map((copy) => (
-          <div key={copy} aria-hidden={copy === 1} className="space-y-3 pb-3 md:space-y-5 md:pb-5">
-            {tiles.map((t, i) => (
-              <div key={t.id} className="overflow-hidden rounded-xl bg-white/10 md:rounded-2xl" style={{ aspectRatio: t.ratio }}>
-                <Pic id={t.id} alt={t.alt} sizes={sizes} eager={copy === 0 && i < 3} className={t.ratio ? 'block h-full w-full object-cover object-top' : undefined} />
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
+    <video
+      ref={ref}
+      src={src}
+      muted
+      loop
+      playsInline
+      aria-hidden="true"
+      onPlaying={() => setPlaying(true)}
+      className={`absolute inset-0 h-full w-full object-cover object-bottom transition-opacity duration-700 sm:object-right-bottom ${playing ? '' : 'opacity-0'}`}
+    />
   )
 }
 
 export default function Hero() {
-  // Stop the wall once it has scrolled out of view.
-  const [covered, setCovered] = useState(false)
-  useEffect(() => {
-    const onScroll = () => setCovered(window.scrollY > window.innerHeight)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   return (
-    <section className="relative h-[94svh] min-h-[600px] overflow-hidden bg-ink text-white">
-      <div className={`absolute inset-x-0 bottom-[400px] top-0 md:bottom-[430px] overflow-hidden px-3 lg:bottom-0 lg:left-[47%] lg:px-0 ${covered ? 'wall-paused' : ''}`}>
-        <div className="flex gap-3 md:gap-5 lg:pr-5">
-          <Column tiles={wide} seconds={150} sizes="(min-width: 1024px) 36vw, 62vw" className="flex-[1.75]" />
-          <Column tiles={narrow} seconds={110} sizes="(min-width: 1024px) 20vw, 36vw" className="flex-1" />
-        </div>
-      </div>
-      {/* Darkens the wall towards the text: from below on phones, from the left on large screens. */}
-      <div className="absolute inset-x-0 bottom-[399px] h-56 md:bottom-[429px] bg-[linear-gradient(to_top,#0B0B0D,rgba(11,11,13,0))] lg:inset-y-0 lg:h-auto lg:bg-[linear-gradient(to_right,#0B0B0D_46%,rgba(11,11,13,0.35)_54%,rgba(11,11,13,0)_62%)]" />
-      <div className="absolute inset-x-0 top-0 h-44 bg-[linear-gradient(to_bottom,rgba(11,11,13,0.92),rgba(11,11,13,0))]" />
+    <section className="hero relative overflow-hidden bg-stone">
+      <picture>
+        <source media="(min-width: 640px)" srcSet={scene('hero', [1200, 1920, 2880])} sizes="100vw" />
+        <img
+          src="/images/scene/hero-phone-1200.webp"
+          srcSet={scene('hero-phone', [640, 1200])}
+          sizes="100vw"
+          alt="Our websites for The Brick, Chi Hao and Virtue Trustee, shown as panels leaning on a sunlit wall"
+          // React 18 only knows the lower-case spelling.
+          {...{ fetchpriority: 'high' }}
+          className="absolute inset-0 h-full w-full object-cover object-bottom sm:object-right-bottom"
+        />
+      </picture>
+      <Film />
 
-      <Container className="relative flex h-full flex-col justify-end pb-10 md:pb-16">
-        <Title as="h1" size="hero" className="max-w-[8em]">
-          Websites and design for Malaysian businesses
-        </Title>
-        <p className="mt-5 max-w-[29em] text-pretty text-[17px] leading-relaxed text-white/75 md:text-[19px] lg:mt-[3vh]">
-          We’re a small studio in Kuala Lumpur. We design and build websites, and do the packaging and posters too.{' '}
+      <Container className="relative pt-[92px] sm:pt-[min(11vw,20vh)] lg:pt-[min(12.5vw,23vh)]">
+        <h1 className="max-w-[9em] text-[clamp(36px,10.2vw,52px)] leading-[1.05] tracking-[-0.022em] sm:max-w-[7.5em] sm:text-[clamp(32px,5.1vw,92px)]">
+          We make websites for Malaysian businesses
+        </h1>
+        {/* From here on the words stay left of the panels, which start 39% across. */}
+        <p className="mt-4 max-w-[21em] text-pretty leading-[1.45] sm:max-w-[min(20em,32vw)] lg:mt-6 lg:text-[21px]">
+          A small studio in Kuala Lumpur. <span className="sm:max-lg:hidden">We do packaging and posters too.</span>{' '}
           {nb('Websites start at RM 1,500.')}
         </p>
-        <div className="mt-6 flex flex-wrap gap-3 lg:mt-[3.4vh]">
-          <Btn to={whatsappLink()} tone="blue">
-            WhatsApp us
-          </Btn>
-          <Btn to="/work" tone="line">
-            See our work
-          </Btn>
+        <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3 sm:max-w-[34vw] lg:mt-8">
+          <Btn to={whatsappLink()}>WhatsApp us</Btn>
+          <TextLink to="/work">See our work</TextLink>
         </div>
       </Container>
     </section>

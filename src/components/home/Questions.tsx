@@ -1,5 +1,4 @@
-import { Btn, Container, QA, Split, Title } from '../ui'
-import GuideTiles from '../GuideTiles'
+import { Container, QA, TextLink, Title } from '../ui'
 import { faqs } from '../../data/faqs'
 import { guideMeta } from '../../data/guideMeta'
 
@@ -10,24 +9,22 @@ export default function Questions() {
   const list = picks.map((slug) => guideMeta.find((g) => g.slug === slug)).filter((g) => g !== undefined)
 
   return (
-    <>
-      <Split id="faq" title="Questions we get a lot" className="pt-24 md:pt-40">
-        <QA items={faqs} name="faq" />
-      </Split>
-
-      <section id="guides" className="pb-24 pt-24 md:pb-40 md:pt-40">
-        <Container>
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <Title>Longer answers</Title>
-            <Btn to="/guides" tone="line">
-              All guides
-            </Btn>
-          </div>
-          <div className="mt-9 md:mt-12">
-            <GuideTiles guides={list} />
-          </div>
-        </Container>
-      </section>
-    </>
+    <section id="faq" className="pb-24 pt-24 md:pb-36 md:pt-36">
+      <Container>
+        <Title>Before you ask</Title>
+        <div className="mt-9 md:mt-12">
+          <QA items={faqs} />
+        </div>
+        <p id="guides" className="mt-4 max-w-[46em] text-pretty text-[20px] leading-[1.7]">
+          We’ve also written longer guides:{' '}
+          {list.map((g) => (
+            <span key={g.slug}>
+              <TextLink to={`/guides/${g.slug}`}>{g.label}</TextLink>,{' '}
+            </span>
+          ))}
+          and <TextLink to="/guides">{guideMeta.length - list.length} more</TextLink>.
+        </p>
+      </Container>
+    </section>
   )
 }

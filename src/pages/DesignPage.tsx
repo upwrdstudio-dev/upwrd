@@ -17,7 +17,6 @@ export default function DesignPage() {
     <>
       <SEO path="/design" />
       <PageHeader
-        crumbs={[{ to: '/', label: 'Home' }, { label: 'Design' }]}
         title="Packaging, posters and banners"
         intro={
           <>
@@ -26,14 +25,14 @@ export default function DesignPage() {
           </>
         }
       >
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Show">
+        <div className="flex flex-wrap gap-x-7 gap-y-2 text-[20px]" role="group" aria-label="Show">
           {filters.map((f) => (
             <button
               key={f}
               type="button"
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
-              className={`h-11 rounded-full border px-5 text-[16px] font-medium transition-colors duration-300 ${filter === f ? 'border-white bg-white text-ink' : 'border-white/35 hover:border-white'}`}
+              className={`h-11 decoration-1 underline-offset-[7px] hover:underline ${filter === f ? 'font-medium underline decoration-2' : ''}`}
             >
               {f}
             </button>
@@ -53,7 +52,7 @@ export default function DesignPage() {
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-label={`View larger: ${item.title}`}
-                className="block overflow-hidden rounded-xl bg-mist transition-opacity duration-300 md:rounded-2xl [--cap:1.9] [--h:180px] hover:opacity-85 sm:[--cap:1.4] sm:[--h:260px] lg:[--cap:1.8] lg:[--h:400px]"
+                className="block overflow-hidden bg-mist transition-opacity duration-200 [--cap:1.9] [--h:180px] hover:opacity-85 sm:[--cap:1.4] sm:[--h:260px] lg:[--cap:1.8] lg:[--h:400px]"
                 style={{ flex: `${r * 100} 1 calc(var(--h) * ${r.toFixed(3)})`, maxWidth: `min(100%, calc(var(--h) * var(--cap) * ${r.toFixed(3)}))`, aspectRatio: r }}
               >
                 <Pic id={item.id} alt={item.title} sizes={`(min-width: 1024px) ${Math.round(r * 640)}px, (min-width: 640px) ${Math.round(r * 320)}px, ${Math.min(96, Math.round(r * 70))}vw`} />

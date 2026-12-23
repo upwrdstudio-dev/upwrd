@@ -12,7 +12,7 @@
 
   body {
     width: 100%;
-    @apply bg-white font-sans text-[18px] text-ink antialiased;
+    @apply bg-white font-sans text-[19px] leading-[1.55] text-ink antialiased;
   }
 
   section[id] {
@@ -62,18 +62,21 @@
   }
 }
 
-/* Home hero: columns of work drifting upwards */
-@keyframes wall {
-  to {
-    transform: translate3d(0, -50%, 0);
+/* Home hero. The picture is 16:9 with the sites on its right, so the section
+   never gets narrower than that and the words keep their space on the left.
+   Phones have their own upright picture, with the sites below the words. */
+.hero {
+  height: max(94svh, 190vw);
+}
+@media (min-width: 640px) {
+  .hero {
+    height: max(390px, 60vw);
   }
 }
-.wall-column {
-  animation: wall linear infinite;
-  will-change: transform;
-}
-.wall-paused .wall-column {
-  animation-play-state: paused;
+@media (min-width: 1024px) {
+  .hero {
+    height: min(94svh, 60vw);
+  }
 }
 
 /* Ondeh concept: rotating badge text */

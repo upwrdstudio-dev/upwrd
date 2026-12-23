@@ -2,9 +2,9 @@ import { Fragment } from 'react'
 import { useParams } from 'react-router-dom'
 import SEO from '../components/SEO'
 import PageHeader from '../components/PageHeader'
-import GuideTiles from '../components/GuideTiles'
+import GuideList from '../components/GuideList'
 import { PicRow, type RowItem } from '../components/Pic'
-import { Container, Split, Title, Btn, TextLink, QA, nb } from '../components/ui'
+import { Container, Title, Btn, TextLink, QA, nb } from '../components/ui'
 import NotFoundPage from './NotFoundPage'
 import { servicePages, type ServicePage as Page } from '../data/servicePages'
 import { guideMeta } from '../data/guideMeta'
@@ -13,9 +13,6 @@ import { SITE_URL, whatsappLink } from '../data/site'
 const chihao: RowItem = { id: 'chihao-home', alt: 'Website for Chi Hao, a Chinese restaurant in TTDI', caption: 'Chi Hao 吃好, TTDI', to: '/work' }
 const brick: RowItem = { id: 'brick-home', alt: 'Website for The Brick, a steakhouse and wine bar in TTDI', caption: 'The Brick by Justwine, TTDI', to: '/work' }
 const virtue: RowItem = { id: 'virtue-home', alt: 'Website for Virtue Trustee, a trust company', caption: 'Virtue Trustee', to: '/work' }
-const ondeh: RowItem = { id: 'ondeh-home', alt: 'Ondeh Bakehouse practice website', caption: 'Ondeh Bakehouse, a practice site for a made-up bakery', to: '/concepts/ondeh-bakehouse' }
-const halia: RowItem = { id: 'halia-home', alt: 'Halia House practice website', caption: 'Halia House, a practice site for a made-up spa', to: '/concepts/halia-house' }
-const northline: RowItem = { id: 'northline-home', alt: 'Northline Advisory practice website', caption: 'Northline Advisory, a practice site for a made-up firm', to: '/concepts/northline-advisory' }
 
 // The pictures at the top of each page: the closest work we have to show.
 const pictures: Record<string, RowItem[][]> = {
@@ -24,11 +21,26 @@ const pictures: Record<string, RowItem[][]> = {
     [{ id: 'chihao-menu', alt: 'Menu page of the Chi Hao website', caption: 'Chi Hao 吃好, TTDI', to: '/work' }],
     [{ id: 'brick-inside', alt: 'Food and event photos on The Brick website', caption: 'The Brick by Justwine, TTDI', to: '/work' }],
   ],
-  'spa-salon-website-design': [[halia], [{ id: 'ascobeaut-poster', alt: 'Product poster for Asco Beaut', caption: 'Asco Beaut poster', to: '/design', ratio: 0.8 }]],
-  'professional-services-website-design': [[virtue], [northline]],
-  'ecommerce-website-malaysia': [[ondeh], [{ id: 'ondeh-phone', alt: 'Ondeh Bakehouse on a phone', ratio: 0.5 }, { id: 'pigking-boxes', alt: 'PigKing blind boxes', ratio: 0.9 }]],
+  'spa-salon-website-design': [
+    [
+      { id: 'ascobeaut-poster', alt: 'Product poster for Asco Beaut', caption: 'Poster for Asco Beaut', to: '/design' },
+      { id: 'chihao-phone', alt: 'Chi Hao website on a phone', caption: 'Chi Hao 吃好', to: '/work', ratio: 0.5 },
+    ],
+    [{ id: 'chihao-rooms', alt: 'Private rooms on the Chi Hao website', caption: 'Room bookings on the Chi Hao website', to: '/work' }],
+  ],
+  'professional-services-website-design': [[virtue], [{ id: 'virtue-services', alt: 'Services and questions on the Virtue Trustee website', caption: 'Services and common questions', to: '/work' }]],
+  'ecommerce-website-malaysia': [
+    [{ id: 'butcher-mothersday', alt: 'Mother’s Day banner for an online butcher', caption: 'Banner for an online butcher', to: '/design' }],
+    [{ id: 'pigking-boxes', alt: 'PigKing blind boxes', caption: 'PigKing packaging', to: '/design', ratio: 1 }],
+  ],
   'website-redesign-malaysia': [[brick], [{ id: 'virtue-about', alt: 'About section of the Virtue Trustee website', caption: 'Virtue Trustee', to: '/work' }]],
-  'landing-page-design-malaysia': [[ondeh], [halia]],
+  'landing-page-design-malaysia': [
+    [
+      { id: 'chihao-phone', alt: 'Chi Hao website on a phone', caption: 'Chi Hao 吃好', to: '/work', ratio: 0.5 },
+      { id: 'virtue-phone', alt: 'Virtue Trustee website on a phone', caption: 'Virtue Trustee', to: '/work', ratio: 0.5 },
+    ],
+    [brick],
+  ],
   'social-media-design-malaysia': [
     [
       { id: 'ascobeaut-poster', alt: 'Product poster for Asco Beaut', to: '/design' },
@@ -86,80 +98,77 @@ export default function ServicePage() {
     <>
       <SEO path={`/services/${page.slug}`} jsonLd={jsonLd(page)} />
 
-      <PageHeader crumbs={[{ to: '/', label: 'Home' }, { to: '/#pricing', label: 'Services' }, { label: page.label }]} title={page.heading} intro={page.intro} pictures={pictures[page.slug] && <PicRow eager groups={pictures[page.slug]} />}>
-        <Btn to={whatsappLink(page.whatsapp)} tone="blue">
-          WhatsApp us
-        </Btn>
-        <span>
-          {page.price.label}, <span className="font-medium">{page.price.value}</span>
-        </span>
+      <PageHeader title={page.heading} intro={page.intro} pictures={pictures[page.slug] && <PicRow eager groups={pictures[page.slug]} />}>
+        <Btn to={whatsappLink(page.whatsapp)}>WhatsApp us</Btn>
+        <span>{nb(`${page.price.label}, ${page.price.value}`)}</span>
       </PageHeader>
 
-      <div className="space-y-20 py-20 md:space-y-32 md:py-32">
-        <Split title={page.includesTitle}>
-          <dl className="border-t border-ink/15">
+      <Container className="space-y-20 pb-24 pt-16 md:space-y-32 md:pb-36 md:pt-28">
+        <section>
+          <Title>{page.includesTitle}</Title>
+          <dl className="mt-8 grid gap-x-6 gap-y-8 md:mt-12 md:grid-cols-2 md:gap-y-11 lg:gap-x-20">
             {page.includes.map((item) => (
-              <div key={item.title} className="grid gap-x-6 gap-y-2 border-b border-ink/15 py-5 md:grid-cols-[2fr_3fr] md:py-6">
-                <dt className="text-[19px] font-medium leading-snug tracking-[-0.015em] md:text-[21px]">{item.title}</dt>
-                <dd className="max-w-[34em] text-[17px] leading-relaxed text-ink/75">{nb(item.body)}</dd>
+              <div key={item.title}>
+                <dt className="text-[21px] font-medium leading-snug md:text-[23px]">{item.title}</dt>
+                <dd className="mt-1.5 max-w-[34em] text-pretty">{nb(item.body)}</dd>
               </div>
             ))}
           </dl>
-        </Split>
+        </section>
 
         {page.details && (
-          <Split title={page.details.heading}>
-            <div className="max-w-[36em] space-y-5 text-pretty text-[18px] leading-[1.65] text-ink/85 lg:pt-1.5">
+          <section className="lg:grid lg:grid-cols-2 lg:gap-24 xl:gap-36">
+            <Title className="max-w-[11em]">{page.details.heading}</Title>
+            <div className="mt-6 max-w-[34em] space-y-5 text-pretty text-[20px] lg:mt-2">
               {page.details.body.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
-          </Split>
+          </section>
         )}
 
-        <section className="mx-auto max-w-[1760px] px-3 md:px-5">
-          <div className="rounded-2xl bg-paper px-5 py-10 md:rounded-3xl md:px-10 md:py-14 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6">
-            <div className="lg:col-span-7">
-              <h2 className="text-[18px] text-ink/70">{page.price.label}</h2>
-              <p className="mt-2 text-[clamp(36px,9.6vw,52px)] font-semibold leading-[1.03] tracking-[-0.04em] lg:text-[clamp(48px,4.4vw,72px)]">{nb(page.price.value)}</p>
-              <p className="mt-4 max-w-[30em] text-[17px] text-ink/70">{nb(page.price.note)}</p>
-            </div>
-            <div className="mt-8 lg:col-span-5 lg:mt-0">
-              <p className="max-w-[34em] text-[17px] leading-relaxed text-ink/80">
-                Message us on WhatsApp and we’ll look at what you have now and tell you what we’d do. If you want to go ahead, you get a
-                fixed quote, half to start and half when it’s finished, with three rounds of revisions included.
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-                <Btn to={whatsappLink(page.whatsapp)} tone="ink">
-                  WhatsApp us
-                </Btn>
-                <TextLink to="/#pricing">All prices</TextLink>
-              </div>
-            </div>
+        <section>
+          <Title>
+            {page.price.label}, {nb(page.price.value)}
+          </Title>
+          <p className="mt-5 max-w-[36em] text-pretty text-[20px]">
+            {nb(page.price.note)} Message us on WhatsApp and we’ll look at what you have now and tell you what we’d do, for free. If you
+            go ahead, we agree the price before we start. You pay half to begin and half when it’s finished. See{' '}
+            <TextLink to="/#pricing">all our prices</TextLink>.
+          </p>
+          <Btn to={whatsappLink(page.whatsapp)} className="mt-7">
+            WhatsApp us
+          </Btn>
+        </section>
+
+        <section>
+          <Title>Before you ask</Title>
+          <div className="mt-8 md:mt-12">
+            <QA items={page.faqs} />
           </div>
         </section>
 
-        <Split title="Questions">
-          <QA items={page.faqs} name="faq" />
-        </Split>
-
-        <Container>
-          <Title>Read more</Title>
-          <div className="mt-10 md:mt-14">
-            {related.length > 0 && <GuideTiles guides={related} />}
-            <p className="mt-10 max-w-[40em] text-[18px] leading-relaxed text-ink/80">
-              We also do{' '}
-              {others.map((o, i) => (
-                <Fragment key={o.slug}>
-                  {i > 0 && (i === others.length - 1 ? ' and ' : ', ')}
-                  <TextLink to={`/services/${o.slug}`}>{o.inline}</TextLink>
-                </Fragment>
-              ))}
-              .
-            </p>
-          </div>
-        </Container>
-      </div>
+        <section>
+          {related.length > 0 && (
+            <>
+              <Title size="md">Guides that may help</Title>
+              <div className="mt-5">
+                <GuideList guides={related} />
+              </div>
+            </>
+          )}
+          <p className="mt-9 max-w-[42em] text-pretty">
+            We also do{' '}
+            {others.map((o, i) => (
+              <Fragment key={o.slug}>
+                {i > 0 && (i === others.length - 1 ? ' and ' : ', ')}
+                <TextLink to={`/services/${o.slug}`}>{o.inline}</TextLink>
+              </Fragment>
+            ))}
+            .
+          </p>
+        </section>
+      </Container>
     </>
   )
 }

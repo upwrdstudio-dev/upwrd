@@ -4,9 +4,9 @@ import { whatsappLink } from '../data/site'
 const needs = ['A new website', 'Redesign my website', 'Online store', 'Design / social media', 'Not sure yet']
 
 const field =
-  'w-full border-b border-white/35 bg-transparent pb-3 pt-1.5 text-[18px] text-white placeholder:text-white/45 outline-none transition-colors focus:border-white focus:shadow-[0_1px_0_0_#fff] focus-visible:outline-none'
+  'mt-1.5 w-full rounded-none border-0 bg-white px-4 py-3 text-[19px] text-ink outline-none focus:shadow-[inset_0_0_0_2px_#2450F0] focus-visible:outline-none'
 
-const label = 'block text-[16px] text-white/70'
+const label = 'block text-[18px]'
 
 // "Free website check" form. There's no backend: submitting composes a
 // WhatsApp message with the details and opens it, because owners reply on
@@ -42,30 +42,30 @@ export default function EnquiryForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="text-white">
-      <div className="grid gap-7 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate>
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="enq-name" className={label}>
             Your name
           </label>
-          <input id="enq-name" name="name" placeholder="e.g. Aisyah" autoComplete="name" className={field} />
+          <input id="enq-name" name="name" autoComplete="name" className={field} />
         </div>
         <div>
           <label htmlFor="enq-business" className={label}>
             Business name
           </label>
-          <input id="enq-business" name="business" placeholder="e.g. Kopi Corner" autoComplete="organization" className={field} />
+          <input id="enq-business" name="business" autoComplete="organization" className={field} />
         </div>
       </div>
-      <div className="mt-7">
+      <div className="mt-5">
         <label htmlFor="enq-link" className={label}>
           Current website or Instagram (optional)
         </label>
-        <input id="enq-link" name="link" placeholder="www.yourbusiness.com or @yourbusiness" className={field} />
+        <input id="enq-link" name="link" className={field} />
       </div>
 
-      <fieldset className="mt-7">
-        <legend className={`${label} mb-3`}>What do you need?</legend>
+      <fieldset className="mt-6">
+        <legend className={`${label} mb-2.5`}>What do you need?</legend>
         <div className="flex flex-wrap gap-2">
           {needs.map((n) => (
             <button
@@ -73,9 +73,7 @@ export default function EnquiryForm() {
               type="button"
               onClick={() => setNeed(n)}
               aria-pressed={need === n}
-              className={`rounded-full border px-4 py-2.5 text-[16px] transition-colors ${
-                need === n ? 'border-white bg-white text-ink' : 'border-white/35 text-white hover:border-white'
-              }`}
+              className={`border border-ink px-4 py-2 text-[18px] transition-colors ${need === n ? 'bg-ink text-white' : 'hover:bg-white/50'}`}
             >
               {n}
             </button>
@@ -83,7 +81,7 @@ export default function EnquiryForm() {
         </div>
       </fieldset>
 
-      <div className="mt-7">
+      <div className="mt-5">
         <label htmlFor="enq-notes" className={label}>
           Anything else? (optional)
         </label>
@@ -91,18 +89,18 @@ export default function EnquiryForm() {
       </div>
 
       {error && (
-        <p role="alert" className="mt-3 text-[16px] font-medium">
+        <p role="alert" className="mt-4 font-medium">
           {error}
         </p>
       )}
 
       <button
         type="submit"
-        className="mt-10 inline-flex h-14 items-center justify-center rounded-full bg-accent px-8 text-[17px] font-medium tracking-[-0.01em] text-white transition-colors duration-300 hover:bg-white hover:text-ink"
+        className="mt-7 inline-flex h-[54px] items-center justify-center bg-accent px-7 text-[19px] font-medium text-white transition-colors duration-200 hover:bg-ink"
       >
         Send on WhatsApp
       </button>
-      <p className="mt-4 text-[16px] leading-relaxed text-white/65">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
+      <p className="mt-4 text-[17px]">This opens WhatsApp with your details typed in. Nothing is sent until you press send there.</p>
     </form>
   )
 }

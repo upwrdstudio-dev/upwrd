@@ -4,7 +4,7 @@ import { TextLink } from '../components/ui'
 
 export default function NotFoundPage() {
   return (
-    <div className="min-h-[60svh] bg-ink">
+    <div className="min-h-[60svh] bg-stone">
       <SEO
         path="/404"
         fallback={{ title: 'Page not found | UPWRD Studio', description: "This page doesn't exist or has moved.", image: '/og/upwrd.jpg', noindex: true }}

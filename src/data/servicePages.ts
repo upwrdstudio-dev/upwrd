@@ -30,17 +30,17 @@ export const servicePages: ServicePage[] = [
     inline: 'business websites',
     heading: 'Website design in Kuala Lumpur',
     intro:
-      'We design and build websites for small and medium businesses in Kuala Lumpur and the Klang Valley. They load fast on a phone, make it easy to WhatsApp you, are set up for Google, and your team can update them.',
+      'We design and build websites for small and medium businesses in Kuala Lumpur and the Klang Valley. They load fast on a phone, customers can WhatsApp you from any page, and you can update them yourself.',
     includesTitle: 'Every website includes',
     includes: [
-      { title: 'Mobile-first design', body: 'Most of your customers find you on their phone, so every page is designed for small screens first.' },
-      { title: 'WhatsApp enquiries', body: 'Clear WhatsApp and enquiry buttons on every page, so interested customers reach you in one tap.' },
-      { title: 'Set up for Google', body: 'Page titles, descriptions, sitemap, Google Maps and Google Business Profile links set up from day one.' },
-      { title: 'Copywriting included', body: 'We write the words and plan the pages. You review and approve.' },
-      { title: 'Easy to update', body: 'Built on a system you can edit yourself, with a walkthrough at handover.' },
-      { title: 'You own it', body: 'Your domain is registered in your name and the site is fully yours once paid.' },
+      { title: 'Designed for phones first', body: 'That’s where most of your customers will see it.' },
+      { title: 'WhatsApp buttons', body: 'On every page, with the first message already typed.' },
+      { title: 'Google setup', body: 'Page titles, descriptions and a sitemap, plus links to Google Maps and your Google Business Profile.' },
+      { title: 'The writing', body: 'We plan the pages and write the text. You check it and tell us what to change.' },
+      { title: 'You can edit it', body: 'We show you how when we hand it over.' },
+      { title: 'You own it', body: 'The domain is in your name, and the site is yours once it’s paid for.' },
     ],
-    price: { label: 'Business Website', value: 'from RM 3,800', note: 'Landing pages from RM 1,500 · online stores from RM 6,500' },
+    price: { label: 'Business Website', value: 'from RM 3,800', note: 'Landing pages are RM 1,500 and online stores start from RM 6,500.' },
     faqs: [
       {
         q: 'How much does a website cost in Kuala Lumpur?',
@@ -56,7 +56,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Will my website show up on Google?',
-        a: 'Every site is set up with the technical SEO Google needs, plus a sitemap and Google Business Profile link. Ranking also depends on competition, content and reviews. We’ll tell you honestly what it takes in your industry.',
+        a: 'Every site is set up with the technical SEO Google needs, plus a sitemap and Google Business Profile link. How high you rank also depends on your competitors, your content and your reviews.',
       },
     ],
     whatsapp: "Hi UPWRD! I'm looking for a website for my business in KL.",
@@ -68,25 +68,25 @@ export const servicePages: ServicePage[] = [
     heading: 'Restaurant & café website design in Malaysia',
     intro:
       'For restaurants, cafés, bakeries and bars. People can see the menu, find you on the map, and book or order on WhatsApp.',
-    includesTitle: 'What a restaurant site needs',
+    includesTitle: 'What we put on a restaurant site',
     includes: [
-      { title: 'Menu that’s easy to update', body: 'A clear, mobile-friendly menu with prices and photos, instead of a blurry PDF.' },
-      { title: 'Reservations & orders', body: 'Book a table or pre-order on WhatsApp in one tap, with the message already filled in.' },
-      { title: 'Location & hours', body: 'Google Maps, opening hours and parking info where hungry customers expect them.' },
-      { title: 'Bilingual content', body: 'English with Chinese or Bahasa Malaysia where your customers need it.' },
-      { title: 'Private dining & events', body: 'Pages for private rooms, catering, live music or event bookings.' },
-      { title: 'Big photos', body: 'Your dishes and your space, shown large.' },
+      { title: 'The menu', body: 'Written on the page with prices and photos, so nobody has to open a PDF. You can change dishes and prices yourself.' },
+      { title: 'Bookings and orders', body: 'A WhatsApp button that opens with the booking message already typed.' },
+      { title: 'Where and when', body: 'Google Maps, opening hours and where to park.' },
+      { title: 'More than one language', body: 'English with Chinese or Bahasa Malaysia, if your customers need it.' },
+      { title: 'Private rooms and events', body: 'Pages for private rooms, catering, live music or event bookings.' },
+      { title: 'Big photos', body: 'Of the food and the room.' },
     ],
     details: {
       heading: 'How people choose where to eat',
       body: [
-        'Most diners decide in a few minutes on their phone. They check your menu and prices, look at the photos, see whether you’re open and work out where to park. If any of that is hard to find, they move on to the next place on Google Maps. A good restaurant website answers those questions straight away, then makes booking or ordering a single tap.',
-        'For Chi Hao (吃好), a Chinese restaurant in TTDI, we put the whole menu on the site in Chinese and English, and gave each private room its own photo and seat count. For The Brick by Justwine, a steakhouse and wine bar, the photos lead, followed by the chef, the menu and the live music. Ondeh Bakehouse is a practice site we made to show how a café could take pre-orders on WhatsApp.',
-        'Need menus, posters or social media posts too? We design them in the same style as your website, so your brand looks the same from Instagram to the table.',
+        'Most people decide on their phone in a few minutes. They check the menu and prices, look at the photos, see if you’re open and work out where to park. If they can’t find something, they go to the next place on Google Maps. So we put those things first.',
+        'For Chi Hao (吃好), a Chinese restaurant in TTDI, we put the whole menu on the site in Chinese and English, and gave each private room its own photo and seat count. The Brick by Justwine is a steakhouse and wine bar, so that site is mostly photos, then the chef, the menu and the live music.',
+        'We can also design your menus, posters and social media posts in the same style as the website.',
       ],
     },
     guides: ['restaurant-cafe-website-checklist', 'restaurant-menu-online', 'whatsapp-button-website'],
-    price: { label: 'Restaurant website', value: 'from RM 3,800', note: 'Single-page sites from RM 1,500' },
+    price: { label: 'Restaurant website', value: 'from RM 3,800', note: 'A one-page site is RM 1,500.' },
     faqs: [
       {
         q: 'Can customers book a table or order through the website?',
@@ -94,11 +94,11 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Can I update the menu and prices myself?',
-        a: 'Yes. Your menu is built so you can edit dishes and prices yourself, or our Care Plan can handle updates for you.',
+        a: 'Yes. Your menu is built so you can edit dishes and prices yourself, or our care plan can handle updates for you.',
       },
       {
         q: 'Do I still need a website if I have Instagram and GrabFood?',
-        a: 'Those are great for discovery, but a website is what shows up when people Google your name, with your menu, hours, location and booking in one place you control, without platform commission.',
+        a: 'They help people find you. A website is what comes up when someone Googles your name, with your menu, hours, location and booking in one place, and nobody takes a commission.',
       },
       {
         q: 'Should our menu be a PDF?',
@@ -123,16 +123,16 @@ export const servicePages: ServicePage[] = [
     heading: 'Spa & salon website design in Malaysia',
     intro:
       'For spas, salons, aesthetic clinics and beauty studios. Customers can look through treatments, check prices and book in a few taps, instead of going back and forth on DM.',
-    includesTitle: 'What a spa or salon site needs',
+    includesTitle: 'What we put on a spa or salon site',
     includes: [
-      { title: 'Treatment menu', body: 'Every treatment with duration, price and a short description, easy to browse on mobile.' },
-      { title: 'Easy booking', body: 'Book on WhatsApp in one tap, or connect the booking system you already use.' },
-      { title: 'Packages & memberships', body: 'Pages for packages, memberships and promotions that you can update yourself.' },
-      { title: 'Looks like your space', body: 'A design that matches the look and feel of your space and your feed.' },
-      { title: 'Reviews & trust', body: 'Space for testimonials and Google reviews, which matter most in this industry.' },
-      { title: 'Matching social design', body: 'Social media posts for your promotions that match your website, from RM 800/month for 8 posts.' },
+      { title: 'Treatments', body: 'Each one with how long it takes, what it costs and a short description.' },
+      { title: 'Booking', body: 'On WhatsApp, or through the booking system you already use.' },
+      { title: 'Packages and memberships', body: 'With promotions you can change yourself.' },
+      { title: 'A design that matches your shop', body: 'In the same colours and style as the shop and your Instagram.' },
+      { title: 'Reviews', body: 'Your Google reviews, because people read them before they book a treatment.' },
+      { title: 'Social media posts', body: 'In the same style as the website, at RM 800 a month for 8 posts.' },
     ],
-    price: { label: 'Spa or salon website', value: 'from RM 3,800', note: 'Matching social media design from RM 800/month' },
+    price: { label: 'Spa or salon website', value: 'from RM 3,800', note: 'Social media posts in the same style are RM 800 a month.' },
     faqs: [
       {
         q: 'Can customers book appointments on the website?',
@@ -140,11 +140,11 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Can we update treatments and prices ourselves?',
-        a: 'Yes. The site is built so you can edit treatments, prices and promotions yourself, or our Care Plan can handle updates for you.',
+        a: 'Yes. The site is built so you can edit treatments, prices and promotions yourself, or our care plan can handle updates for you.',
       },
       {
         q: 'Do you also design our social media posts?',
-        a: 'Yes. Social media design is available at RM 800/month for 8 posts, designed to match your website.',
+        a: 'Yes. It’s RM 800 a month for 8 posts, in the same style as your website.',
       },
     ],
     whatsapp: "Hi UPWRD! I'm interested in a website for my spa/salon.",
@@ -156,17 +156,17 @@ export const servicePages: ServicePage[] = [
     inline: 'websites for professional firms',
     heading: 'Websites for professional services firms',
     intro:
-      'For accounting firms, law firms, trust companies and consultancies. Your services explained clearly, and an easy way for new clients to get in touch.',
-    includesTitle: 'What a firm’s site needs',
+      'For accounting firms, law firms, trust companies and consultancies. We explain what you do in plain words and make it easy for new clients to contact you.',
+    includesTitle: 'What we put on a firm’s site',
     includes: [
-      { title: 'Clear service pages', body: 'Each service explained in plain language, so clients understand what you do before they call.' },
-      { title: 'Questions answered', body: 'Answer the questions clients ask most, which also helps you show up on Google.' },
-      { title: 'Multilingual', body: 'English, Bahasa Malaysia and Chinese where your clients need it.' },
-      { title: 'Enquiries', body: 'Enquiry forms and WhatsApp buttons that go straight to the right person.' },
-      { title: 'Interactive tools', body: 'A calculator or estimator that answers a question your clients always ask.' },
-      { title: 'Professional design', body: 'A plain, serious look that suits how you work with clients.' },
+      { title: 'A page for each service', body: 'In plain words, so clients know what you do before they call.' },
+      { title: 'Common questions', body: 'The ones clients always ask you. They help people find you on Google too.' },
+      { title: 'More than one language', body: 'English, Bahasa Malaysia and Chinese, if your clients need them.' },
+      { title: 'Enquiries', body: 'A form or a WhatsApp button that goes straight to the right person.' },
+      { title: 'A calculator', body: 'For fees, tax or anything else clients ask you to work out.' },
+      { title: 'A serious design', body: 'Nothing flashy.' },
     ],
-    price: { label: 'Firm website', value: 'from RM 3,800', note: 'Fixed quote agreed before we start' },
+    price: { label: 'Firm website', value: 'from RM 3,800', note: '' },
     faqs: [
       {
         q: 'Can the website be in more than one language?',
@@ -174,7 +174,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Can you build a calculator or estimator for our site?',
-        a: 'Yes, like the SME tax estimator on our Northline Advisory practice site. It gives people a useful answer before they’ve even called you.',
+        a: 'Yes. It could work out a fee, a tax estimate or a loan repayment. Tell us what clients keep asking you for.',
       },
       {
         q: 'Can enquiries go directly into our system?',
@@ -190,17 +190,17 @@ export const servicePages: ServicePage[] = [
     inline: 'online stores',
     heading: 'E-commerce website design in Malaysia',
     intro:
-      'Online stores for Malaysian businesses, where customers can browse your products and pay you directly with FPX online banking or card, on a store you can manage yourself.',
+      'Online stores for Malaysian businesses. Customers pay you directly by FPX or card, and you manage the products and orders yourself.',
     includesTitle: 'Every online store includes',
     includes: [
-      { title: 'FPX & card payments', body: 'Customers pay by FPX online banking or card through a Malaysian payment gateway.' },
+      { title: 'FPX and card payments', body: 'Customers pay by FPX online banking or card through a Malaysian payment gateway.' },
       { title: 'Products you manage', body: 'Add products, update prices and stock, and run promotions yourself.' },
-      { title: 'Delivery & pickup', body: 'Shipping rates, delivery areas or self-pickup, set up the way you sell.' },
-      { title: 'Mobile-first checkout', body: 'A short, simple checkout designed for phones, where most people shop.' },
-      { title: 'Order management', body: 'New orders and customer details in one place, with a walkthrough at handover.' },
-      { title: 'Set up for Google', body: 'Product and category pages set up so people can find them on Google.' },
+      { title: 'Delivery and pickup', body: 'Shipping rates, delivery areas and self-pickup.' },
+      { title: 'A short checkout', body: 'Made for phones, where most people shop.' },
+      { title: 'Orders', body: 'New orders and customer details in one place. We show you how it works when we hand it over.' },
+      { title: 'Google setup', body: 'So people can find your products by searching.' },
     ],
-    price: { label: 'Online store', value: 'from RM 6,500', note: 'Usually 6–8 weeks · Care Plan from RM 150/month' },
+    price: { label: 'Online store', value: 'from RM 6,500', note: 'It usually takes 6 to 8 weeks. The care plan is RM 150 a month.' },
     faqs: [
       {
         q: 'Can customers pay with FPX online banking?',
@@ -208,7 +208,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'What do I need to accept online payments?',
-        a: 'Payment gateways usually ask for your SSM business registration and a business bank account. We check what you need before we start, so there are no surprises at launch.',
+        a: 'Payment gateways usually ask for your SSM business registration and a business bank account. We check what you need before we start.',
       },
       {
         q: 'Should I sell on Shopee or Lazada instead?',
@@ -232,17 +232,17 @@ export const servicePages: ServicePage[] = [
     inline: 'redesigns',
     heading: 'Website redesign for Malaysian businesses',
     intro:
-      'Is your website slow, dated or hard to use on a phone? We redesign it to load fast, look like your business today and turn visitors into WhatsApp enquiries, while protecting what already works: your domain, your best content and the pages Google already knows.',
+      'For websites that are slow, old or hard to use on a phone. We rebuild yours to load fast and get you more WhatsApp messages. You keep your domain, and the pages Google already knows keep working.',
     includesTitle: 'Every redesign includes',
     includes: [
-      { title: 'An honest look first', body: 'We review your current site and tell you what is working, what is costing you enquiries, and whether you need a redesign or just a few fixes.' },
-      { title: 'Mobile-first design', body: 'Rebuilt for the phones most of your visitors use, with buttons that are easy to tap.' },
-      { title: 'Faster loading', body: 'Lighter pages and properly sized images, so visitors don’t give up before it loads.' },
-      { title: 'Clearer copy', body: 'We rewrite the key pages so people understand what you do, where you are and how to reach you.' },
-      { title: 'Google rankings protected', body: 'Your domain stays, and any page whose address changes gets a permanent redirect.' },
-      { title: 'Easy to update', body: 'Built on a system you can edit yourself, with a walkthrough at handover.' },
+      { title: 'A check first', body: 'We look at your current site and tell you what’s wrong with it. Sometimes it only needs a few fixes.' },
+      { title: 'Designed for phones first', body: 'With text you can read and buttons you can tap.' },
+      { title: 'Faster pages', body: 'Less code, and images saved at the right size.' },
+      { title: 'New text', body: 'We rewrite the main pages so it’s clear what you do, where you are and how to reach you.' },
+      { title: 'Your place on Google', body: 'Your domain stays the same, and any page whose address changes gets a permanent redirect.' },
+      { title: 'You can edit it', body: 'We show you how when we hand it over.' },
     ],
-    price: { label: 'Website redesign', value: 'from RM 1,500', note: 'RM 1,500 for a one-page site · from RM 3,800 for a full business website' },
+    price: { label: 'Website redesign', value: 'from RM 1,500', note: 'It’s RM 1,500 for a one-page site and from RM 3,800 for a full business website.' },
     faqs: [
       {
         q: 'Will I lose my Google rankings if I redesign my website?',
@@ -254,7 +254,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'How do I know if my website needs a redesign?',
-        a: 'Common signs: it’s hard to use on a phone, it loads slowly, the information is out of date, or visitors rarely contact you. Send us the link and we’ll tell you honestly whether you need a redesign or just a few fixes.',
+        a: 'Common signs: it’s hard to use on a phone, it loads slowly, the information is out of date, or visitors rarely contact you. Send us the link and we’ll tell you if it needs a redesign or just a few fixes.',
       },
       {
         q: 'How long does a redesign take?',
@@ -270,17 +270,17 @@ export const servicePages: ServicePage[] = [
     inline: 'landing pages',
     heading: 'Landing page design in Malaysia',
     intro:
-      'One focused page that tells people what you do, shows why they should trust you, and gets them to WhatsApp, call or book you. Ideal for a new business, a single service or a promotion.',
+      'One page that says what you do and gets people to WhatsApp, call or book you. Good for a new business, a single service or a promotion.',
     includesTitle: 'Every landing page includes',
     includes: [
-      { title: 'Mobile-first design', body: 'Designed for phones first, where most people will see it.' },
-      { title: 'WhatsApp & enquiry buttons', body: 'One-tap ways to reach you, near the top and again at the end.' },
-      { title: 'Google Maps & basic SEO', body: 'Your location, page title and description set up so people can find you.' },
-      { title: 'Copywriting included', body: 'We write the words and structure the page. You review and approve.' },
-      { title: 'Ready in about a week', body: 'Quick to launch, so you can start sending people to it straight away.' },
+      { title: 'Designed for phones first', body: 'That’s where most people will see it.' },
+      { title: 'WhatsApp buttons', body: 'Near the top and again at the end.' },
+      { title: 'Google Maps and basic SEO', body: 'Your location, page title and description, so people can find you.' },
+      { title: 'The writing', body: 'We plan the page and write the text. You check it and tell us what to change.' },
+      { title: 'Ready in about a week', body: 'If your photos and details are ready.' },
       { title: 'Room to grow', body: 'The design, copy and photos carry over if you later want a full website.' },
     ],
-    price: { label: 'Landing page', value: 'RM 1,500', note: 'About 1 week · copywriting included' },
+    price: { label: 'Landing page', value: 'RM 1,500', note: 'It takes about a week, and we write the text.' },
     faqs: [
       {
         q: 'What is the difference between a landing page and a website?',
@@ -288,11 +288,11 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Can a landing page show up on Google?',
-        a: 'Yes, especially for your business name and a few closely related searches. Every landing page is set up with a page title, description and Google Maps link from day one.',
+        a: 'Yes, especially for your business name and a few closely related searches. Every landing page is set up with a page title, description and Google Maps link.',
       },
       {
         q: 'Can I run ads to my landing page?',
-        a: 'Yes. A focused landing page is a good place to send Facebook, Instagram or Google ads, because every visitor sees one clear message and one way to act.',
+        a: 'Yes, it’s a good place to send Facebook, Instagram or Google ads. There’s one message on the page and one thing to do.',
       },
       {
         q: 'Can I add more pages later?',
@@ -308,17 +308,17 @@ export const servicePages: ServicePage[] = [
     inline: 'social media design',
     heading: 'Social media design for Malaysian businesses',
     intro:
-      'Posts for your Instagram and Facebook, designed every month to match your website, so you’re never stuck for something to post.',
+      'Posts for your Instagram and Facebook, designed every month in the same style as your website.',
     includesTitle: 'Social media design includes',
     includes: [
-      { title: '8 posts a month', body: 'Eight finished posts, ready to publish, for RM 800 a month.' },
-      { title: 'Matches your website', body: 'Your colours, fonts and style, so your socials and website look like one brand.' },
-      { title: 'Made for Malaysian audiences', body: 'In English, Bahasa Malaysia or Chinese, for your promotions, new products and festive seasons.' },
-      { title: 'Single designs too', body: 'Need just one post, banner or poster? Single designs start from RM 150.' },
-      { title: 'Menus, posters & packaging', body: 'Print and packaging design available on request, in the same style.' },
-      { title: 'Pairs with a website', body: 'Get a business website plus three months of social design for RM 5,200.' },
+      { title: '8 posts a month', body: 'Finished and ready to publish, for RM 800 a month.' },
+      { title: 'Your own look', body: 'We use your colours and fonts.' },
+      { title: 'Your customers’ language', body: 'English, Bahasa Malaysia or Chinese, for promotions, new products and festive seasons.' },
+      { title: 'Single designs', body: 'One post, banner or poster starts from RM 150.' },
+      { title: 'Print', body: 'We also design menus, posters and packaging. Ask us for a price.' },
+      { title: 'With a website', body: 'A business website plus three months of posts is RM 5,200.' },
     ],
-    price: { label: 'Social media design', value: 'RM 800 a month', note: '8 posts a month · single designs from RM 150' },
+    price: { label: 'Social media design', value: 'RM 800 a month', note: 'That’s 8 posts. A single design starts from RM 150.' },
     faqs: [
       {
         q: 'How much does social media design cost?',
@@ -326,7 +326,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Can you match our website and brand?',
-        a: 'Yes. Posts use your colours, fonts and style, so your social media and website look like the same brand. If we’re also building your website, both are designed together.',
+        a: 'Yes. We use your colours and fonts. If we’re also building your website, we design both together.',
       },
       {
         q: 'Is there a bundle with a website?',

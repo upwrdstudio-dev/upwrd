@@ -1,68 +1,38 @@
-import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
-import { Pic, type PicId } from '../Pic'
-import { Btn, Container, Title } from '../ui'
+import { Container, TextLink, Title } from '../ui'
 
-const pouches: [PicId, string][] = [
-  ['pigking-rendang-packaging', 'Pork rendang'],
-  ['pigking-curry-packaging', 'Pork curry'],
-  ['pigking-lurou-packaging', 'Taiwan lurou'],
-]
+const widths = [1200, 1920, 2880]
 
-function Tile({ name, what, className, height = 'h-[360px]', children }: { name: string; what: string; className: string; height?: string; children: ReactNode }) {
-  return (
-    <Link to="/design" className={`group block ${className}`}>
-      <div className={`flex ${height} items-center justify-center overflow-hidden rounded-2xl bg-paper transition-colors duration-300 group-hover:bg-mist md:h-[520px]`}>{children}</div>
-      <h3 className="mt-4 text-[20px] font-medium tracking-[-0.02em]">{name}</h3>
-      <p className="mt-0.5 text-[17px] text-ink/60">{what}</p>
-    </Link>
-  )
-}
-
-const sheet = 'overflow-hidden rounded-md shadow-[0_18px_40px_-18px_rgba(0,0,0,0.35)]'
-
+// Everything on one wall. On a phone the picture is wider than the screen
+// and you swipe along it.
 export default function Print() {
   return (
-    <section id="design" className="pt-24 md:pt-40">
+    <section id="design" className="pt-24 md:pt-36">
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-5">
-          <Title className="max-w-[10em]">Packaging, posters and banners</Title>
-          <Btn to="/design" tone="line">
-            All design work
-          </Btn>
-        </div>
-
-        <div className="mt-9 grid gap-x-6 gap-y-10 md:mt-12 md:gap-y-14 lg:grid-cols-12">
-          <Tile name="PigKing" what="Blind box packaging" className="lg:col-span-7">
-            <div className="w-[84%] drop-shadow-[0_24px_24px_rgba(0,0,0,0.16)] md:w-[72%]">
-              <Pic id="pigking-cutout" alt="Two red PigKing blind boxes with a pig mascot" sizes="(min-width: 1024px) 42vw, 84vw" />
-            </div>
-          </Tile>
-          <Tile name="Asco Beaut" what="Product poster" className="lg:col-span-5">
-            <div className={`w-[212px] md:w-[306px] ${sheet}`}>
-              <Pic id="ascobeaut-poster" alt="Pink product poster for Asco Beaut" sizes="306px" />
-            </div>
-          </Tile>
-          <Tile name="Eco Foya" what="Furniture and mattress posters" className="lg:col-span-5">
-            <div className="flex items-center gap-3 md:gap-5">
-              <div className={`w-[148px] md:w-[232px] ${sheet}`}>
-                <Pic id="ecofoya-sofa" alt="Sofa promotion for Eco Foya" sizes="232px" />
-              </div>
-              <div className={`w-[131px] md:w-[206px] ${sheet}`}>
-                <Pic id="ecofoya-mattress" alt="Mattress poster for Eco Foya" sizes="206px" />
-              </div>
-            </div>
-          </Tile>
-          <Tile name="Mr Pig" what="Heat-and-eat pouches" height="h-[230px]" className="lg:col-span-7">
-            <div className="flex w-full items-center justify-center gap-2.5 px-4 md:gap-5 md:px-8">
-              {pouches.map(([id, dish]) => (
-                <div key={id} className={`min-w-0 max-w-[230px] flex-1 ${sheet}`}>
-                  <Pic id={id} alt={`${dish} pouch designed for Mr Pig`} sizes="(min-width: 768px) 230px, 30vw" />
-                </div>
-              ))}
-            </div>
-          </Tile>
-        </div>
+        <Title>We design packaging and posters too</Title>
+      </Container>
+      <div
+        role="region"
+        aria-label="Packaging and posters we designed"
+        tabIndex={0}
+        className="mx-auto mt-7 max-w-[1920px] overflow-x-auto bg-stone [scrollbar-width:none] md:mt-10 md:overflow-hidden [&::-webkit-scrollbar]:hidden"
+      >
+        <img
+          src="/images/scene/print-1920.webp"
+          srcSet={widths.map((w) => `/images/scene/print-${w}.webp ${w}w`).join(', ')}
+          sizes="(min-width: 768px) 100vw, 990px"
+          width={2880}
+          height={1280}
+          loading="lazy"
+          decoding="async"
+          alt="A mattress poster and a sofa poster for Eco Foya, a beauty poster for Asco Beaut, a red PigKing blind box and three Mr Pig meal packs, standing against a sunlit wall"
+          className="block h-[440px] w-auto max-w-none md:h-auto md:w-full"
+        />
+      </div>
+      <Container className="mt-4 md:mt-5">
+        <p className="max-w-[44em] text-pretty">
+          Mattress and sofa posters for Eco Foya, a beauty poster for Asco Beaut, a blind box for PigKing and meal packs for Mr Pig.{' '}
+          <TextLink to="/design">See all of it</TextLink>
+        </p>
       </Container>
     </section>
   )

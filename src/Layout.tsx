@@ -11,7 +11,7 @@ export default function Layout() {
       <ScrollToHash />
       <Nav />
       <main>
-        <Suspense fallback={<div className="min-h-[100svh] bg-ink" />}>
+        <Suspense fallback={<div className="min-h-[100svh] bg-stone" />}>
           <Outlet />
         </Suspense>
       </main>
