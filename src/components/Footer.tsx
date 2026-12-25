@@ -18,6 +18,7 @@ const studioLinks = [
 const social = [
   { href: CONTACT.instagramUrl, label: 'Instagram' },
   { href: CONTACT.facebookUrl, label: 'Facebook' },
+  { href: CONTACT.linkedinUrl, label: 'LinkedIn' },
   { href: CONTACT.googleProfileUrl, label: 'Google' },
 ]
 
