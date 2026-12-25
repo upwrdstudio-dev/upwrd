@@ -44,6 +44,7 @@ const loadNotFound: Loader = () => import('./pages/NotFoundPage')
 const loadOndeh: Loader = () => import('./concepts/OndehBakehouse')
 const loadHalia: Loader = () => import('./concepts/HaliaHouse')
 const loadNorthline: Loader = () => import('./concepts/NorthlineAdvisory')
+const loadSebelas: Loader = () => import('./concepts/Sebelas')
 
 const pages: [string, Loader][] = [
   ['/', loadHome],
@@ -59,6 +60,7 @@ const concepts: [string, Loader][] = [
   ['/concepts/ondeh-bakehouse', loadOndeh],
   ['/concepts/halia-house', loadHalia],
   ['/concepts/northline-advisory', loadNorthline],
+  ['/concepts/sebelas', loadSebelas],
 ]
 
 const pageRoutes = pages.map(([path, load]) => {

@@ -141,5 +141,11 @@
     "description": "A concept website for an SME accounting firm, with a live SME tax estimator and fixed-fee plans. Designed by UPWRD Studio.",
     "image": "/og/northline-advisory.jpg",
     "noindex": true
+  },
+  "/concepts/sebelas": {
+    "title": "Sebelas, Concept by UPWRD Studio",
+    "description": "A sample website for a made-up charcoal grill in Kuala Lumpur. The menu has prices, and you book by choosing your table on a floor plan. Designed by UPWRD Studio.",
+    "image": "/og/sebelas.jpg",
+    "noindex": true
   }
 }

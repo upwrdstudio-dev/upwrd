@@ -18,6 +18,7 @@ import NotFoundPage from './pages/NotFoundPage'
 import OndehBakehouse from './concepts/OndehBakehouse'
 import HaliaHouse from './concepts/HaliaHouse'
 import NorthlineAdvisory from './concepts/NorthlineAdvisory'
+import Sebelas from './concepts/Sebelas'
 
 type HelmetContext = { helmet?: HelmetServerState | null }
 
@@ -42,6 +43,7 @@ export function render(url: string) {
           <Route path="/concepts/ondeh-bakehouse" element={<OndehBakehouse />} />
           <Route path="/concepts/halia-house" element={<HaliaHouse />} />
           <Route path="/concepts/northline-advisory" element={<NorthlineAdvisory />} />
+          <Route path="/concepts/sebelas" element={<Sebelas />} />
         </Routes>
       </StaticRouter>
     </HelmetProvider>,
