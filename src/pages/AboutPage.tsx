@@ -62,7 +62,7 @@ export default function AboutPage() {
         <div className="max-w-[36em] space-y-5 text-pretty text-ink/80 md:text-[20px]">
           <h2 className={`${h2} !pt-0`}>Why I started</h2>
           <p>
-            So many small businesses here had no website, or had one that was slow and hard to change. Their customers were looking them up
+            So many small businesses here had no website, or had one that was slow and out of date. Their customers were looking them up
             on Google and Instagram every day and not finding much.
           </p>
           <p>
@@ -80,8 +80,9 @@ export default function AboutPage() {
 
           <h2 className={h2}>What we build with</h2>
           <p>
-            Mostly WordPress. You can update it yourself and move it to another host or another developer whenever you want. For landing
-            pages we sometimes write the code ourselves, as we did for this website. If you’re deciding between them, we wrote a guide on{' '}
+            React and Tailwind CSS, for landing pages and business websites, including this one. I code them from scratch, so they open fast
+            and there are no plugins to update. When something needs changing, send it on WhatsApp. Online stores are different: I build
+            those on WordPress, so you can manage the products and orders yourself. If you’re comparing, there’s a guide on{' '}
             <TextLink to="/guides/wordpress-vs-wix-vs-custom">WordPress, Wix and custom sites</TextLink>.
           </p>
         </div>

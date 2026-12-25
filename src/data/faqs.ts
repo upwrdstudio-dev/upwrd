@@ -15,7 +15,7 @@ export const faqs = [
   },
   {
     q: 'Can I update the website myself?',
-    a: 'Yes. We build it on a system you can edit, and show you how when we hand it over. If you’d rather not, the care plan includes small edits every month.',
+    a: 'On an online store, yes. You manage the products, prices and orders, and we show you how. For any other website, send us the change on WhatsApp and we’ll make it. Small edits are included in the care plan. Without the plan, we tell you the price first.',
   },
   {
     q: 'What usually slows a project down?',

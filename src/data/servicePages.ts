@@ -37,10 +37,10 @@ export const servicePages: ServicePage[] = [
     includes: [
       { title: 'Design', body: 'Made for your business, and for phones first. You see it before we build it.' },
       { title: 'The words', body: 'We plan the pages and write the text in English, Malay, Mandarin or Cantonese.' },
-      { title: 'Development', body: 'WordPress for sites you’ll edit often. Hand-written code when a page has to be as fast as possible, like this website.' },
+      { title: 'Development', body: 'Coded from scratch with React and Tailwind CSS, like this website. Online stores are built on WordPress.' },
       { title: 'Google setup', body: 'Page titles, descriptions, structured data, a sitemap, and a link to your Google Business Profile.' },
       { title: 'WhatsApp and forms', body: 'WhatsApp buttons with the first message already typed, so an enquiry takes one tap.' },
-      { title: 'Handover', body: 'The domain, the files and the logins are yours. We show you how to change text, prices and photos.' },
+      { title: 'Handover', body: 'The domain, the files and the logins are yours. If it’s an online store, we show you how to run it.' },
     ],
     table: {
       heading: 'What a business website costs in its first year',
@@ -57,11 +57,11 @@ export const servicePages: ServicePage[] = [
     },
     price: { label: 'Website development', value: 'from RM 1,500', note: 'Landing pages are RM 1,500, business websites start from RM 3,800 and online stores from RM 6,500.' },
     details: {
-      heading: 'WordPress or custom code?',
+      heading: 'What we build with',
       body: [
-        'Most of the websites we make run on WordPress. You can change a price or a photo yourself, and any developer can take over later, so you’re never stuck with us.',
-        'For a landing page, or a site that rarely changes, we may write the code by hand. There’s less to load, so it opens faster, and there’s nothing to update every month. The one you’re reading is built that way.',
-        'We’ll tell you which suits you before we quote. If you don’t need a website yet, we’ll say that too.',
+        'We build landing pages and business websites with React and Tailwind CSS. There’s less to load, so they open faster, and there are no plugins to update every month. The website you’re reading is built that way.',
+        'Online stores are different. You’ll be changing products, prices and stock all the time, so we build those on WordPress, where you can do it yourself. On any other website, you send us the change on WhatsApp and we make it. Small edits are included in the care plan.',
+        'You get all the files, and plenty of developers work with React and WordPress, so someone else can take over later. If you don’t need a website yet, we’ll tell you.',
       ],
     },
     faqs: [
@@ -103,14 +103,14 @@ export const servicePages: ServicePage[] = [
     inline: 'business websites',
     heading: 'Website design in Kuala Lumpur',
     intro:
-      'We design and build websites for small and medium businesses in Kuala Lumpur and the Klang Valley. They load fast on a phone, customers can WhatsApp you from any page, and you can update them yourself.',
+      'We design and build websites for small and medium businesses in Kuala Lumpur and the Klang Valley. They load fast on a phone, and customers can WhatsApp you from any page.',
     includesTitle: 'Every website includes',
     includes: [
       { title: 'Designed for phones first', body: 'That’s where most of your customers will see it.' },
       { title: 'WhatsApp buttons', body: 'On every page, with the first message already typed.' },
       { title: 'Google setup', body: 'Page titles, descriptions and a sitemap, plus links to Google Maps and your Google Business Profile.' },
       { title: 'The writing', body: 'We plan the pages and write the text. You check it and tell us what to change.' },
-      { title: 'You can edit it', body: 'We show you how when we hand it over.' },
+      { title: 'Coded from scratch', body: 'With React and Tailwind CSS, not a ready-made theme.' },
       { title: 'You own it', body: 'The domain is in your name, and the site is yours once it’s paid for.' },
     ],
     price: { label: 'Business Website', value: 'from RM 3,800', note: 'Landing pages are RM 1,500 and online stores start from RM 6,500.' },
@@ -143,7 +143,7 @@ export const servicePages: ServicePage[] = [
       'For restaurants, cafés, bakeries and bars. People can see the menu, find you on the map, and book or order on WhatsApp.',
     includesTitle: 'What we put on a restaurant site',
     includes: [
-      { title: 'The menu', body: 'Written on the page with prices and photos, so nobody has to open a PDF. You can change dishes and prices yourself.' },
+      { title: 'The menu', body: 'Written on the page with prices and photos, so nobody has to open a PDF. When something changes, send it on WhatsApp and we update it.' },
       { title: 'Bookings and orders', body: 'A WhatsApp button that opens with the booking message already typed.' },
       { title: 'Where and when', body: 'Google Maps, opening hours and where to park.' },
       { title: 'More than one language', body: 'English with Chinese or Bahasa Malaysia, if your customers need it.' },
@@ -167,7 +167,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Can I update the menu and prices myself?',
-        a: 'Yes. Your menu is built so you can edit dishes and prices yourself, or our care plan can handle updates for you.',
+        a: 'We do that for you. Send us the new dish or price on WhatsApp and we change it on the website. Small edits like that are included in the care plan, at RM 150 a month.',
       },
       {
         q: 'Do I still need a website if I have Instagram and GrabFood?',
@@ -200,7 +200,7 @@ export const servicePages: ServicePage[] = [
     includes: [
       { title: 'Treatments', body: 'Each one with how long it takes, what it costs and a short description.' },
       { title: 'Booking', body: 'On WhatsApp, or through the booking system you already use.' },
-      { title: 'Packages and memberships', body: 'With promotions you can change yourself.' },
+      { title: 'Packages and memberships', body: 'With what’s included, what it costs and how to join.' },
       { title: 'A design that matches your shop', body: 'In the same colours and style as the shop and your Instagram.' },
       { title: 'Reviews', body: 'Your Google reviews, because people read them before they book a treatment.' },
       { title: 'Social media posts', body: 'In the same style as the website, at RM 800 a month for 8 posts.' },
@@ -213,7 +213,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Can we update treatments and prices ourselves?',
-        a: 'Yes. The site is built so you can edit treatments, prices and promotions yourself, or our care plan can handle updates for you.',
+        a: 'We do that for you. Send us the new treatment, price or promotion on WhatsApp and we change it on the website. Small edits like that are included in the care plan, at RM 150 a month.',
       },
       {
         q: 'Do you also design our social media posts?',
@@ -267,7 +267,7 @@ export const servicePages: ServicePage[] = [
     includesTitle: 'Every online store includes',
     includes: [
       { title: 'FPX and card payments', body: 'Customers pay by FPX online banking or card through a Malaysian payment gateway.' },
-      { title: 'Products you manage', body: 'Add products, update prices and stock, and run promotions yourself.' },
+      { title: 'Products you manage', body: 'We build the store on WordPress, so you can add products, change prices and stock, and run promotions yourself.' },
       { title: 'Delivery and pickup', body: 'Shipping rates, delivery areas and self-pickup.' },
       { title: 'A short checkout', body: 'Made for phones, where most people shop.' },
       { title: 'Orders', body: 'New orders and customer details in one place. We show you how it works when we hand it over.' },
@@ -313,7 +313,7 @@ export const servicePages: ServicePage[] = [
       { title: 'Faster pages', body: 'Less code, and images saved at the right size.' },
       { title: 'New text', body: 'We rewrite the main pages so it’s clear what you do, where you are and how to reach you.' },
       { title: 'Your place on Google', body: 'Your domain stays the same, and any page whose address changes gets a permanent redirect.' },
-      { title: 'You can edit it', body: 'We show you how when we hand it over.' },
+      { title: 'Coded from scratch', body: 'With React and Tailwind CSS, so there are no plugins to keep updated.' },
     ],
     price: { label: 'Website redesign', value: 'from RM 1,500', note: 'It’s RM 1,500 for a one-page site and from RM 3,800 for a full business website.' },
     faqs: [
@@ -323,7 +323,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Can you redesign a WordPress or Wix website?',
-        a: 'Yes. We can rebuild it on WordPress, which you can edit yourself and move to any host. Wix sites can’t be exported, so moving from Wix means rebuilding the pages, but your domain comes with you.',
+        a: 'Yes. We rebuild the pages with React and Tailwind CSS, or on WordPress if it’s an online store. You keep your domain, and we carry over the text and photos worth keeping.',
       },
       {
         q: 'How do I know if my website needs a redesign?',

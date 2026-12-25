@@ -134,16 +134,7 @@ export default function OndehBakehouse() {
         {/* Hero */}
         <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-8 md:grid-cols-12 md:px-10 md:pb-28 md:pt-14">
           <div className="md:col-span-6">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE_OUT }}
-              className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[13px]"
-              style={{ borderColor: `${C.ink}25` }}
-            >
-              <span className="text-[#E2A33B]">★★★★★</span> 4.9 from 1,200+ Google reviews
-            </motion.p>
-            <h1 className={`${serif} mt-6 text-[15vw] font-medium leading-[0.92] tracking-[-0.03em] md:text-[6.2rem]`}>
+            <h1 className={`${serif} text-[15vw] font-medium leading-[0.92] tracking-[-0.03em] md:text-[6.2rem]`}>
               {['Baked at dawn.', 'Gone by noon.'].map((line, i) => (
                 <span key={line} className="-mx-[0.08em] -mb-[0.3em] block overflow-hidden px-[0.08em] pb-[0.3em]">
                   <motion.span
@@ -366,8 +357,8 @@ export default function OndehBakehouse() {
                 A croissant deserves a <span className="italic">proper</span> kopi.
               </h2>
               <p className="mt-6 max-w-md text-lg leading-relaxed opacity-80">
-                Single-origin espresso from a roaster in Ipoh, plus our house kopi butter latte — rich, nutty, and the
-                reason half our regulars come back.
+                Single-origin espresso from a roaster in Ipoh, plus our house kopi butter latte — rich, nutty and
+                not too sweet.
               </p>
               <button
                 type="button"

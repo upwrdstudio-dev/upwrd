@@ -189,7 +189,7 @@ export const guides: Guide[] = [
       },
       {
         q: 'Can I update the website myself?',
-        a: 'Yes, most small-business sites can be built on a system you can edit yourself, like WordPress.',
+        a: 'It depends what it’s built with. With WordPress or Wix you can change the text and photos yourself. A custom-coded website usually goes through the developer, so ask what small changes cost before you start. In our care plan they’re included, at RM 150 a month.',
       },
     ],
     related: [
@@ -200,7 +200,7 @@ export const guides: Guide[] = [
   {
     ...meta('wordpress-vs-wix-vs-custom'),
     answer:
-      'For most small businesses we’d say WordPress. You can edit it yourself, you own it, and you can move it to any host. Wix is the quickest way to make a simple site yourself, but the site stays on Wix and you keep paying the subscription. A custom-coded site is the fastest and can look like anything, but it’s harder to edit, so it suits landing pages and sites that rarely change.',
+      'For an online store we’d say WordPress, because you can manage the products, prices and orders yourself. For a landing page or a business website we’d say custom code. It’s the fastest and can look like anything, but changes usually go through a developer. Wix is the quickest way to make a simple site yourself, but the site stays on Wix and you keep paying the subscription.',
     sections: [
       {
         heading: 'WordPress, Wix and custom code compared',
@@ -215,7 +215,7 @@ export const guides: Guide[] = [
                 ['Design freedom', 'High', 'Medium (within Wix)', 'Unlimited'],
                 ['Speed', 'Good when built well', 'Okay', 'Excellent'],
                 ['Online store', 'Yes (WooCommerce)', 'Yes (Wix plans)', 'Possible, more work'],
-                ['Best for', 'Most small businesses', 'Simple DIY sites', 'Showcase & landing pages'],
+                ['Best for', 'Online stores, and sites you edit every week', 'Simple DIY sites', 'Business websites & landing pages'],
               ],
             },
           },
@@ -241,7 +241,7 @@ export const guides: Guide[] = [
         heading: 'Custom-coded',
         blocks: [
           {
-            p: 'A custom-coded site is built from scratch. It can look like anything, load very fast and be cheap to host. Changing the content usually needs a developer, so it suits sites that don’t change often, like landing pages and campaign pages.',
+            p: 'A custom-coded site is built from scratch, often with tools like React and Tailwind CSS. It can look like anything, load very fast and be cheap to host, and there are no plugins to update. Changing the content usually needs a developer, so ask how small changes work and what they cost before you start.',
           },
         ],
       },
@@ -250,13 +250,13 @@ export const guides: Guide[] = [
         blocks: [
           {
             list: [
-              'WordPress, if you want to edit the content yourself and add to it over time.',
+              'WordPress, if you’re selling online, or you want to change the pages yourself every week.',
               'Wix, if you want to build a very simple site yourself this weekend.',
-              'Custom code, if you want an unusual design or a very fast site, and it will rarely change.',
+              'Custom code, if you want a fast website designed around your business, and you’re happy to send the changes to someone.',
             ],
           },
           {
-            p: 'We build most client websites in WordPress, so clients can update them. We use custom code for some landing pages, and for this website.',
+            p: 'We build landing pages and business websites with React and Tailwind CSS, like this one, and online stores on WordPress. You send us changes on WhatsApp, and small edits are included in our care plan at RM 150 a month.',
           },
         ],
       },
@@ -676,7 +676,7 @@ export const guides: Guide[] = [
       },
       {
         q: 'Can I update the menu and prices myself?',
-        a: 'Yes. We build menus so you can edit dishes and prices yourself, or our care plan can handle updates for you.',
+        a: 'On a website we build, you send us the new dish or price on WhatsApp and we change it. Small edits like that are included in our care plan, at RM 150 a month.',
       },
     ],
     related: [
@@ -1040,7 +1040,7 @@ export const guides: Guide[] = [
               'The information is old: last year’s prices, past promotions, a team member who left, a copyright year from years ago.',
               'The only way to get in touch is a long form, or the contact details are buried at the bottom.',
               'Your menu, price list or catalogue is a PDF or a photo.',
-              'You can’t update it yourself, don’t have the logins, or don’t own the domain.',
+              'Nobody can update it, you don’t have the logins, or you don’t own the domain.',
               'It doesn’t bring in enquiries, and no customer ever mentions it.',
             ],
           },
@@ -1054,7 +1054,7 @@ export const guides: Guide[] = [
             table: {
               head: ['Problem', 'Quick fix', 'Needs a redesign when…'],
               rows: [
-                ['Old prices or hours', 'Update the content', 'You can’t log in, or every edit needs a developer'],
+                ['Old prices or hours', 'Update the content', 'Nobody can log in, or a small edit takes weeks'],
                 ['Hard to contact', 'Add a [WhatsApp button](/guides/whatsapp-button-website)', 'The layout has nowhere sensible to put it'],
                 ['Slow', 'Compress images, remove unused plugins', 'The theme or builder itself is slow'],
                 ['“Not secure”', 'Turn on HTTPS (often free from your host)', 'Your host doesn’t support it'],

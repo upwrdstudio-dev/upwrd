@@ -20,9 +20,9 @@ function useFirstPaint() {
 
 const cards = [
   {
-    title: 'You can edit it yourself',
-    body: 'We build most sites on WordPress, so you can change a price or a photo without calling us. We show you how when we hand it over.',
-    link: { to: '/guides/wordpress-vs-wix-vs-custom', label: 'WordPress, Wix or custom code' },
+    title: 'Coded from scratch',
+    body: 'We use React and Tailwind CSS, not a ready-made theme, so the website looks like your business. Online stores run on WordPress, where you manage the products yourself.',
+    link: { to: '/guides/wordpress-vs-wix-vs-custom', label: 'Custom code, WordPress or Wix' },
   },
   {
     title: 'Set up for Google',
@@ -44,7 +44,7 @@ export default function Built() {
   return (
     <section className="pt-24 md:pt-40">
       <Container>
-        <Title className="max-w-[13em]">Fast, easy to edit, and yours to keep</Title>
+        <Title className="max-w-[13em]">Fast, made for you, and yours to keep</Title>
         <div className="mt-10 grid gap-4 md:mt-16 md:gap-5 lg:grid-cols-3">
           <div className="relative isolate overflow-hidden rounded-card bg-night p-7 text-white md:p-12 lg:col-span-3">
             <Room door lazy className="inset-0 -z-10" />

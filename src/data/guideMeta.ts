@@ -37,7 +37,7 @@ export const guideMeta: GuideMeta[] = [
     title: 'WordPress vs Wix vs a custom-coded website: which is right for your business?',
     summary: 'Three ways to build a website, compared on cost, who owns it, and how easy it is to change.',
     published: '2026-10-13',
-    updated: '2026-10-13',
+    updated: '2026-12-26',
     readMins: 6,
   },
   {

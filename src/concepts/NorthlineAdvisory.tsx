@@ -50,7 +50,7 @@ const plans = [
 ]
 
 const faqs = [
-  { q: 'Can you take over mid-year from our current accountant?', a: 'Yes. Most clients switch mid-year. We request the records, reconcile what’s there and fix gaps before the next filing deadline.' },
+  { q: 'Can you take over mid-year from our current accountant?', a: 'Yes. We request the records, reconcile what’s there and fix gaps before the next filing deadline.' },
   { q: 'Do you help with LHDN e-invoicing?', a: 'We assess whether and when you need to comply, recommend a MyInvois-ready setup, and help your team issue e-invoices correctly.' },
   { q: 'Are your fees really fixed?', a: 'Yes. Your monthly fee covers the agreed scope. If your business grows past it, we’ll talk about it before anything changes.' },
   { q: 'Will we have a dedicated contact?', a: 'Every client has a named account manager, with a partner reviewing your accounts each quarter.' },
@@ -255,9 +255,9 @@ export default function NorthlineAdvisory() {
             </motion.div>
             <motion.dl initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.8 }} className="mt-12 grid grid-cols-3 gap-6 border-t pt-8" style={{ borderColor: `${C.ink}14` }}>
               {[
-                ['300+', 'SME clients'],
-                ['12 yrs', 'in practice'],
-                ['0', 'missed deadlines'],
+                ['RM 350', 'a month to start'],
+                ['30 min', 'first call, free'],
+                ['Day 10', 'books closed'],
               ].map(([n, l]) => (
                 <div key={l}>
                   <dt className="text-3xl font-medium tracking-[-0.03em]" style={{ color: C.forest }}>
@@ -370,17 +370,16 @@ export default function NorthlineAdvisory() {
           </div>
         </section>
 
-        {/* Quote band */}
+        {/* Monthly books */}
         <section className="relative overflow-hidden" style={{ color: C.paper }}>
           <img loading="lazy" src={`${IMG}/towers.jpg`} alt="Looking up at office towers against the sky" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${C.deep}f2 30%, ${C.deep}80)` }} />
           <div className="relative mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
             <Reveal>
-              <p className={`${accent} max-w-3xl text-3xl leading-snug md:text-5xl`}>
-                “Good accounting isn’t about looking back at last year. It’s about knowing, every month, exactly where your
-                business stands.”
-              </p>
-              <p className="mt-8 text-sm opacity-70">Managing Partner, Northline Advisory</p>
+              <h2 className="max-w-3xl text-4xl font-medium leading-[1.05] tracking-[-0.035em] md:text-6xl">
+                Know where your business stands, <span className={accent}>every month.</span>
+              </h2>
+              <p className="mt-6 max-w-md text-lg opacity-80">We close your books by the 10th, then call you to walk through them.</p>
             </Reveal>
           </div>
         </section>

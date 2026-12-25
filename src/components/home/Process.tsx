@@ -8,7 +8,7 @@ const steps = [
   ['We agree one price', 'You get a list of what’s included and one price for all of it. You pay half to begin.'],
   ['We write and design it', 'We plan the pages and write the text, in English, Malay, Mandarin or Cantonese. You send your logo and photos.'],
   ['You tell us what to fix', 'Three rounds of changes are included, on WhatsApp, with the person who is building it.'],
-  ['It goes live', 'About a week for a landing page, 3 to 4 weeks for a business website. We show you how to edit it, or look after it for you.'],
+  ['It goes live', 'About a week for a landing page, 3 to 4 weeks for a business website. After that we can look after it for you, small changes included.'],
 ]
 
 // Each step lights up as it reaches the middle of the window.

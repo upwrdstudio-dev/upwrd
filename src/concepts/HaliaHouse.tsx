@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import ConceptShell from './ConceptShell'
 import { useDemoAction } from './useDemoAction'
@@ -39,12 +39,6 @@ const products = [
   { name: 'Halia Body Oil', size: '100ml', price: 128, img: 'serum' },
   { name: 'Linen Bath Ritual', size: 'Set of 3', price: 168, img: 'towel' },
   { name: 'Ginger Rose Bath Salt', size: '250g', price: 96, img: 'bath-salt' },
-]
-
-const quotes = [
-  { q: 'The most unhurried hour I’ve had all year. I walked out feeling two inches taller.', who: 'Guest, Mont Kiara' },
-  { q: 'Finally a spa in KL that actually listens before they start. The ginger massage is unreal.', who: 'Guest, Bangsar' },
-  { q: 'Booked the couples retreat for our anniversary — we’re already members now.', who: 'Guest, Petaling Jaya' },
 ]
 
 const SLOTS = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30', '19:00', '20:30']
@@ -253,37 +247,6 @@ function BookingWidget({ onRequest }: { onRequest: (e?: { preventDefault: () => 
   )
 }
 
-function Quotes() {
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    const id = setInterval(() => setI((n) => (n + 1) % quotes.length), 5200)
-    return () => clearInterval(id)
-  }, [])
-  return (
-    <div className="mx-auto max-w-4xl text-center">
-      <div className="relative min-h-[11rem] md:min-h-[9rem]">
-        <AnimatePresence mode="wait">
-          <motion.blockquote
-            key={i}
-            initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, y: -12, filter: 'blur(6px)' }}
-            transition={{ duration: 0.7, ease: EASE_OUT }}
-          >
-            <p className={`${serif} text-3xl italic leading-snug md:text-5xl`}>“{quotes[i].q}”</p>
-            <footer className="mt-6 text-xs uppercase tracking-[0.25em] opacity-60">{quotes[i].who}</footer>
-          </motion.blockquote>
-        </AnimatePresence>
-      </div>
-      <div className="mt-8 flex justify-center gap-2">
-        {quotes.map((_, n) => (
-          <button key={n} type="button" aria-label={`Quote ${n + 1}`} onClick={() => setI(n)} className="h-1.5 rounded-full transition-all" style={{ width: n === i ? 28 : 8, background: n === i ? C.clay : `${C.deep}30` }} />
-        ))}
-      </div>
-    </div>
-  )
-}
-
 export default function HaliaHouse() {
   const { demo, toast } = useDemoAction('bg-[#2B211C] text-[#F8F3EC]')
   const book = demo('On a live site, this sends the booking request to the spa’s WhatsApp or booking system.')
@@ -448,11 +411,6 @@ export default function HaliaHouse() {
               </Reveal>
             ))}
           </div>
-        </section>
-
-        {/* Quotes */}
-        <section className="px-5 pb-24 md:pb-36">
-          <Quotes />
         </section>
 
         {/* Membership */}

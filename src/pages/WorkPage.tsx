@@ -59,8 +59,7 @@ export default function WorkPage() {
           <div className="grid items-end gap-x-10 gap-y-5 lg:grid-cols-[1.35fr_1fr]">
             <Title>Sample sites you can try</Title>
             <p className="max-w-[34em] text-pretty text-ink/75">
-              We made these to show what we’d build for other kinds of business. The websites work, but the businesses are made up, and so
-              are the reviews and numbers on them.
+              We made these to show what we’d build for other kinds of business. The websites work, but the businesses are made up.
             </p>
           </div>
           <ul className="mt-9 grid gap-x-5 gap-y-10 md:mt-14 md:grid-cols-2 md:gap-y-14">

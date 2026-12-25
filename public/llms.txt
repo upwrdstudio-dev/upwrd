@@ -2,7 +2,7 @@
 
 > UPWRD Studio is a small web design studio in Kuala Lumpur, Malaysia, run by its founder, Ej, since 2025. It designs and builds websites and online stores, and designs packaging, posters and social media posts, for small businesses: cafés, restaurants, salons and spas, professional firms and local shops. It works in English, Bahasa Malaysia, Mandarin and Cantonese, serving Kuala Lumpur, Selangor and businesses across Malaysia.
 
-Clients work directly with the founder who designs and builds their website. Every project has a fixed quote agreed before work starts (50% upfront, 50% on completion), includes three rounds of revisions, and the client owns their website and domain once paid. Most business websites are built on WordPress so clients can edit them; landing pages and showcase sites are custom-coded.
+Clients work directly with the founder who designs and builds their website. Every project has a fixed quote agreed before work starts (50% upfront, 50% on completion), includes three rounds of revisions, and the client owns their website and domain once paid. Landing pages and business websites are coded from scratch with React and Tailwind CSS, and the studio makes content changes for the client (small edits are included in the care plan). Online stores are built on WordPress so clients can manage products, prices and orders themselves.
 
 ## Pricing (MYR)
 
@@ -15,7 +15,7 @@ Clients work directly with the founder who designs and builds their website. Eve
 
 ## Services
 
-- [Website development in Malaysia: packages, first-year cost, WordPress or custom code](https://upwrdstudio.com/services/website-development-malaysia)
+- [Website development in Malaysia: packages, first-year cost, what we build with](https://upwrdstudio.com/services/website-development-malaysia)
 - [Website design in Kuala Lumpur](https://upwrdstudio.com/services/website-design-kuala-lumpur)
 - [Restaurant & café websites](https://upwrdstudio.com/services/restaurant-website-design)
 - [Spa & salon websites](https://upwrdstudio.com/services/spa-salon-website-design)
