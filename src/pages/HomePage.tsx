@@ -6,7 +6,7 @@ import Built from '../components/home/Built'
 import Process from '../components/home/Process'
 import Questions from '../components/home/Questions'
 import { faqs } from '../data/faqs'
-import { CONTACT, SITE_URL } from '../data/site'
+import { CONTACT, FOUNDER, SITE_URL } from '../data/site'
 import { servicePages } from '../data/servicePages'
 
 const jsonLd = {
@@ -35,6 +35,7 @@ const jsonLd = {
       telephone: `+${CONTACT.whatsapp}`,
       priceRange: 'RM 150 – RM 6,500+',
       foundingDate: '2025',
+      founder: FOUNDER,
       knowsLanguage: ['en', 'ms', 'zh', 'yue'],
       // Service-area business: city only, no street address.
       address: { '@type': 'PostalAddress', addressLocality: 'Kuala Lumpur', addressCountry: 'MY' },

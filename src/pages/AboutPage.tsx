@@ -1,8 +1,8 @@
 import SEO from '../components/SEO'
-import PageHeader from '../components/PageHeader'
+import { Room } from '../components/PageHeader'
 import { Pic } from '../components/Pic'
-import { ArrowLink, Container, Btn, TextLink } from '../components/ui'
-import { CONTACT, SITE_URL, whatsappLink } from '../data/site'
+import { ArrowLink, Container, Btn, TextLink, Title } from '../components/ui'
+import { CONTACT, FOUNDER, SITE_URL, whatsappLink } from '../data/site'
 
 // Facts here also appear in llms.txt and the home page structured data, so
 // keep them in sync.
@@ -15,6 +15,7 @@ const jsonLd = {
     name: 'UPWRD Studio',
     url: SITE_URL,
     foundingDate: '2025',
+    founder: { ...FOUNDER, image: `${SITE_URL}/images/work/ej-lake-854.webp` },
     knowsLanguage: ['en', 'ms', 'zh', 'yue'],
     address: { '@type': 'PostalAddress', addressLocality: 'Kuala Lumpur', addressCountry: 'MY' },
     email: CONTACT.email,
@@ -24,27 +25,51 @@ const jsonLd = {
 }
 
 const h2 = 'display-sm pt-8 text-[26px] text-ink md:pt-12 md:text-[34px]'
+const photo = 'block h-auto w-full rounded-[16px] md:rounded-[24px]'
 
 export default function AboutPage() {
   return (
     <>
       <SEO path="/about" jsonLd={jsonLd} />
-      <PageHeader
-        title="UPWRD is a small web design studio in Kuala Lumpur"
-        intro="We started in 2025. We make websites, packaging, posters and social media posts for businesses in KL, Selangor and the rest of Malaysia."
-      />
 
-      <Container className="grid gap-x-6 gap-y-14 pb-24 pt-14 md:pb-36 md:pt-24 lg:grid-cols-12">
-        <div className="max-w-[36em] space-y-5 text-pretty text-ink/80 md:text-[20px] lg:col-span-6">
+      {/* The photo starts in the dark room and hangs over its bottom edge. */}
+      <div className="relative text-white">
+        <Room lazy={false} className="inset-x-0 bottom-[45vw] top-0 lg:bottom-28" />
+        <Container className="relative grid gap-x-14 gap-y-12 pt-[124px] md:pt-[180px] lg:grid-cols-[1.5fr_1fr]">
+          <div className="lg:self-center lg:pb-40">
+            <Title as="h1" size="xl">
+              Hi, I’m Ej. UPWRD is my web design studio in Kuala Lumpur
+            </Title>
+            <p className="mt-5 max-w-[32em] text-pretty text-white/75 md:mt-7 md:text-[20px]">
+              I started it in 2025. When you message us you’re talking to me, and I’m the one who designs and builds your website.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <Btn to={whatsappLink("Hi Ej! I'd like to chat about a website for my business.")}>WhatsApp me</Btn>
+              <ArrowLink to="/work">See our work</ArrowLink>
+            </div>
+          </div>
+          <Pic
+            id="ej-lake"
+            eager
+            alt="Ej in a black beanie and a pale jacket, standing by a lake with mountains behind"
+            sizes="(min-width: 1360px) 480px, (min-width: 1024px) 36vw, 92vw"
+            className={photo}
+          />
+        </Container>
+      </div>
+
+      <Container className="grid gap-x-14 gap-y-14 pb-24 pt-14 md:pb-36 md:pt-24 lg:grid-cols-[1.5fr_1fr]">
+        <div className="max-w-[36em] space-y-5 text-pretty text-ink/80 md:text-[20px]">
+          <h2 className={`${h2} !pt-0`}>Why I started</h2>
           <p>
-            The studio is run by its founder. The person you message is the person who designs and builds your website, so nothing gets
-            lost on the way.
+            So many small businesses here had no website, or had one that was slow and hard to change. Their customers were looking them up
+            on Google and Instagram every day and not finding much.
           </p>
           <p>
-            We started because so many small businesses here had no website, or had one that was slow and hard to change. Their customers
-            were looking them up on Google and Instagram every day and not finding much.
+            Besides websites, we make packaging, posters and social media posts for businesses in KL, Selangor and the rest of Malaysia. You
+            can talk to us in English, Bahasa Malaysia, Mandarin or Cantonese, and we can write your site in whichever ones your customers
+            use.
           </p>
-          <p>We work in English, Bahasa Malaysia, Mandarin and Cantonese, and can write your site in whichever ones your customers use.</p>
 
           <h2 className={h2}>Money and ownership</h2>
           <p>
@@ -59,18 +84,13 @@ export default function AboutPage() {
             pages we sometimes write the code ourselves, as we did for this website. If you’re deciding between them, we wrote a guide on{' '}
             <TextLink to="/guides/wordpress-vs-wix-vs-custom">WordPress, Wix and custom sites</TextLink>.
           </p>
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-4 pt-5">
-            <Btn to={whatsappLink("Hi UPWRD! I'd like to chat about a website for my business.")}>WhatsApp us</Btn>
-            <ArrowLink to="/work">See our work</ArrowLink>
-          </div>
         </div>
-        <div className="space-y-3 md:space-y-5 lg:col-span-5 lg:col-start-8">
-          <Pic id="brick-chef" className="block h-auto w-full rounded-[12px] md:rounded-[20px]" alt="The chef’s section on The Brick website" sizes="(min-width: 1024px) 40vw, 92vw" />
-          <div className="grid grid-cols-2 items-start gap-3 md:gap-5">
-            <Pic id="ascobeaut-poster" className="block h-auto w-full rounded-[12px] md:rounded-[20px]" alt="Product poster for Asco Beaut" sizes="(min-width: 1024px) 20vw, 46vw" />
-            <Pic id="ecofoya-sofa" className="block h-auto w-full rounded-[12px] md:rounded-[20px]" alt="Sofa poster for Eco Foya" sizes="(min-width: 1024px) 20vw, 46vw" />
-          </div>
-        </div>
+        <Pic
+          id="ej-dog"
+          alt="Ej sitting on a stone step next to a big white dog"
+          sizes="(min-width: 1360px) 480px, (min-width: 1024px) 36vw, 92vw"
+          className={`${photo} lg:sticky lg:top-28 lg:self-start`}
+        />
       </Container>
     </>
   )

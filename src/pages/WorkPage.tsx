@@ -1,8 +1,10 @@
+import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import PageHeader from '../components/PageHeader'
-import { PicRow } from '../components/Pic'
+import { Pic, PicRow } from '../components/Pic'
 import { ArrowLink, Container, Title, TextLink } from '../components/ui'
 import { projects, type Project } from '../data/projects'
+import { samples } from '../data/samples'
 
 function Case({ p }: { p: Project }) {
   return (
@@ -41,7 +43,7 @@ export default function WorkPage() {
         intro={
           <>
             Three restaurants and a trust company, all in the Klang Valley. Packaging and posters are on the{' '}
-            <TextLink to="/design">design page</TextLink>.
+            <TextLink to="/design">design page</TextLink>, and there are <TextLink to="/work#concepts">four sample sites</TextLink> you can click through.
           </>
         }
       />
@@ -51,6 +53,31 @@ export default function WorkPage() {
           <Case key={p.name} p={p} />
         ))}
       </Container>
+
+      <section id="concepts" className="bg-fog py-20 md:py-36">
+        <Container>
+          <div className="grid items-end gap-x-10 gap-y-5 lg:grid-cols-[1.35fr_1fr]">
+            <Title>Sample sites you can try</Title>
+            <p className="max-w-[34em] text-pretty text-ink/75">
+              We made these to show what we’d build for other kinds of business. The websites work, but the businesses are made up, and so
+              are the reviews and numbers on them.
+            </p>
+          </div>
+          <ul className="mt-9 grid gap-x-5 gap-y-10 md:mt-14 md:grid-cols-2 md:gap-y-14">
+            {samples.map((s) => (
+              <li key={s.to}>
+                <Link to={s.to} className="group block">
+                  <span className="block overflow-hidden rounded-[12px] bg-white transition-transform duration-500 ease-out-expo group-hover:-translate-y-1.5 md:rounded-[20px]">
+                    <Pic id={s.pic} alt={`First screen of the ${s.name} sample website`} sizes="(min-width: 1360px) 630px, (min-width: 768px) 46vw, 92vw" />
+                  </span>
+                  <h3 className="display-sm mt-5 text-[22px] group-hover:text-accent md:text-[26px]">{s.name}</h3>
+                  <p className="mt-1 text-ink/70">{s.what}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
     </>
   )
 }

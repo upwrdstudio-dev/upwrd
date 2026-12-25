@@ -34,7 +34,7 @@ src/
     faqs.ts          homepage questions
     images.json      size of each picture and the widths saved
     site.ts          email, WhatsApp, social links, site URL
-  concepts/          three practice sites for made-up businesses. Still online at /concepts/<name>, but nothing links to them
+  concepts/          four sample sites for made-up businesses, at /concepts/<name>. Linked from the bottom of the Work page (data/samples.ts)
   pages/             Home, Work, Design, About, Services, Guides, 404
 public/images/work/  pictures, as <id>-<width>.webp
 public/images/gallery/  the client sites shown in the 3D room, and still pictures of the room

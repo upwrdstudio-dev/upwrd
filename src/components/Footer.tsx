@@ -4,11 +4,13 @@ import EnquiryForm from './EnquiryForm'
 import WhatsAppIcon from './WhatsAppIcon'
 import { Room } from './PageHeader'
 import { Container, Title } from './ui'
+import { Pic } from './Pic'
 import { CONTACT, whatsappLink } from '../data/site'
 import { servicePages } from '../data/servicePages'
 
 const studioLinks = [
   { to: '/work', label: 'Work' },
+  { to: '/work#concepts', label: 'Sample sites' },
   { to: '/design', label: 'Design' },
   { to: '/#pricing', label: 'Prices' },
   { to: '/guides', label: 'Guides' },
@@ -46,6 +48,14 @@ function Contact() {
             </a>
           </div>
           <p className="mt-5 text-white/60">English, Bahasa Malaysia, 中文, 粵語</p>
+          <Link to="/about" className="group mt-9 inline-flex items-center gap-4 md:mt-12">
+            <Pic id="ej-face" alt="" sizes="64px" className="h-16 w-16 rounded-full object-cover" />
+            <span className="leading-snug">
+              You’ll be talking to Ej,
+              <br />
+              <span className="text-white/60 transition-colors group-hover:text-white">who designs and builds the websites</span>
+            </span>
+          </Link>
         </div>
         <div className="rounded-card bg-white/[.07] p-6 ring-1 ring-inset ring-white/10 backdrop-blur-xl md:p-10">
           <EnquiryForm />

@@ -14,6 +14,9 @@ export const CONTACT = {
   whatsappDisplay: '+60 17-618 2724',
 }
 
+/** Who runs the studio, for the structured data on the home and About pages. */
+export const FOUNDER = { '@type': 'Person', name: 'Ej', jobTitle: 'Founder and web designer', url: `${SITE_URL}/about` }
+
 export const DEFAULT_WHATSAPP_MESSAGE = "Hi UPWRD! I'm interested in a website for my business."
 
 export function whatsappLink(message = DEFAULT_WHATSAPP_MESSAGE) {
