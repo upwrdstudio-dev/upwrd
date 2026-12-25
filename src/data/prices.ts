@@ -9,7 +9,7 @@ export const prices: Price[] = [
     to: '/services/landing-page-design-malaysia',
     body: 'One page with WhatsApp buttons and Google Maps, set up so people can find it. We write the words.',
     time: 'Takes about a week.',
-    price: 'RM 1,500',
+    price: 'RM 1,000',
   },
   {
     group: 'websites',
@@ -17,7 +17,7 @@ export const prices: Price[] = [
     to: '/services/website-design-kuala-lumpur',
     body: 'Up to 8 pages, set up for Google and linked to your Google Business profile. We write the words.',
     time: 'Takes 3 to 4 weeks.',
-    price: 'from RM 3,800',
+    price: 'from RM 3,000',
   },
   {
     group: 'websites',
@@ -25,7 +25,7 @@ export const prices: Price[] = [
     to: '/services/ecommerce-website-malaysia',
     body: 'Customers pay by FPX or card. It runs on WordPress, so you manage the products and orders yourself.',
     time: 'Takes 6 to 8 weeks.',
-    price: 'from RM 6,500',
+    price: 'from RM 4,000',
   },
   {
     group: 'design',
@@ -51,6 +51,6 @@ export const prices: Price[] = [
     group: 'websites',
     name: 'Website and social together',
     body: 'A business website plus three months of social media design. RM 1,000 less than buying them separately.',
-    price: 'RM 5,200',
+    price: 'RM 4,400',
   },
 ]

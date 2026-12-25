@@ -1,7 +1,7 @@
 {
   "/": {
     "title": "Website Design & Development Malaysia | UPWRD Studio, KL",
-    "description": "Website development for Malaysian businesses by a small studio in Kuala Lumpur. Landing pages are RM 1,500 and business websites start from RM 3,800.",
+    "description": "Website development for Malaysian businesses by a small studio in Kuala Lumpur. Landing pages are RM 1,000 and business websites start from RM 3,000.",
     "image": "/og/upwrd.jpg"
   },
   "/work": {
@@ -16,12 +16,12 @@
   },
   "/services/website-development-malaysia": {
     "title": "Website Development Malaysia: Packages & Prices | UPWRD",
-    "description": "Website development in Malaysia from RM 1,500: what’s included, what the first year really costs, how long it takes, and what we build it with.",
+    "description": "Website development in Malaysia from RM 1,000: what’s included, what the first year really costs, how long it takes, and what we build it with.",
     "image": "/og/upwrd.jpg"
   },
   "/services/website-design-kuala-lumpur": {
-    "title": "Website Design Kuala Lumpur, From RM 1,500 | UPWRD Studio",
-    "description": "Website design in Kuala Lumpur for small and medium businesses, from RM 1,500. We write the text, set it up for Google and add WhatsApp buttons. Free website check.",
+    "title": "Website Design Kuala Lumpur, From RM 1,000 | UPWRD Studio",
+    "description": "Website design in Kuala Lumpur for small and medium businesses, from RM 1,000. We write the text, set it up for Google and add WhatsApp buttons. Free website check.",
     "image": "/og/upwrd.jpg"
   },
   "/services/restaurant-website-design": {
@@ -41,17 +41,17 @@
   },
   "/services/ecommerce-website-malaysia": {
     "title": "E-commerce Website Design Malaysia | UPWRD Studio",
-    "description": "Online stores for Malaysian businesses from RM 6,500. Customers pay by FPX or card, and you manage the products, stock and orders yourself.",
+    "description": "Online stores for Malaysian businesses from RM 4,000. Customers pay by FPX or card, and you manage the products, stock and orders yourself.",
     "image": "/og/upwrd.jpg"
   },
   "/services/website-redesign-malaysia": {
-    "title": "Website Redesign Malaysia, From RM 1,500 | UPWRD Studio",
-    "description": "We rebuild slow or outdated websites so they load fast and work on phones. You keep your domain and your place on Google. From RM 1,500.",
+    "title": "Website Redesign Malaysia, From RM 1,000 | UPWRD Studio",
+    "description": "We rebuild slow or outdated websites so they load fast and work on phones. You keep your domain and your place on Google. From RM 1,000.",
     "image": "/og/upwrd.jpg"
   },
   "/services/landing-page-design-malaysia": {
-    "title": "Landing Page Design Malaysia, RM 1,500 | UPWRD Studio",
-    "description": "A one-page website with WhatsApp buttons, Google Maps and basic SEO. We write the text. RM 1,500, ready in about a week.",
+    "title": "Landing Page Design Malaysia, RM 1,000 | UPWRD Studio",
+    "description": "A one-page website with WhatsApp buttons, Google Maps and basic SEO. We write the text. RM 1,000, ready in about a week.",
     "image": "/og/upwrd.jpg"
   },
   "/services/social-media-design-malaysia": {

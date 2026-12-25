@@ -19,7 +19,7 @@ export const guideMeta: GuideMeta[] = [
     title: 'How much does a website cost in Malaysia? (2026 guide)',
     summary: 'What landing pages, business websites and online stores cost in Malaysia, and what quotes tend to leave out.',
     published: '2026-10-13',
-    updated: '2026-10-13',
+    updated: '2026-12-26',
     readMins: 6,
   },
   {

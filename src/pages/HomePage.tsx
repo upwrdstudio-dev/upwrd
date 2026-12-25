@@ -33,7 +33,7 @@ const jsonLd = {
       image: `${SITE_URL}/og/upwrd.jpg`,
       email: CONTACT.email,
       telephone: `+${CONTACT.whatsapp}`,
-      priceRange: 'RM 150 – RM 6,500+',
+      priceRange: 'RM 150 – RM 4,000+',
       foundingDate: '2025',
       founder: FOUNDER,
       knowsLanguage: ['en', 'ms', 'zh', 'yue'],

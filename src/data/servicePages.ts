@@ -47,15 +47,15 @@ export const servicePages: ServicePage[] = [
       intro: 'Most quotes only show the price of building the site. This is the whole first year for a website of up to 8 pages.',
       head: ['', 'Cost', 'Do you need it?'],
       rows: [
-        ['Design, writing and development, up to 8 pages', 'from RM 3,800', 'Yes, once'],
+        ['Design, writing and development, up to 8 pages', 'from RM 3,000', 'Yes, once'],
         ['Domain name', 'about RM 50 to 150 a year', 'Yes'],
         ['Care plan: hosting, SSL, backups, updates, small edits', 'RM 150 a month, RM 1,800 a year', 'Only if you don’t have hosting, or don’t want to look after it'],
-        ['Total with the care plan', 'from about RM 5,650', ''],
-        ['Total with your own hosting', 'from about RM 3,850, plus your hosting', ''],
+        ['Total with the care plan', 'from about RM 4,850', ''],
+        ['Total with your own hosting', 'from about RM 3,050, plus your hosting', ''],
       ],
-      note: 'A landing page is RM 1,500 and an online store starts from RM 6,500. You pay half to begin and half when it’s finished.',
+      note: 'A landing page is RM 1,000 and an online store starts from RM 4,000. You pay half to begin and half when it’s finished.',
     },
-    price: { label: 'Website development', value: 'from RM 1,500', note: 'Landing pages are RM 1,500, business websites start from RM 3,800 and online stores from RM 6,500.' },
+    price: { label: 'Website development', value: 'from RM 1,000', note: 'Landing pages are RM 1,000, business websites start from RM 3,000 and online stores from RM 4,000.' },
     details: {
       heading: 'What we build with',
       body: [
@@ -67,7 +67,7 @@ export const servicePages: ServicePage[] = [
     faqs: [
       {
         q: 'How much does website development cost in Malaysia?',
-        a: 'With UPWRD, a landing page is RM 1,500, a business website of up to 8 pages starts from RM 3,800 and an online store from RM 6,500. Larger agencies usually charge more. You get one fixed price before we start.',
+        a: 'With UPWRD, a landing page is RM 1,000, a business website of up to 8 pages starts from RM 3,000 and an online store from RM 4,000. Larger agencies usually charge more. You get one fixed price before we start.',
       },
       {
         q: 'How long does it take?',
@@ -113,11 +113,11 @@ export const servicePages: ServicePage[] = [
       { title: 'Coded from scratch', body: 'With React and Tailwind CSS, not a ready-made theme.' },
       { title: 'You own it', body: 'The domain is in your name, and the site is yours once it’s paid for.' },
     ],
-    price: { label: 'Business Website', value: 'from RM 3,800', note: 'Landing pages are RM 1,500 and online stores start from RM 6,500.' },
+    price: { label: 'Business Website', value: 'from RM 3,000', note: 'Landing pages are RM 1,000 and online stores start from RM 4,000.' },
     faqs: [
       {
         q: 'How much does a website cost in Kuala Lumpur?',
-        a: 'With UPWRD, a landing page is RM 1,500, a 5–8 page business website starts from RM 3,800 and an online store from RM 6,500. You get a fixed quote before we start.',
+        a: 'With UPWRD, a landing page is RM 1,000, a 5–8 page business website starts from RM 3,000 and an online store from RM 4,000. You get a fixed quote before we start.',
       },
       {
         q: 'Do you only work with businesses in Kuala Lumpur?',
@@ -159,7 +159,7 @@ export const servicePages: ServicePage[] = [
       ],
     },
     guides: ['restaurant-cafe-website-checklist', 'restaurant-menu-online', 'whatsapp-button-website'],
-    price: { label: 'Restaurant website', value: 'from RM 3,800', note: 'A one-page site is RM 1,500.' },
+    price: { label: 'Restaurant website', value: 'from RM 3,000', note: 'A one-page site is RM 1,000.' },
     faqs: [
       {
         q: 'Can customers book a table or order through the website?',
@@ -205,7 +205,7 @@ export const servicePages: ServicePage[] = [
       { title: 'Reviews', body: 'Your Google reviews, because people read them before they book a treatment.' },
       { title: 'Social media posts', body: 'In the same style as the website, at RM 800 a month for 8 posts.' },
     ],
-    price: { label: 'Spa or salon website', value: 'from RM 3,800', note: 'Social media posts in the same style are RM 800 a month.' },
+    price: { label: 'Spa or salon website', value: 'from RM 3,000', note: 'Social media posts in the same style are RM 800 a month.' },
     faqs: [
       {
         q: 'Can customers book appointments on the website?',
@@ -239,7 +239,7 @@ export const servicePages: ServicePage[] = [
       { title: 'A calculator', body: 'For fees, tax or anything else clients ask you to work out.' },
       { title: 'A serious design', body: 'Nothing flashy.' },
     ],
-    price: { label: 'Firm website', value: 'from RM 3,800', note: '' },
+    price: { label: 'Firm website', value: 'from RM 3,000', note: '' },
     faqs: [
       {
         q: 'Can the website be in more than one language?',
@@ -273,7 +273,7 @@ export const servicePages: ServicePage[] = [
       { title: 'Orders', body: 'New orders and customer details in one place. We show you how it works when we hand it over.' },
       { title: 'Google setup', body: 'So people can find your products by searching.' },
     ],
-    price: { label: 'Online store', value: 'from RM 6,500', note: 'It usually takes 6 to 8 weeks. The care plan is RM 150 a month.' },
+    price: { label: 'Online store', value: 'from RM 4,000', note: 'It usually takes 6 to 8 weeks. The care plan is RM 150 a month.' },
     faqs: [
       {
         q: 'Can customers pay with FPX online banking?',
@@ -315,7 +315,7 @@ export const servicePages: ServicePage[] = [
       { title: 'Your place on Google', body: 'Your domain stays the same, and any page whose address changes gets a permanent redirect.' },
       { title: 'Coded from scratch', body: 'With React and Tailwind CSS, so there are no plugins to keep updated.' },
     ],
-    price: { label: 'Website redesign', value: 'from RM 1,500', note: 'It’s RM 1,500 for a one-page site and from RM 3,800 for a full business website.' },
+    price: { label: 'Website redesign', value: 'from RM 1,000', note: 'It’s RM 1,000 for a one-page site and from RM 3,000 for a full business website.' },
     faqs: [
       {
         q: 'Will I lose my Google rankings if I redesign my website?',
@@ -353,7 +353,7 @@ export const servicePages: ServicePage[] = [
       { title: 'Ready in about a week', body: 'If your photos and details are ready.' },
       { title: 'Room to grow', body: 'The design, copy and photos carry over if you later want a full website.' },
     ],
-    price: { label: 'Landing page', value: 'RM 1,500', note: 'It takes about a week, and we write the text.' },
+    price: { label: 'Landing page', value: 'RM 1,000', note: 'It takes about a week, and we write the text.' },
     faqs: [
       {
         q: 'What is the difference between a landing page and a website?',
@@ -389,7 +389,7 @@ export const servicePages: ServicePage[] = [
       { title: 'Your customers’ language', body: 'English, Bahasa Malaysia or Chinese, for promotions, new products and festive seasons.' },
       { title: 'Single designs', body: 'One post, banner or poster starts from RM 150.' },
       { title: 'Print', body: 'We also design menus, posters and packaging. Ask us for a price.' },
-      { title: 'With a website', body: 'A business website plus three months of posts is RM 5,200.' },
+      { title: 'With a website', body: 'A business website plus three months of posts is RM 4,400.' },
     ],
     price: { label: 'Social media design', value: 'RM 800 a month', note: 'That’s 8 posts. A single design starts from RM 150.' },
     faqs: [
@@ -403,7 +403,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         q: 'Is there a bundle with a website?',
-        a: 'Yes. You can get a business website plus three months of social media design (8 posts a month) for RM 5,200.',
+        a: 'Yes. You can get a business website plus three months of social media design (8 posts a month) for RM 4,400.',
       },
       {
         q: 'Where can I see examples?',

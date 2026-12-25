@@ -29,7 +29,7 @@ export const guides: Guide[] = [
   {
     ...meta('website-cost-malaysia'),
     answer:
-      'In Malaysia, a simple landing page usually costs from about RM 1,500, a 5–8 page business website roughly RM 1,500–6,000 with a freelancer or small studio (RM 5,000–15,000 with an agency), and an online store from about RM 5,000. On top of that, budget roughly RM 50–150 a year for a domain and RM 150–500 a month if you want hosting and maintenance handled for you.',
+      'In Malaysia, a simple landing page usually costs about RM 800–2,000, a 5–8 page business website roughly RM 1,500–6,000 with a freelancer or small studio (RM 5,000–15,000 with an agency), and an online store from about RM 5,000. On top of that, budget roughly RM 50–150 a year for a domain and RM 150–500 a month if you want hosting and maintenance handled for you.',
     sections: [
       {
         heading: 'Typical price ranges',
@@ -38,7 +38,7 @@ export const guides: Guide[] = [
             table: {
               head: ['Type of website', 'Freelancer / small studio', 'Agency'],
               rows: [
-                ['Landing page (1 page)', 'from ~RM 1,500', 'varies widely'],
+                ['Landing page (1 page)', '~RM 800 – 2,000', 'varies widely'],
                 ['Business website (5–8 pages)', '~RM 1,500 – 6,000', '~RM 5,000 – 15,000'],
                 ['Online store (e-commerce)', '~RM 5,000 – 12,000', '~RM 10,000 – 30,000+'],
                 ['Monthly care (hosting, updates)', '~RM 150 – 500 / month', '~RM 500 – 1,500 / month'],
@@ -96,7 +96,7 @@ export const guides: Guide[] = [
         heading: 'What UPWRD charges',
         blocks: [
           {
-            p: 'A landing page is RM 1,500, a business website starts from RM 3,800 and an online store from RM 6,500. We agree the price before we start. It includes the writing and three rounds of changes, and you own the website and domain once it’s paid for.',
+            p: 'A landing page is RM 1,000, a business website starts from RM 3,000 and an online store from RM 4,000. We agree the price before we start. It includes the writing and three rounds of changes, and you own the website and domain once it’s paid for.',
           },
         ],
       },
@@ -122,6 +122,7 @@ export const guides: Guide[] = [
     sources: [
       { label: 'Rebrand: web design pricing for Malaysian SMEs', url: 'https://www.rebrand.com.my/web-design-pricing-malaysia-smes/' },
       { label: 'Walk Production: Malaysia web design price', url: 'https://www.walkproduction.com/blog/malaysia-web-design-price/' },
+      { label: 'Kang Xiang: website design price list (2026)', url: 'https://kangxiang.info/website-design-price-malaysia-cost' },
       { label: 'Ulement: website cost in Malaysia (2026)', url: 'https://ulement.com/how-much-does-a-wordpress-website-cost-in-malaysia/' },
       { label: 'Jumix Design: website maintenance cost (2026)', url: 'https://jumixdesign.com/website-maintenance-cost-malaysia-2026/' },
     ],
@@ -193,7 +194,7 @@ export const guides: Guide[] = [
       },
     ],
     related: [
-      { label: 'Landing Page, RM 1,500', to: '/#pricing' },
+      { label: 'Landing Page, RM 1,000', to: '/#pricing' },
       { label: 'Websites for restaurants & cafés', to: '/services/restaurant-website-design' },
     ],
   },
@@ -514,7 +515,7 @@ export const guides: Guide[] = [
                 ['Goal', 'One action (WhatsApp, call, book)', 'Explain everything you do'],
                 ['Google', 'Ranks for your name and a few related searches', 'Each page can target its own searches'],
                 ['Build time (UPWRD)', 'About 1 week', '3–4 weeks'],
-                ['Price (UPWRD)', 'RM 1,500', 'from RM 3,800'],
+                ['Price (UPWRD)', 'RM 1,000', 'from RM 3,000'],
                 ['Best for', 'New businesses, one service, campaigns', 'Established businesses, several services'],
               ],
             },
@@ -584,7 +585,7 @@ export const guides: Guide[] = [
       },
       {
         q: 'How much does a landing page cost in Malaysia?',
-        a: 'At UPWRD a landing page is RM 1,500, including the writing. See [what websites cost in Malaysia](/guides/website-cost-malaysia) for market ranges.',
+        a: 'At UPWRD a landing page is RM 1,000, including the writing. See [what websites cost in Malaysia](/guides/website-cost-malaysia) for market ranges.',
       },
     ],
     related: [
@@ -672,7 +673,7 @@ export const guides: Guide[] = [
       },
       {
         q: 'How much does a restaurant website cost?',
-        a: 'At UPWRD, a single-page site is RM 1,500 and a full restaurant website starts from RM 3,800. See our [restaurant & café website service](/services/restaurant-website-design) for what’s included.',
+        a: 'At UPWRD, a single-page site is RM 1,000 and a full restaurant website starts from RM 3,000. See our [restaurant & café website service](/services/restaurant-website-design) for what’s included.',
       },
       {
         q: 'Can I update the menu and prices myself?',

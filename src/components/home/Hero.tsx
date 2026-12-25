@@ -116,7 +116,7 @@ function Opening({ onWalk }: { onWalk?: () => void }) {
         for Malaysian businesses
       </h1>
       <p className="mt-4 max-w-[33em] text-pretty text-white/75 max-md:text-[16px] max-md:leading-[1.5] md:mt-6 md:text-[20px]">
-        We design it, write it and build it, then set it up so people find you on Google. {nb('Fixed prices from RM 1,500.')}
+        We design it, write it and build it, then set it up so people find you on Google. {nb('Fixed prices from RM 1,000.')}
       </p>
       <div className="mt-6 flex items-center justify-center gap-2.5 max-md:[&>*]:h-[50px] max-md:[&>*]:px-5 max-md:[&>*]:text-[16px] md:mt-8 md:gap-3">
         <Btn to={whatsappLink()}>WhatsApp us</Btn>
