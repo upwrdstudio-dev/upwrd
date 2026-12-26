@@ -45,6 +45,8 @@ const loadOndeh: Loader = () => import('./concepts/OndehBakehouse')
 const loadHalia: Loader = () => import('./concepts/HaliaHouse')
 const loadNorthline: Loader = () => import('./concepts/NorthlineAdvisory')
 const loadSebelas: Loader = () => import('./concepts/Sebelas')
+// Drafts for businesses that haven't said yes: noindexed, and linked from nowhere.
+const loadWengChoon: Loader = () => import('./drafts/WengChoon')
 
 const pages: [string, Loader][] = [
   ['/', loadHome],
@@ -61,6 +63,7 @@ const concepts: [string, Loader][] = [
   ['/concepts/halia-house', loadHalia],
   ['/concepts/northline-advisory', loadNorthline],
   ['/concepts/sebelas', loadSebelas],
+  ['/draft/weng-choon-auto', loadWengChoon],
 ]
 
 const pageRoutes = pages.map(([path, load]) => {

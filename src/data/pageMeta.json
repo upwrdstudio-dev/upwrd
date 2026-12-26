@@ -147,5 +147,11 @@
     "description": "A sample website for a made-up charcoal grill in Kuala Lumpur. The menu has prices, and you book by choosing your table on a floor plan. Designed by UPWRD Studio.",
     "image": "/og/sebelas.jpg",
     "noindex": true
+  },
+  "/draft/weng-choon-auto": {
+    "title": "Weng Choon Auto: rim dan tayar di Cheras, Kajang dan Gombak",
+    "description": "Tekan rim yang anda suka dalam gambar rak kami, kemudian tanya saiz dan harganya di WhatsApp. Draf oleh UPWRD Studio.",
+    "image": "/og/draft-weng-choon.jpg",
+    "noindex": true
   }
 }
