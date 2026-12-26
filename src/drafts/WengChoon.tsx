@@ -39,7 +39,7 @@ const External = ({ href, className, children, label }: { href: string; classNam
 
 // The company name the way it's painted on their signboards: heavy and slanted.
 const Name = ({ className = '' }: { className?: string }) => (
-  <span className={`block whitespace-nowrap font-['WC_Sign'] font-extrabold uppercase italic tracking-[-0.01em] [font-stretch:88%] ${className}`}>Weng Choon</span>
+  <span className={`block whitespace-nowrap [font-family:'WC_Sign','UPWRD_Sans',sans-serif] font-extrabold uppercase italic tracking-[-0.01em] [font-stretch:88%] ${className}`}>Weng Choon</span>
 )
 
 function LanguageMenu({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
@@ -183,15 +183,17 @@ function Header({ lang, onLang, menu, setMenu }: { lang: Lang; onLang: (l: Lang)
 const Scene = ({ name, className = '' }: { name: string; className?: string }) => (
   <picture>
     <source media="(max-aspect-ratio: 4/5)" srcSet={`${IMG}/hero-tall-${name}.webp`} />
-    <img src={`${IMG}/hero-wide-${name}.webp`} alt="" className={`absolute inset-0 h-full w-full wc-scene ${className}`} />
+    <img src={`${IMG}/hero-wide-${name}.webp`} alt="" decoding="sync" className={`absolute inset-0 h-full w-full wc-scene ${className}`} />
   </picture>
 )
 
-// The two small movements, then the hero layout. Screens taller than 4:5 get the tall scene, with the words above the wheel.
+// The small movements, then the hero layout. Screens taller than 4:5 get the tall scene, with the words above the wheel.
 // Wider ones get the wheel on the right and the words on the left half.
 const CSS = `
-@font-face{font-family:'WC Sign';src:url('${SIGN_FONT}') format('woff2');font-weight:400 900;font-stretch:75% 125%;font-style:italic;font-display:swap}
-@keyframes wc-in{from{opacity:0;transform:translateY(28px)}}
+@keyframes wc-show{from{opacity:0}to{opacity:1}}
+.wc-wait{opacity:0;animation:wc-show .5s 2.6s forwards}
+.wc-fade{animation:wc-show .5s both}
+@media (max-aspect-ratio:4/5),(prefers-reduced-motion:reduce){.wc-wait{opacity:1;animation:none}}
 @keyframes wc-turn{from{opacity:0;transform:rotate(-120deg) scale(.8)}}
 .wc-hero{min-height:max(calc(100svh - 37px),640px)}
 .wc-hero h1{font-size:clamp(40px,5.1vw,88px)}
@@ -207,7 +209,35 @@ const CSS = `
 }
 @media (max-aspect-ratio:4/5) and (min-width:700px){.wc-hero h1{font-size:58px}.wc-scene{height:calc(100% + 104px)}}`
 
-// The wheel rolls in once and the film stays on its last frame. The end picture
+// Runs from the page's HTML, before the site's code has loaded, so the film is
+// already here when the hero needs it.
+const EARLY_FILM = `if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let f=matchMedia('(max-aspect-ratio: 4/5)').matches?'tall':'wide';window.wcFilm={name:f,url:fetch('${IMG}/hero-'+f+'.mp4').then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(b)).catch(()=>'')}}`
+
+// Where the back of the tyre is in the wide film, as a share of its width: every
+// fourth frame from the 14th, at 30 frames a second.
+const TYRE_BACK = [0, 0.067, 0.144, 0.217, 0.283, 0.347, 0.403, 0.452, 0.494, 0.527, 0.552, 0.571, 0.581, 0.585]
+
+// Uncovers the words behind the rolling wheel, so the two never overlap.
+function uncover(film: HTMLVideoElement, words: HTMLElement) {
+  const frame = film.currentTime * 30
+  const step = Math.min(Math.max((frame - 14) / 4, 0), TYRE_BACK.length - 1)
+  const from = TYRE_BACK[Math.floor(step)]
+  const share = from + (TYRE_BACK[Math.ceil(step)] - from) * (step % 1)
+  const a = film.getBoundingClientRect()
+  const b = words.getBoundingClientRect()
+  const width = Math.max(a.width, a.height * 1.92)
+  const left = a.left + (a.width - width) * (parseFloat(getComputedStyle(film).objectPosition) / 100)
+  // the wheel slows down at the end; the words don't wait for it
+  const x = left + share * width - b.left + Math.max(0, frame - 44) * 8
+  const done = film.ended || !film.isConnected || x > b.width + 90
+  const mask = done ? '' : `linear-gradient(90deg,#000 ${x - 90}px,transparent ${x - 6}px)`
+  words.style.setProperty('-webkit-mask-image', mask)
+  words.style.setProperty('mask-image', mask)
+  if (!done) requestAnimationFrame(() => uncover(film, words))
+}
+
+// The hero opens on the empty blue room, so the wait for the film never shows.
+// The wheel rolls in once, uncovers the words, and the film stays on its last frame. The end picture
 // comes up under it, never over it, so nothing jumps. If the film can't play, or
 // the visitor asked for less motion, the film goes and the picture is what they see.
 function Hero() {
@@ -215,32 +245,50 @@ function Hero() {
   const [film, setFilm] = useState('')
   const [ended, setEnded] = useState(false)
   const [still, setStill] = useState(false)
+  const [words, setWords] = useState<'wait' | 'fade' | 'shown'>('wait')
   const started = useRef(false)
+  const wordsBox = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    let gone = false
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.scrollY > window.innerHeight) {
       setStill(true)
+      setWords('shown')
       return
     }
-    setFilm(window.matchMedia('(max-aspect-ratio: 4/5)').matches ? 'tall' : 'wide')
+    const name = window.matchMedia('(max-aspect-ratio: 4/5)').matches ? 'tall' : 'wide'
+    const early = (window as { wcFilm?: { name: string; url: Promise<string> } }).wcFilm
+    if (name === 'tall') setWords('shown')
+    Promise.resolve(early?.name === name ? early.url : '').then((url) => !gone && setFilm(url || `${IMG}/hero-${name}.mp4`))
+    const slow = window.setTimeout(() => setWords((w) => (w === 'wait' ? 'fade' : w)), 1200)
     const late = window.setTimeout(() => !started.current && setStill(true), 3500)
-    return () => window.clearTimeout(late)
+    return () => {
+      gone = true
+      window.clearTimeout(slow)
+      window.clearTimeout(late)
+    }
   }, [])
 
   return (
     <section id="top" className="wc-hero relative flex overflow-hidden bg-[#1746B4] text-white">
+      <script dangerouslySetInnerHTML={{ __html: EARLY_FILM }} />
       <Scene name="start" />
       <Scene name="end" className={`transition-opacity duration-300 ${ended || still ? 'opacity-100' : 'opacity-0'}`} />
       {film && !still && (
         <video
           key={film}
-          src={`${IMG}/hero-${film}.mp4`}
+          src={film}
           autoPlay
           muted
           playsInline
           preload="auto"
           aria-hidden="true"
-          onPlaying={() => (started.current = true)}
+          onPlaying={(e) => {
+            started.current = true
+            if (words !== 'wait' || !wordsBox.current) return
+            uncover(e.currentTarget, wordsBox.current)
+            setWords('shown')
+          }}
           onEnded={() => setEnded(true)}
           onError={() => setStill(true)}
           className="absolute inset-0 h-full w-full wc-scene"
@@ -248,7 +296,7 @@ function Hero() {
       )}
 
       <div className={`${wrap} wc-words relative flex flex-col justify-center pb-16 pt-[120px]`}>
-        <div className="motion-safe:animate-[wc-in_0.9s_0.8s_cubic-bezier(0.16,1,0.3,1)_both]">
+        <div ref={wordsBox} className={words === 'shown' ? '' : `wc-${words}`}>
           <h1 className={`text-balance font-semibold leading-[1.02] tracking-[-0.04em] [&:lang(zh)]:leading-[1.15] ${zh}`}>{t.hero.title}</h1>
           <p className="mt-4 max-w-[30em] text-[17px] leading-[1.45] text-white/90 md:mt-7 md:text-[20px]">{t.hero.text}</p>
           <div className="mt-6 flex flex-wrap gap-2.5 md:mt-10 md:gap-3">
@@ -845,7 +893,7 @@ export default function WengChoon() {
         <meta name="theme-color" content="#2A66D9" />
         <link rel="preload" href={SIGN_FONT} as="font" type="font/woff2" crossOrigin="anonymous" />
       </Helmet>
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div lang={lang} className={`min-h-screen overflow-x-clip bg-white text-[17px] leading-[1.5] text-[#0B1220] antialiased`}>
         <p className="relative z-10 bg-[#071331] px-4 py-2 text-center text-[13px] text-white/90 md:text-[14px]">
           {t.draft[0]}{' '}
