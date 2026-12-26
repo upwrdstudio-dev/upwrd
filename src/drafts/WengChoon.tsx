@@ -10,21 +10,21 @@ import { langs, reviews, shops, sizes, text, type Brand, type Lang, type Size } 
 // noindexed and nothing on our own site links to it.
 const PATH = '/draft/weng-choon-auto'
 const IMG = '/images/draft/weng-choon'
-const FONTS = 'https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&display=swap'
+const SIGN_FONT = '/fonts/weng-choon-sign.woff2'
 const EMAIL = 'wengchoonauto@gmail.com'
 const FACEBOOK = 'https://www.facebook.com/wengchoonauto/'
 
 const wa = (message: string) => `https://wa.me/60127229185?text=${encodeURIComponent(message)}`
 const maps = (place: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`
 
-// The blue is the one on their signboard.
+// The blue follows their signboard, a little lighter.
 const wrap = 'mx-auto w-full max-w-[1480px] px-5 md:px-10'
 // Chinese needs no tight spacing, and only breaks lines at punctuation.
 const zh = '[&:lang(zh)]:tracking-normal [&:lang(zh)]:[word-break:keep-all]'
 const h2 = `text-balance text-[clamp(34px,4.2vw,62px)] font-semibold leading-[1.05] tracking-[-0.035em] ${zh}`
 const button = 'inline-flex min-h-[54px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 text-[17px] font-semibold transition-colors'
-const blue = `${button} bg-[#1B4DB1] text-white hover:bg-[#143C8E]`
-const field = 'h-[56px] w-full min-w-0 rounded-xl border border-[#C9D3E6] bg-white px-3.5 pt-[18px] text-[16px] md:px-4 md:pt-0 text-[#0B1220] placeholder:text-[#5C6880] focus:border-[#1B4DB1] focus:outline-none focus:ring-1 focus:ring-[#1B4DB1] md:h-[54px] md:text-[17px]'
+const blue = `${button} bg-[#2A66D9] text-white hover:bg-[#1F53B8]`
+const field = 'h-[56px] w-full min-w-0 rounded-xl border border-[#C9D3E6] bg-white px-3.5 pt-[18px] text-[16px] md:px-4 md:pt-0 text-[#0B1220] placeholder:text-[#5C6880] focus:border-[#2A66D9] focus:outline-none focus:ring-1 focus:ring-[#2A66D9] md:h-[54px] md:text-[17px]'
 
 const fieldLabel = 'pointer-events-none absolute left-3.5 top-[7px] z-10 text-[13px] leading-none text-[#45506A] md:static md:mb-2 md:block md:text-[16px] md:font-medium md:leading-normal md:text-[#0B1220]'
 
@@ -39,26 +39,60 @@ const External = ({ href, className, children, label }: { href: string; classNam
 
 // The company name the way it's painted on their signboards: heavy and slanted.
 const Name = ({ className = '' }: { className?: string }) => (
-  <span className={`block whitespace-nowrap font-extrabold uppercase italic tracking-[-0.01em] [font-stretch:88%] ${className}`}>Weng Choon</span>
+  <span className={`block whitespace-nowrap font-['WC_Sign'] font-extrabold uppercase italic tracking-[-0.01em] [font-stretch:88%] ${className}`}>Weng Choon</span>
 )
 
-function LanguageSwitch({ lang, onChange, className = '' }: { lang: Lang; onChange: (l: Lang) => void; className?: string }) {
+function LanguageMenu({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
   const t = text[lang]
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const away = (e: Event) => !box.current?.contains(e.target as Node) && setOpen(false)
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('pointerdown', away)
+    document.addEventListener('focusin', away)
+    document.addEventListener('keydown', key)
+    return () => {
+      document.removeEventListener('pointerdown', away)
+      document.removeEventListener('focusin', away)
+      document.removeEventListener('keydown', key)
+    }
+  }, [open])
+
   return (
-    <div role="group" aria-label={t.nav.language} className={`flex items-center ${className}`}>
-      {langs.map((l) => (
-        <button
-          key={l.id}
-          type="button"
-          lang={l.id}
-          aria-label={l.name}
-          aria-pressed={lang === l.id}
-          onClick={() => onChange(l.id)}
-          className={`min-h-11 min-w-9 whitespace-nowrap px-1.5 font-semibold max-[350px]:min-w-7 max-[350px]:px-1 transition-opacity md:px-2 ${lang === l.id ? 'opacity-100' : 'opacity-60 hover:opacity-100'}`}
-        >
-          <span className={`border-b-2 pb-0.5 ${lang === l.id ? 'border-current' : 'border-transparent'}`}>{l.label}</span>
-        </button>
-      ))}
+    <div ref={box} className="relative">
+      <button type="button" aria-expanded={open} aria-label={`${t.nav.language}: ${langs.find((l) => l.id === lang)!.name}`} onClick={() => setOpen(!open)} className="flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2 text-[15px] font-semibold md:gap-2 md:text-[17px]">
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" />
+        </svg>
+        {langs.find((l) => l.id === lang)!.label}
+        <svg aria-hidden="true" viewBox="0 0 12 8" className={`h-2 w-3 transition-transform ${open ? 'rotate-180' : ''}`}>
+          <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      {open && (
+        <ul className="absolute right-0 top-full mt-1.5 w-[200px] rounded-2xl bg-white p-1.5 text-[17px] text-[#0B1220] shadow-[0_12px_40px_rgba(7,19,49,0.28)]">
+          {langs.map((l) => (
+            <li key={l.id}>
+              <button
+                type="button"
+                lang={l.id}
+                aria-pressed={lang === l.id}
+                onClick={() => {
+                  onChange(l.id)
+                  setOpen(false)
+                }}
+                className={`flex min-h-12 w-full items-center rounded-xl px-4 text-left transition-colors ${lang === l.id ? 'bg-[#EDF2FA] font-semibold text-[#2A66D9]' : 'font-medium hover:bg-[#F3F6FB]'}`}
+              >
+                {l.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }
@@ -95,10 +129,10 @@ function Header({ lang, onLang, menu, setMenu }: { lang: Lang; onLang: (l: Lang)
   return (
     <>
       <header className={`sticky top-0 z-50 -mb-[68px] transition-colors duration-300 md:-mb-[88px] ${solid ? 'bg-white text-[#0B1220] shadow-[0_1px_0_#DCE3EF]' : 'text-white'}`}>
-        <div className={`${wrap} flex h-[68px] items-center justify-between gap-3 md:h-[88px] md:gap-6`}>
+        <div className={`${wrap} flex h-[68px] items-center justify-between gap-2 md:h-[88px] md:gap-6`}>
           <a href="#top" onClick={() => setMenu(false)} className="block shrink-0 leading-none">
-            <Name className={`text-[23px] leading-none md:text-[30px] ${solid ? 'text-[#1B4DB1]' : ''}`} />
-            <span className="mt-1 block whitespace-nowrap text-[10.5px] font-medium leading-none tracking-[-0.005em] md:mt-1.5 md:text-[13.5px]">Auto Services & Tyre Sdn. Bhd.</span>
+            <Name className={`text-[23px] leading-none md:text-[30px] ${solid ? 'text-[#2B6FF5]' : ''}`} />
+            <span className="mt-1 block whitespace-nowrap text-[10.5px] font-semibold leading-none tracking-[-0.005em] md:mt-1.5 md:text-[13.5px]">Auto Services & Tyre Sdn. Bhd.</span>
           </a>
 
           <nav aria-label="Menu" className="hidden items-center gap-8 text-[17px] font-medium lg:flex xl:gap-11">
@@ -110,9 +144,9 @@ function Header({ lang, onLang, menu, setMenu }: { lang: Lang; onLang: (l: Lang)
             ))}
           </nav>
 
-          <div className="flex items-center gap-1 md:gap-5">
-            <LanguageSwitch lang={lang} onChange={onLang} className="text-[14px] md:text-[16px]" />
-            <a href="#contact" className={`hidden min-h-12 items-center rounded-full px-6 text-[17px] font-semibold transition-colors md:inline-flex ${solid ? 'bg-[#1B4DB1] text-white hover:bg-[#143C8E]' : 'bg-white text-[#0B2A6B] hover:bg-[#DDE7FB]'}`}>
+          <div className="flex items-center gap-0 sm:gap-1 md:gap-4">
+            <LanguageMenu lang={lang} onChange={onLang} />
+            <a href="#contact" className={`hidden min-h-12 items-center rounded-full px-6 text-[17px] font-semibold transition-colors md:inline-flex ${solid ? 'bg-[#2A66D9] text-white hover:bg-[#1F53B8]' : 'bg-white text-[#0B2A6B] hover:bg-[#DDE7FB]'}`}>
               {t.nav.contact}
             </a>
             <button type="button" aria-expanded={menu} aria-label={menu ? t.nav.close : t.nav.open} onClick={() => setMenu(!menu)} className="-mr-2 grid h-11 w-11 place-items-center lg:hidden">
@@ -125,7 +159,7 @@ function Header({ lang, onLang, menu, setMenu }: { lang: Lang; onLang: (l: Lang)
       </header>
 
       {menu && (
-        <div className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-[#1B4DB1] px-5 pb-8 pt-[120px] text-white md:px-10 lg:hidden">
+        <div className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-[#2A66D9] px-5 pb-8 pt-[120px] text-white md:px-10 lg:hidden">
           <nav aria-label="Menu" className="flex flex-col">
             {navLinks.map((id) => (
               <a key={id} href={`#${id}`} onClick={() => setMenu(false)} className={`border-b border-white/25 py-4 text-[34px] font-semibold leading-tight tracking-[-0.03em] ${zh}`}>
@@ -156,13 +190,14 @@ const Scene = ({ name, className = '' }: { name: string; className?: string }) =
 // The two small movements, then the hero layout. Screens taller than 4:5 get the tall scene, with the words above the wheel.
 // Wider ones get the wheel on the right and the words on the left half.
 const CSS = `
+@font-face{font-family:'WC Sign';src:url('${SIGN_FONT}') format('woff2');font-weight:400 900;font-stretch:75% 125%;font-style:italic;font-display:swap}
 @keyframes wc-in{from{opacity:0;transform:translateY(28px)}}
 @keyframes wc-turn{from{opacity:0;transform:rotate(-120deg) scale(.8)}}
 .wc-hero{min-height:max(calc(100svh - 37px),640px)}
 .wc-hero h1{font-size:clamp(40px,5.1vw,88px)}
 .wc-words>div{max-width:50%}
-.wc-scene{object-fit:cover;object-position:75% 70%}
-@media (max-aspect-ratio:3/2){.wc-scene{object-position:58% 70%}}
+.wc-scene{object-fit:cover;object-position:75% 35%}
+@media (max-aspect-ratio:5/4){.wc-scene{object-position:55% 35%}}
 @media (max-aspect-ratio:4/5){
 .wc-hero{min-height:max(calc(100svh - 37px),800px)}
 .wc-hero h1{font-size:clamp(30px,9.6vw,64px)}
@@ -191,7 +226,7 @@ function Hero() {
   }, [])
 
   return (
-    <section id="top" className="wc-hero relative flex overflow-hidden bg-[#0D3089] text-white">
+    <section id="top" className="wc-hero relative flex overflow-hidden bg-[#1746B4] text-white">
       <Scene name="start" />
       {film && (
         <video
@@ -279,7 +314,7 @@ function Rims({ onScreen }: { onScreen: (here: boolean) => void }) {
             <div key={rack} id={`rack-${rack}`} className="w-[84vw] max-w-[440px] shrink-0 snap-start md:w-auto md:max-w-none md:flex-1">
               <p className="mb-3 flex items-baseline justify-between gap-3 md:mb-4">
                 <span className={`text-[20px] font-semibold tracking-[-0.02em] lg:text-[24px] ${zh}`}>{t.rims.racks[rack]}</span>
-                <span className="whitespace-nowrap text-[15px] text-[#45506A] md:max-lg:hidden lg:text-[16px]">{t.rims.count(spots[rack].length)}</span>
+                <span className="whitespace-nowrap text-[15px] text-[#45506A] md:max-xl:hidden xl:text-[16px]">{t.rims.count(spots[rack].length)}</span>
               </p>
               <div className="relative overflow-hidden rounded-[20px] md:rounded-[24px]">
                 <img src={`${IMG}/rack-${rack}.webp`} alt="" width={1120} height={1400} className="block aspect-[4/5] w-full object-cover" />
@@ -432,7 +467,7 @@ function TyreDrawing({ size, brand }: { size: Size; brand: string }) {
       <circle cx={cx} cy={cy} r={rimR} fill="#08090b" opacity="0.55" />
       <image href={`${IMG}/wheel-rim.webp`} x={cx - rimR * 1.03} y={cy - rimR * 1.03} width={rimR * 2.06} height={rimR * 2.06} />
       <g fill="#fff" textAnchor="middle" fontWeight="800" style={{ fontStretch: '110%', fontSize: `${letters}px`, letterSpacing: '0.06em' }}>
-        <text fontStyle="italic">
+        <text fontStyle="italic" style={{ fontFamily: "'WC Sign'" }}>
           <textPath href={`#${id}top`} startOffset="50%">
             {brand}
           </textPath>
@@ -516,7 +551,7 @@ function Tyres() {
   const chip = (on: boolean) => `min-h-12 rounded-full border px-5 text-[17px] font-semibold transition-colors ${on ? 'border-white bg-white text-[#0B2A6B]' : 'border-white/55 hover:border-white hover:bg-white/10'}`
 
   return (
-    <section id="tyres" className="mt-16 !scroll-mt-[-2.5rem] overflow-hidden bg-[#1B4DB1] text-white md:mt-28">
+    <section id="tyres" className="mt-16 !scroll-mt-[-2.5rem] overflow-hidden bg-[#2A66D9] text-white md:mt-28">
       <div className={`${wrap} grid py-16 md:py-24 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-16`}>
         <div>
           <h2 className={h2}>{t.tyres.title}</h2>
@@ -545,7 +580,7 @@ function Tyres() {
                       </option>
                     ))}
                   </select>
-                  <Chevron className="right-3 -mt-1 text-[#1B4DB1] md:right-5" />
+                  <Chevron className="right-3 -mt-1 text-[#2A66D9] md:right-5" />
                 </span>
               </label>
             ))}
@@ -597,51 +632,51 @@ function Reviews() {
   const lang = useContext(LangContext)
   const shopName = (id: string) => shops.find((s) => s.id === id)!.name[lang]
   return (
-    <section id="reviews" className="!scroll-mt-[-2.5rem] py-16 md:py-28">
+    <section id="reviews" className="!scroll-mt-[-1rem] py-14 md:py-16">
       <div className={wrap}>
-        <h2 className={h2}>{t.reviews.title}</h2>
-        <div className="mt-9 grid gap-10 md:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:gap-16">
-          <div className="grid grid-cols-2 gap-6 lg:block">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <h2 className={h2}>{t.reviews.title}</h2>
+          <div className="flex gap-6 md:gap-10">
             {(
               [
                 ['86%', t.reviews.facebook],
                 ['4.4', t.reviews.google],
               ] as const
             ).map(([figure, about]) => (
-              <p key={figure} className="lg:mb-10">
-                <span className="block text-[clamp(54px,6.6vw,104px)] font-semibold leading-none tracking-[-0.05em] text-[#1B4DB1]">{figure}</span>
-                <span className="mt-2 block max-w-[17em] text-[16px] text-[#45506A] md:mt-3 md:text-[18px]">{about}</span>
+              <p key={figure} className="flex flex-1 flex-col gap-1 md:flex-none md:flex-row md:items-center md:gap-3.5">
+                <span className="text-[38px] font-semibold leading-none tracking-[-0.04em] text-[#2A66D9] md:text-[50px]">{figure}</span>
+                <span className="max-w-[12.5em] text-balance text-[15px] leading-[1.35] text-[#45506A] md:text-[16px]">{about}</span>
               </p>
-            ))}
-            <External href={maps(shops[0].map)} className="col-span-2 inline-block justify-self-start py-2 text-[17px] font-semibold text-[#1B4DB1] underline underline-offset-4 hover:decoration-2 md:text-[18px]">
-              {t.reviews.more}
-            </External>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-            {reviews.map((r, i) => (
-              <figure key={r.name} className={`flex flex-col rounded-[20px] p-6 md:rounded-[24px] md:p-8 ${i === 0 ? 'bg-[#1B4DB1] text-white' : 'bg-[#EDF2FA]'}`}>
-                <Stars label={t.reviews.stars} />
-                <blockquote lang={r.from} className={`mt-5 text-[21px] font-medium leading-[1.3] tracking-[-0.015em] md:text-[25px]`}>
-                  “{r.said[r.from]}”
-                </blockquote>
-                {r.from !== lang && <p className={`mt-3 text-[16px] md:text-[17px] ${i === 0 ? 'text-white/85' : 'text-[#45506A]'}`}>{r.said[lang]}</p>}
-                <figcaption className="mt-auto pt-7 text-[16px]">
-                  <span className="block font-semibold">{r.name}</span>
-                  <span className={i === 0 ? 'text-white/85' : 'text-[#45506A]'}>{t.reviews.from(shopName(r.shop))}</span>
-                </figcaption>
-              </figure>
             ))}
           </div>
         </div>
+
+        <div className="-mx-5 mt-7 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 [scrollbar-width:none] md:-mx-10 md:mt-10 md:scroll-px-10 md:gap-4 md:px-10 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
+          {reviews.map((r, i) => (
+            <figure key={r.name} className={`flex w-[78vw] max-w-[320px] shrink-0 snap-start flex-col rounded-[20px] p-5 md:p-6 lg:w-auto lg:max-w-none ${i === 0 ? 'bg-[#2A66D9] text-white' : 'bg-[#EDF2FA]'}`}>
+              <Stars label={t.reviews.stars} />
+              <blockquote lang={r.from} className="mt-4 text-[18px] font-medium leading-[1.35] tracking-[-0.01em] xl:text-[20px]">
+                “{r.said[r.from]}”
+              </blockquote>
+              {r.from !== lang && <p className={`mt-2 text-[16px] leading-[1.4] ${i === 0 ? 'text-white/85' : 'text-[#45506A]'}`}>{r.said[lang]}</p>}
+              <figcaption className="mt-auto pt-5 text-[16px] leading-[1.4]">
+                <span className="block font-semibold">{r.name}</span>
+                <span className={i === 0 ? 'text-white/85' : 'text-[#45506A]'}>{t.reviews.from(shopName(r.shop))}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <External href={maps(shops[0].map)} className="mt-4 inline-block py-2 text-[17px] font-semibold text-[#2A66D9] underline underline-offset-4 hover:decoration-2">
+          {t.reviews.more}
+        </External>
       </div>
     </section>
   )
 }
 
-function Hours({ hours, className = '' }: { hours?: { week: string; sunday: string }; className?: string }) {
+function Hours({ hours, className = '' }: { hours: { week: string; sunday: string }; className?: string }) {
   const t = useText()
-  if (!hours) return <p className={className}>{t.hours.ask}</p>
   return (
     <dl className={`grid grid-cols-[auto_1fr] gap-x-4 lg:gap-x-5 whitespace-nowrap gap-y-1 ${className}`}>
       <dt>{t.hours.week}</dt>
@@ -673,7 +708,7 @@ function Branches() {
               <div className={`flex flex-1 flex-col p-6 md:p-8 ${i === 0 ? 'lg:justify-center lg:p-12' : ''}`}>
                 <h3 className={`flex items-center gap-3 text-[28px] font-semibold leading-none tracking-[-0.03em] md:text-[36px] ${zh}`}>
                   {s.name[lang]}
-                  {i === 0 && <span className="rounded-full bg-[#1B4DB1] px-3 py-1.5 text-[14px] font-semibold leading-none tracking-normal text-white md:text-[15px]">{t.branches.hq}</span>}
+                  {i === 0 && <span className="rounded-full bg-[#2A66D9] px-3 py-1.5 text-[14px] font-semibold leading-none tracking-normal text-white md:text-[15px]">{t.branches.hq}</span>}
                 </h3>
                 <address className="mt-4 text-[17px] not-italic text-[#45506A] md:text-[18px]">
                   {s.lines.map((l) => (
@@ -687,7 +722,7 @@ function Branches() {
                   <External href={maps(s.map)} className={`${blue} !min-h-[50px] !px-6`}>
                     {t.branches.maps}
                   </External>
-                  <External href={wa(t.branches.message(s.name[lang]))} className={`${button} !min-h-[50px] border border-[#B9C6DE] !px-6 hover:border-[#1B4DB1] hover:text-[#1B4DB1]`}>
+                  <External href={wa(t.branches.message(s.name[lang]))} className={`${button} !min-h-[50px] border border-[#B9C6DE] !px-6 hover:border-[#2A66D9] hover:text-[#2A66D9]`}>
                     <WhatsAppIcon className="h-5 w-5" />
                     {t.branches.ask}
                   </External>
@@ -805,11 +840,11 @@ export default function WengChoon() {
       <SEO path={PATH} />
       <Helmet>
         <html lang={lang} />
-        <meta name="theme-color" content="#1B4DB1" />
-        <link rel="stylesheet" href={FONTS} />
+        <meta name="theme-color" content="#2A66D9" />
+        <link rel="preload" href={SIGN_FONT} as="font" type="font/woff2" crossOrigin="anonymous" />
       </Helmet>
       <style>{CSS}</style>
-      <div lang={lang} className={`min-h-screen overflow-x-clip bg-white font-['Mona_Sans','PingFang_SC','Microsoft_YaHei','Noto_Sans_SC',sans-serif] text-[17px] leading-[1.5] text-[#0B1220] antialiased`}>
+      <div lang={lang} className={`min-h-screen overflow-x-clip bg-white text-[17px] leading-[1.5] text-[#0B1220] antialiased`}>
         <p className="relative z-10 bg-[#071331] px-4 py-2 text-center text-[13px] text-white/90 md:text-[14px]">
           {t.draft[0]}{' '}
           <a href="https://upwrdstudio.com" className="font-semibold text-white underline underline-offset-2">

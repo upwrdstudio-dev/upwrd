@@ -54,8 +54,8 @@ const en = {
   },
   reviews: {
     title: 'What customers say',
-    facebook: 'of people on Facebook recommend us, from 4,614 reviews',
-    google: 'on Google for our Cheras shop, from 214 reviews',
+    facebook: 'recommend us on Facebook (4,614\u00a0reviews)',
+    google: 'on Google for Cheras (214\u00a0reviews)',
     from: (shop: string) => `Google review, ${shop}`,
     stars: '5 out of 5 stars',
     more: 'Read more on Google',
@@ -68,7 +68,7 @@ const en = {
     message: (shop: string) => `Hi Weng Choon, I have a question for the ${shop} branch.`,
     photo: (shop: string) => `The Weng Choon shop in ${shop}`,
   },
-  hours: { title: 'Opening hours', week: 'Mon to Sat', sunday: 'Sunday', ask: 'Message us for the opening hours' },
+  hours: { title: 'Opening hours', week: 'Mon to Sat', sunday: 'Sunday' },
   contact: { title: 'Contact us', text: 'Not sure which branch to go to? Ask us first.', phone: 'Phone and WhatsApp', office: 'Cheras office', email: 'Email', follow: 'Follow us', chat: 'Chat on WhatsApp' },
 }
 
@@ -118,8 +118,8 @@ const ms: Text = {
   },
   reviews: {
     title: 'Kata pelanggan kami',
-    facebook: 'orang di Facebook mengesyorkan kami, daripada 4,614 ulasan',
-    google: 'di Google untuk kedai Cheras, daripada 214 ulasan',
+    facebook: 'mengesyorkan kami di Facebook (4,614\u00a0ulasan)',
+    google: 'di Google untuk Cheras (214\u00a0ulasan)',
     from: (shop) => `Ulasan Google, ${shop}`,
     stars: '5 daripada 5 bintang',
     more: 'Baca lagi di Google',
@@ -132,7 +132,7 @@ const ms: Text = {
     message: (shop) => `Hai Weng Choon, saya nak tanya cawangan ${shop}.`,
     photo: (shop) => `Kedai Weng Choon di ${shop}`,
   },
-  hours: { title: 'Waktu buka', week: 'Isnin – Sabtu', sunday: 'Ahad', ask: 'Mesej kami untuk waktu buka' },
+  hours: { title: 'Waktu buka', week: 'Isnin – Sabtu', sunday: 'Ahad' },
   contact: { title: 'Hubungi kami', text: 'Tak pasti cawangan mana? Tanya kami dulu.', phone: 'Telefon dan WhatsApp', office: 'Pejabat Cheras', email: 'E-mel', follow: 'Ikuti kami', chat: 'Mesej di WhatsApp' },
 }
 
@@ -180,8 +180,8 @@ const zh: Text = {
   },
   reviews: {
     title: '顾客怎么说',
-    facebook: '的 Facebook 用户推荐我们，共 4,614 则评价',
-    google: '蕉赖店的 Google 评分，共 214 则评价',
+    facebook: '的 Facebook 用户推荐我们（4,614\u00a0则评价）',
+    google: '蕉赖店的 Google 评分（214\u00a0则评价）',
     from: (shop) => `Google 评价，${shop}`,
     stars: '5 颗星（满分 5 颗）',
     more: '到 Google 看更多评价',
@@ -194,7 +194,7 @@ const zh: Text = {
     message: (shop) => `Weng Choon 你好，我想问${shop}分行。`,
     photo: (shop) => `Weng Choon ${shop}店`,
   },
-  hours: { title: '营业时间', week: '星期一至六', sunday: '星期日', ask: '营业时间请 WhatsApp 询问' },
+  hours: { title: '营业时间', week: '星期一至六', sunday: '星期日' },
   contact: { title: '联系我们', text: '不确定去哪一间？先问问我们。', phone: '电话和 WhatsApp', office: '蕉赖办公室', email: '电邮', follow: '关注我们', chat: '用 WhatsApp 联系' },
 }
 
@@ -239,8 +239,8 @@ export const reviews: { name: string; shop: 'kajang' | 'gombak'; from: Lang; sai
 
 type Hours = { week: string; sunday: string }
 
-// Hours come from public listings, not from the owner yet. Kajang has none.
-export const shops: { id: 'cheras' | 'kajang' | 'gombak'; name: Record<Lang, string>; lines: string[]; map: string; hours?: Hours; w: number; h: number }[] = [
+// Hours come from Google and other public listings, not from the owner yet.
+export const shops: { id: 'cheras' | 'kajang' | 'gombak'; name: Record<Lang, string>; lines: string[]; map: string; hours: Hours; w: number; h: number }[] = [
   {
     id: 'cheras',
     name: { en: 'Cheras', ms: 'Cheras', zh: '蕉赖' },
@@ -255,6 +255,7 @@ export const shops: { id: 'cheras' | 'kajang' | 'gombak'; name: Record<Lang, str
     name: { en: 'Kajang', ms: 'Kajang', zh: '加影' },
     lines: ['2-G, Jalan Reko Sentral 6', 'Reko Sentral', '43000 Kajang, Selangor'],
     map: 'Weng Choon Auto Services & Tyre Kajang, Jalan Reko Sentral 6, 43000 Kajang',
+    hours: { week: '9am – 6pm', sunday: '9am – 5pm' },
     w: 1300,
     h: 867,
   },
