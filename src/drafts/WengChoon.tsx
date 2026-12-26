@@ -237,9 +237,10 @@ function uncover(film: HTMLVideoElement, words: HTMLElement) {
 }
 
 // The hero opens on the empty blue room, so the wait for the film never shows.
-// The wheel rolls in once, uncovers the words, and the film stays on its last frame. The end picture
-// comes up under it, never over it, so nothing jumps. If the film can't play, or
-// the visitor asked for less motion, the film goes and the picture is what they see.
+// The wheel rolls in once and uncovers the words. The end picture then comes up
+// under the film and the film fades away: phones empty a video that has been
+// scrolled out of sight, and a picture always comes back. If the film stops early,
+// can't play, or the visitor asked for less motion, they get the picture at once.
 function Hero() {
   const t = useText()
   const [film, setFilm] = useState('')
@@ -248,6 +249,7 @@ function Hero() {
   const [words, setWords] = useState<'wait' | 'fade' | 'shown'>('wait')
   const started = useRef(false)
   const wordsBox = useRef<HTMLDivElement>(null)
+  const hero = useRef<HTMLElement>(null)
 
   useEffect(() => {
     let gone = false
@@ -262,15 +264,18 @@ function Hero() {
     Promise.resolve(early?.name === name ? early.url : '').then((url) => !gone && setFilm(url || `${IMG}/hero-${name}.mp4`))
     const slow = window.setTimeout(() => setWords((w) => (w === 'wait' ? 'fade' : w)), 1200)
     const late = window.setTimeout(() => !started.current && setStill(true), 3500)
+    const away = new IntersectionObserver(([e]) => !e.isIntersecting && setStill(true))
+    away.observe(hero.current!)
     return () => {
       gone = true
+      away.disconnect()
       window.clearTimeout(slow)
       window.clearTimeout(late)
     }
   }, [])
 
   return (
-    <section id="top" className="wc-hero relative flex overflow-hidden bg-[#1746B4] text-white">
+    <section ref={hero} id="top" className="wc-hero relative flex overflow-hidden bg-[#1746B4] text-white">
       <script dangerouslySetInnerHTML={{ __html: EARLY_FILM }} />
       <Scene name="start" />
       <Scene name="end" className={`transition-opacity duration-300 ${ended || still ? 'opacity-100' : 'opacity-0'}`} />
@@ -289,9 +294,14 @@ function Hero() {
             uncover(e.currentTarget, wordsBox.current)
             setWords('shown')
           }}
-          onEnded={() => setEnded(true)}
+          onPause={(e) => !e.currentTarget.ended && setStill(true)}
+          onEnded={() => {
+            const pictures = hero.current?.querySelectorAll<HTMLImageElement>('picture img')
+            pictures?.[1].decode().then(() => setEnded(true), () => {})
+          }}
+          onTransitionEnd={() => setStill(true)}
           onError={() => setStill(true)}
-          className="absolute inset-0 h-full w-full wc-scene"
+          className={`absolute inset-0 h-full w-full wc-scene transition-opacity delay-300 duration-500 ${ended ? 'opacity-0' : ''}`}
         />
       )}
 
@@ -746,7 +756,7 @@ function Branches() {
         <h2 className={h2}>{t.branches.title}</h2>
         <div className="mt-9 grid gap-5 md:mt-14 md:grid-cols-2">
           {shops.map((s, i) => (
-            <article key={s.id} className={`flex flex-col overflow-hidden rounded-[20px] bg-white md:rounded-[24px] ${i === 0 ? 'md:col-span-2 lg:grid lg:grid-cols-[1.55fr_1fr]' : ''}`}>
+            <article key={s.id} className={`flex flex-col overflow-hidden rounded-[20px] bg-white md:rounded-[24px] ${i === 0 ? 'md:col-span-2 lg:grid lg:grid-cols-[1.1fr_1fr] xl:grid-cols-[1.55fr_1fr]' : ''}`}>
               <img
                 loading="lazy"
                 src={`${IMG}/${s.id}.webp`}
@@ -755,7 +765,7 @@ function Branches() {
                 height={s.h}
                 className={`block w-full object-cover ${i === 0 ? 'aspect-[16/9] lg:h-full lg:min-h-[480px]' : 'aspect-[3/2]'}`}
               />
-              <div className={`flex flex-1 flex-col p-6 md:p-8 ${i === 0 ? 'lg:justify-center lg:p-12' : ''}`}>
+              <div className={`flex flex-1 flex-col p-6 md:p-8 ${i === 0 ? 'lg:justify-center lg:p-8 xl:p-11 2xl:p-12' : ''}`}>
                 <h3 className={`flex items-center gap-3 text-[28px] font-semibold leading-none tracking-[-0.03em] md:text-[36px] ${zh}`}>
                   {s.name[lang]}
                   {i === 0 && <span className="rounded-full bg-[#2A66D9] px-3 py-1.5 text-[14px] font-semibold leading-none tracking-normal text-white md:text-[15px]">{t.branches.hq}</span>}
@@ -768,11 +778,11 @@ function Branches() {
                   ))}
                 </address>
                 <Hours hours={s.hours} className="mb-7 mt-4 text-[17px] md:text-[18px]" />
-                <div className={`flex flex-wrap gap-2.5 ${i === 0 ? '' : 'mt-auto'}`}>
-                  <External href={maps(s.map)} className={`${blue} !min-h-[50px] !px-6`}>
+                <div className={`grid max-w-[440px] grid-cols-[repeat(auto-fit,minmax(min(100%,184px),1fr))] gap-2.5 ${i === 0 ? '' : 'mt-auto'}`}>
+                  <External href={maps(s.map)} className={`${blue} !min-h-[50px] !px-4`}>
                     {t.branches.maps}
                   </External>
-                  <External href={wa(t.branches.message(s.name[lang]))} className={`${button} !min-h-[50px] border border-[#B9C6DE] !px-6 hover:border-[#2A66D9] hover:text-[#2A66D9]`}>
+                  <External href={wa(t.branches.message(s.name[lang]))} className={`${button} !min-h-[50px] border border-[#B9C6DE] !px-4 hover:border-[#2A66D9] hover:text-[#2A66D9]`}>
                     <WhatsAppIcon className="h-5 w-5" />
                     {t.branches.ask}
                   </External>
