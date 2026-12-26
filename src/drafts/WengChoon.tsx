@@ -73,26 +73,24 @@ function LanguageMenu({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => v
           <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
-      {open && (
-        <ul className="absolute right-0 top-full mt-1.5 w-[200px] rounded-2xl bg-white p-1.5 text-[17px] text-[#0B1220] shadow-[0_12px_40px_rgba(7,19,49,0.28)]">
-          {langs.map((l) => (
-            <li key={l.id}>
-              <button
-                type="button"
-                lang={l.id}
-                aria-pressed={lang === l.id}
-                onClick={() => {
-                  onChange(l.id)
-                  setOpen(false)
-                }}
-                className={`flex min-h-12 w-full items-center rounded-xl px-4 text-left transition-colors ${lang === l.id ? 'bg-[#EDF2FA] font-semibold text-[#2A66D9]' : 'font-medium hover:bg-[#F3F6FB]'}`}
-              >
-                {l.name}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul className={`absolute left-1/2 top-full mt-1.5 w-[168px] whitespace-nowrap -translate-x-1/2 rounded-2xl bg-white p-1.5 text-[17px] text-[#0B1220] shadow-[0_12px_40px_rgba(7,19,49,0.28)] transition-[opacity,transform,visibility] duration-200 md:mt-4 md:w-[200px] ${open ? 'visible opacity-100' : 'invisible -translate-y-1.5 opacity-0'}`}>
+        {langs.map((l) => (
+          <li key={l.id}>
+            <button
+              type="button"
+              lang={l.id}
+              aria-pressed={lang === l.id}
+              onClick={() => {
+                onChange(l.id)
+                setOpen(false)
+              }}
+              className={`flex min-h-12 w-full items-center rounded-xl px-3.5 text-left md:px-4 transition-colors ${lang === l.id ? 'bg-[#EDF2FA] font-semibold text-[#2A66D9]' : 'font-medium hover:bg-[#F3F6FB]'}`}
+            >
+              {l.name}
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -158,23 +156,21 @@ function Header({ lang, onLang, menu, setMenu }: { lang: Lang; onLang: (l: Lang)
         </div>
       </header>
 
-      {menu && (
-        <div className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-[#2A66D9] px-5 pb-8 pt-[120px] text-white md:px-10 lg:hidden">
-          <nav aria-label="Menu" className="flex flex-col">
-            {navLinks.map((id) => (
-              <a key={id} href={`#${id}`} onClick={() => setMenu(false)} className={`border-b border-white/25 py-4 text-[34px] font-semibold leading-tight tracking-[-0.03em] ${zh}`}>
-                {t.nav[id]}
-              </a>
-            ))}
-          </nav>
-          <a href="#contact" onClick={() => setMenu(false)} className={`${button} mt-8 bg-white text-[#0B2A6B]`}>
-            {t.nav.contact}
-          </a>
-          <a href="tel:+60127229185" className="mt-6 text-center text-[19px] font-medium">
-            012-722 9185
-          </a>
-        </div>
-      )}
+      <div className={`fixed inset-0 z-40 flex flex-col overflow-y-auto bg-[#2A66D9] px-5 pb-8 pt-[120px] text-white transition-[opacity,visibility] duration-300 md:px-10 lg:hidden ${menu ? 'visible opacity-100' : 'invisible opacity-0'}`}>
+        <nav aria-label="Menu" className="flex flex-col">
+          {navLinks.map((id) => (
+            <a key={id} href={`#${id}`} onClick={() => setMenu(false)} className={`border-b border-white/25 py-4 text-[34px] font-semibold leading-tight tracking-[-0.03em] ${zh}`}>
+              {t.nav[id]}
+            </a>
+          ))}
+        </nav>
+        <a href="#contact" onClick={() => setMenu(false)} className={`${button} mt-8 bg-white text-[#0B2A6B]`}>
+          {t.nav.contact}
+        </a>
+        <a href="tel:+60127229185" className="mt-6 text-center text-[19px] font-medium">
+          012-722 9185
+        </a>
+      </div>
     </>
   )
 }
@@ -194,6 +190,7 @@ const CSS = `
 .wc-wait{opacity:0;animation:wc-show .5s 2.6s forwards}
 .wc-fade{animation:wc-show .5s both}
 @media (max-aspect-ratio:4/5),(prefers-reduced-motion:reduce){.wc-wait{opacity:1;animation:none}}
+@media screen and (prefers-reduced-motion:no-preference){[data-fade]{transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}[data-fade=off]{opacity:0;transform:translateY(24px)}}
 @keyframes wc-turn{from{opacity:0;transform:rotate(-120deg) scale(.8)}}
 .wc-hero{min-height:max(calc(100svh - 37px),640px)}
 .wc-hero h1{font-size:clamp(40px,5.1vw,88px)}
@@ -361,12 +358,12 @@ function Rims({ onScreen }: { onScreen: (here: boolean) => void }) {
 
   return (
     <section ref={section} id="rims" className="!scroll-mt-[-2.75rem] pt-16 md:pt-28">
-      <div className={`${wrap} mb-8 grid gap-4 md:mb-12 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-10`}>
+      <div data-fade="" className={`${wrap} mb-8 grid gap-4 md:mb-12 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-10`}>
         <h2 className={h2}>{t.rims.title}</h2>
         <p className="max-w-[32em] text-[17px] text-[#45506A] md:justify-self-end md:text-[19px]">{t.rims.text(rimCount)}</p>
       </div>
 
-      <div className="mx-auto flex max-w-[1480px] snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 [scrollbar-width:none] md:gap-5 md:overflow-visible md:px-10">
+      <div data-fade="" className="mx-auto flex max-w-[1480px] snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 [scrollbar-width:none] md:gap-5 md:overflow-visible md:px-10">
         {racks.map((rack) => {
           const here = rack === picked.rack
           const spot = here ? spots[rack][picked.n - 1] : null
@@ -613,16 +610,16 @@ function Tyres() {
   return (
     <section id="tyres" className="mt-16 !scroll-mt-[-1.75rem] overflow-hidden bg-[#2A66D9] text-white md:mt-28">
       <div className={`${wrap} grid py-16 md:py-24 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-16`}>
-        <div>
+        <div data-fade="">
           <h2 className={h2}>{t.tyres.title}</h2>
           <p className="mt-4 max-w-[31em] text-[17px] text-white/90 md:mt-5 md:text-[19px]">{t.tyres.text}</p>
         </div>
 
-        <div className="-mx-5 mt-6 min-w-0 self-center md:mx-0 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0">
+        <div data-fade="" className="-mx-5 mt-6 min-w-0 self-center md:mx-0 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0">
           <TyreDrawing size={size} brand={brand === 'Toyo' || brand === 'Dunlop' ? brand.toUpperCase() : 'WENG CHOON'} />
         </div>
 
-        <div className="min-w-0">
+        <div data-fade="" className="min-w-0">
           <div className="mt-5 grid grid-cols-3 divide-x divide-[#DCE3EF] rounded-[20px] bg-white text-[#0B1220] md:mt-9">
             {parts.map((p) => (
               <label key={p.key} className="relative block rounded-[20px] pt-3.5 focus-within:ring-4 focus-within:ring-white/60 md:pt-5">
@@ -694,7 +691,7 @@ function Reviews() {
   return (
     <section id="reviews" className="!scroll-mt-[-0.25rem] py-14 md:py-16">
       <div className={wrap}>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <div data-fade="" className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <h2 className={h2}>{t.reviews.title}</h2>
           <div className="flex gap-6 md:gap-10">
             {(
@@ -711,7 +708,7 @@ function Reviews() {
           </div>
         </div>
 
-        <div className="-mx-5 mt-7 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 [scrollbar-width:none] md:-mx-10 md:mt-10 md:scroll-px-10 md:gap-4 md:px-10 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
+        <div data-fade="" className="-mx-5 mt-7 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 [scrollbar-width:none] md:-mx-10 md:mt-10 md:scroll-px-10 md:gap-4 md:px-10 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
           {reviews.map((r, i) => (
             <figure key={r.name} className={`flex w-[78vw] max-w-[320px] shrink-0 snap-start flex-col rounded-[20px] p-5 md:p-6 lg:w-auto lg:max-w-none ${i === 0 ? 'bg-[#2A66D9] text-white' : 'bg-[#EDF2FA]'}`}>
               <Stars label={t.reviews.stars} />
@@ -753,10 +750,10 @@ function Branches() {
   return (
     <section id="branches" className="!scroll-mt-[-1.75rem] bg-[#EDF2FA] py-16 md:py-28">
       <div className={wrap}>
-        <h2 className={h2}>{t.branches.title}</h2>
+        <h2 data-fade="" className={h2}>{t.branches.title}</h2>
         <div className="mt-9 grid gap-5 md:mt-14 md:grid-cols-2">
           {shops.map((s, i) => (
-            <article key={s.id} className={`flex flex-col overflow-hidden rounded-[20px] bg-white md:rounded-[24px] ${i === 0 ? 'md:col-span-2 lg:grid lg:grid-cols-[1.1fr_1fr] xl:grid-cols-[1.55fr_1fr]' : ''}`}>
+            <article key={s.id} data-fade="" style={{ transitionDelay: i === 2 ? '100ms' : undefined }} className={`flex flex-col overflow-hidden rounded-[20px] bg-white md:rounded-[24px] ${i === 0 ? 'md:col-span-2 lg:grid lg:grid-cols-[1.1fr_1fr] xl:grid-cols-[1.55fr_1fr]' : ''}`}>
               <img
                 loading="lazy"
                 src={`${IMG}/${s.id}.webp`}
@@ -804,7 +801,7 @@ function Footer() {
   return (
     <footer id="contact" className="!scroll-mt-0 bg-[#071331] pb-28 pt-16 text-white md:pb-12 md:pt-24">
       <div className={wrap}>
-        <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
+        <div data-fade="" className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
           <div>
             <h2 className={h2}>{t.contact.title}</h2>
             <p className="mt-4 text-[18px] text-white/85 md:text-[20px]">{t.contact.text}</p>
@@ -866,10 +863,29 @@ function Footer() {
   )
 }
 
+// Blocks marked data-fade come in softly from below as they reach the screen, and
+// go again when the visitor scrolls back up past them. Without JavaScript they
+// are simply there.
+function useFades() {
+  useEffect(() => {
+    const watch = new IntersectionObserver(
+      (blocks) =>
+        blocks.forEach((b) => {
+          const below = !b.isIntersecting && b.boundingClientRect.top > 0
+          ;(b.target as HTMLElement).dataset.fade = below ? 'off' : 'on'
+        }),
+      { rootMargin: '0px 0px -10% 0px' },
+    )
+    document.querySelectorAll('[data-fade]').forEach((el) => watch.observe(el))
+    return () => watch.disconnect()
+  }, [])
+}
+
 export default function WengChoon() {
   const [lang, setLang] = useState<Lang>('en')
   const [menu, setMenu] = useState(false)
   const [atRims, setAtRims] = useState(false)
+  useFades()
   const t = text[lang]
 
   // ?lang=ms or ?lang=zh opens the page in that language. After that the
