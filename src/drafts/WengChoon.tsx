@@ -1,65 +1,248 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Helmet } from 'react-helmet-async'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from 'framer-motion'
 import SEO from '../components/SEO'
 import WhatsAppIcon from '../components/WhatsAppIcon'
 import { spots, type RackId } from './wengChoonRims'
+import { langs, reviews, shops, sizes, text, type Brand, type Lang, type Size } from './wengChoonText'
 
 // A draft for Weng Choon Auto, shown to them by link before they decide. It's
 // noindexed and nothing on our own site links to it.
 const PATH = '/draft/weng-choon-auto'
 const IMG = '/images/draft/weng-choon'
-const FONTS = 'https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&display=swap'
+const FONTS = 'https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&display=swap'
+const EMAIL = 'wengchoonauto@gmail.com'
+const FACEBOOK = 'https://www.facebook.com/wengchoonauto/'
 
-const wa = (text: string) => `https://wa.me/60127229185?text=${encodeURIComponent(text)}`
+const wa = (message: string) => `https://wa.me/60127229185?text=${encodeURIComponent(message)}`
+const maps = (place: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`
 
-// The page is built like their racks: orange beams, with things standing on them.
-const BEAM = 'relative z-10 h-3 bg-[#CE3F14] shadow-[inset_0_-3px_0_rgba(0,0,0,0.2)] md:h-[18px] md:shadow-[inset_0_-5px_0_rgba(0,0,0,0.2)]'
-const POST = 'border-[#CE3F14]'
-const wide = 'font-extrabold [font-stretch:118%] tracking-[-0.02em]'
-const h2 = `${wide} text-balance text-[clamp(32px,4.6vw,64px)] leading-[1.02]`
-const wrap = 'mx-auto max-w-[1480px] px-3 md:px-8'
-const button = 'inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-[6px] px-6 text-[17px] font-bold transition-colors md:text-[18px]'
+// The blue is the one on their signboard.
+const wrap = 'mx-auto w-full max-w-[1480px] px-5 md:px-10'
+// Chinese needs no tight spacing, and only breaks lines at punctuation.
+const zh = '[&:lang(zh)]:tracking-normal [&:lang(zh)]:[word-break:keep-all]'
+const h2 = `text-balance text-[clamp(34px,4.2vw,62px)] font-semibold leading-[1.05] tracking-[-0.035em] ${zh}`
+const button = 'inline-flex min-h-[54px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 text-[17px] font-semibold transition-colors'
+const blue = `${button} bg-[#1B4DB1] text-white hover:bg-[#143C8E]`
+const field = 'h-[56px] w-full min-w-0 rounded-xl border border-[#C9D3E6] bg-white px-3.5 pt-[18px] text-[16px] md:px-4 md:pt-0 text-[#0B1220] placeholder:text-[#5C6880] focus:border-[#1B4DB1] focus:outline-none focus:ring-1 focus:ring-[#1B4DB1] md:h-[54px] md:text-[17px]'
 
-const racks: { id: RackId; name: string; said: string; alt: string }[] = [
-  { id: 'a', name: 'Sport rim', said: 'sport rim', alt: 'Rak sport rim di kedai, empat tingkat' },
-  { id: 'b', name: 'BMW', said: 'BMW', alt: 'Rak rim BMW di kedai, empat tingkat' },
-  { id: 'c', name: 'Mercedes-Benz', said: 'Mercedes-Benz', alt: 'Rak rim Mercedes-Benz di kedai, empat tingkat' },
-]
-const rimCount = racks.reduce((n, r) => n + spots[r.id].length, 0)
+const fieldLabel = 'pointer-events-none absolute left-3.5 top-[7px] z-10 text-[13px] leading-none text-[#45506A] md:static md:mb-2 md:block md:text-[16px] md:font-medium md:leading-normal md:text-[#0B1220]'
 
-const shops = [
-  { name: 'Cheras', img: 'cheras', w: 1000, h: 587, lines: ['15, Jalan Perdana 4', 'Taman Segar Perdana, Batu 9', '43200 Cheras, Selangor'], map: 'Weng Choon Auto Service & Tyre, 15 Jalan Perdana 4, Taman Segar Perdana, 43200 Cheras' },
-  { name: 'Kajang', img: 'kajang', w: 1000, h: 587, lines: ['2-G, Jalan Reko Sentral 6', 'Reko Sentral', '43000 Kajang, Selangor'], map: 'Weng Choon Auto Services & Tyre Kajang, Jalan Reko Sentral 6, 43000 Kajang' },
-  { name: 'Gombak', img: 'gombak', w: 1000, h: 587, lines: ['2, Jalan SG 1/5', 'Taman Sri Gombak', '68100 Batu Caves, Selangor'], map: 'Weng Choon Sport Rim-Gombak, 2 Jalan SG 1/5, Taman Sri Gombak, 68100 Batu Caves' },
-]
+const LangContext = createContext<Lang>('en')
+const useText = () => text[useContext(LangContext)]
 
-// A rim from their rack, rolling along the beam until it stops as an O. It
-// turns exactly as far as a wheel that size would over the same distance.
-function RollingO({ rim, from, delay }: { rim: string; from: number; delay: number }) {
-  const still = useReducedMotion()
-  const size = 0.79
+const External = ({ href, className, children, label }: { href: string; className?: string; children: ReactNode; label?: string }) => (
+  <a href={href} target="_blank" rel="noreferrer" className={className} aria-label={label}>
+    {children}
+  </a>
+)
+
+// The company name the way it's painted on their signboards: heavy and slanted.
+const Name = ({ className = '' }: { className?: string }) => (
+  <span className={`block whitespace-nowrap font-extrabold uppercase italic tracking-[-0.01em] [font-stretch:88%] ${className}`}>Weng Choon</span>
+)
+
+function LanguageSwitch({ lang, onChange, className = '' }: { lang: Lang; onChange: (l: Lang) => void; className?: string }) {
+  const t = text[lang]
   return (
-    <motion.img
-      src={`${IMG}/rim/${rim}.webp`}
-      alt=""
-      width={360}
-      height={360}
-      className="relative z-20 mx-[0.012em] mb-[-0.01em] block shrink-0"
-      style={{ width: `${size}em`, height: `${size}em` }}
-      initial={still ? false : { x: `${from}em`, rotate: (from / (Math.PI * size)) * 360 }}
-      animate={{ x: '0em', rotate: 0 }}
-      transition={{ duration: 1.6, delay, ease: [0.16, 0.7, 0.25, 1] }}
-    />
+    <div role="group" aria-label={t.nav.language} className={`flex items-center ${className}`}>
+      {langs.map((l) => (
+        <button
+          key={l.id}
+          type="button"
+          lang={l.id}
+          aria-label={l.name}
+          aria-pressed={lang === l.id}
+          onClick={() => onChange(l.id)}
+          className={`min-h-11 min-w-9 whitespace-nowrap px-1.5 font-semibold max-[350px]:min-w-7 max-[350px]:px-1 transition-opacity md:px-2 ${lang === l.id ? 'opacity-100' : 'opacity-60 hover:opacity-100'}`}
+        >
+          <span className={`border-b-2 pb-0.5 ${lang === l.id ? 'border-current' : 'border-transparent'}`}>{l.label}</span>
+        </button>
+      ))}
+    </div>
   )
 }
 
-const Letters = ({ children }: { children: ReactNode }) => <span className="block leading-[0.75]">{children}</span>
+const navLinks = ['rims', 'tyres', 'reviews', 'branches'] as const
 
-function Racks() {
+function Header({ lang, onLang, menu, setMenu }: { lang: Lang; onLang: (l: Lang) => void; menu: boolean; setMenu: (open: boolean) => void }) {
+  const t = text[lang]
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const check = () => setScrolled(window.scrollY > 60)
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    return () => window.removeEventListener('scroll', check)
+  }, [])
+
+  useEffect(() => {
+    if (!menu) return
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setMenu(false)
+    const wide = window.matchMedia('(min-width: 1024px)')
+    const close = () => wide.matches && setMenu(false)
+    document.documentElement.style.overflow = 'hidden'
+    window.addEventListener('keydown', key)
+    wide.addEventListener('change', close)
+    return () => {
+      document.documentElement.style.overflow = ''
+      window.removeEventListener('keydown', key)
+      wide.removeEventListener('change', close)
+    }
+  }, [menu, setMenu])
+
+  const solid = scrolled && !menu
+  return (
+    <>
+      <header className={`sticky top-0 z-50 -mb-[68px] transition-colors duration-300 md:-mb-[88px] ${solid ? 'bg-white text-[#0B1220] shadow-[0_1px_0_#DCE3EF]' : 'text-white'}`}>
+        <div className={`${wrap} flex h-[68px] items-center justify-between gap-3 md:h-[88px] md:gap-6`}>
+          <a href="#top" onClick={() => setMenu(false)} className="block shrink-0 leading-none">
+            <Name className={`text-[23px] leading-none md:text-[30px] ${solid ? 'text-[#1B4DB1]' : ''}`} />
+            <span className="mt-1 block whitespace-nowrap text-[10.5px] font-medium leading-none tracking-[-0.005em] md:mt-1.5 md:text-[13.5px]">Auto Services & Tyre Sdn. Bhd.</span>
+          </a>
+
+          <nav aria-label="Menu" className="hidden items-center gap-8 text-[17px] font-medium lg:flex xl:gap-11">
+            {navLinks.map((id) => (
+              <a key={id} href={`#${id}`} className="group relative py-3">
+                {t.nav[id]}
+                <span className="absolute inset-x-0 bottom-2 h-0.5 origin-left scale-x-0 bg-current transition-transform duration-300 group-hover:scale-x-100" />
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-1 md:gap-5">
+            <LanguageSwitch lang={lang} onChange={onLang} className="text-[14px] md:text-[16px]" />
+            <a href="#contact" className={`hidden min-h-12 items-center rounded-full px-6 text-[17px] font-semibold transition-colors md:inline-flex ${solid ? 'bg-[#1B4DB1] text-white hover:bg-[#143C8E]' : 'bg-white text-[#0B2A6B] hover:bg-[#DDE7FB]'}`}>
+              {t.nav.contact}
+            </a>
+            <button type="button" aria-expanded={menu} aria-label={menu ? t.nav.close : t.nav.open} onClick={() => setMenu(!menu)} className="-mr-2 grid h-11 w-11 place-items-center lg:hidden">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d={menu ? 'M5 5l14 14M19 5L5 19' : 'M3 8h18M3 16h18'} />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {menu && (
+        <div className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-[#1B4DB1] px-5 pb-8 pt-[120px] text-white md:px-10 lg:hidden">
+          <nav aria-label="Menu" className="flex flex-col">
+            {navLinks.map((id) => (
+              <a key={id} href={`#${id}`} onClick={() => setMenu(false)} className={`border-b border-white/25 py-4 text-[34px] font-semibold leading-tight tracking-[-0.03em] ${zh}`}>
+                {t.nav[id]}
+              </a>
+            ))}
+          </nav>
+          <a href="#contact" onClick={() => setMenu(false)} className={`${button} mt-8 bg-white text-[#0B2A6B]`}>
+            {t.nav.contact}
+          </a>
+          <a href="tel:+60127229185" className="mt-6 text-center text-[19px] font-medium">
+            012-722 9185
+          </a>
+        </div>
+      )}
+    </>
+  )
+}
+
+// A picture for wide screens and another for phones held upright.
+const Scene = ({ name, className = '' }: { name: string; className?: string }) => (
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcSet={`${IMG}/hero-tall-${name}.webp`} />
+    <img src={`${IMG}/hero-wide-${name}.webp`} alt="" className={`absolute inset-0 h-full w-full wc-scene ${className}`} />
+  </picture>
+)
+
+// The two small movements, then the hero layout. Screens taller than 4:5 get the tall scene, with the words above the wheel.
+// Wider ones get the wheel on the right and the words on the left half.
+const CSS = `
+@keyframes wc-in{from{opacity:0;transform:translateY(28px)}}
+@keyframes wc-turn{from{opacity:0;transform:rotate(-120deg) scale(.8)}}
+.wc-hero{min-height:max(calc(100svh - 37px),640px)}
+.wc-hero h1{font-size:clamp(40px,5.1vw,88px)}
+.wc-words>div{max-width:50%}
+.wc-scene{object-fit:cover;object-position:75% 70%}
+@media (max-aspect-ratio:3/2){.wc-scene{object-position:58% 70%}}
+@media (max-aspect-ratio:4/5){
+.wc-hero{min-height:max(calc(100svh - 37px),800px)}
+.wc-hero h1{font-size:clamp(30px,9.6vw,64px)}
+.wc-words{justify-content:flex-start;padding-top:clamp(100px,14vw,160px)}
+.wc-words>div{max-width:none}
+.wc-scene{object-position:70% 100%}
+}
+@media (max-aspect-ratio:4/5) and (min-width:700px){.wc-hero h1{font-size:58px}.wc-scene{height:calc(100% + 80px)}}`
+
+// The wheel rolls in once and stays. If the video can't play, or the visitor
+// asked for less motion, they get the last picture straight away.
+function Hero() {
+  const t = useText()
+  const [film, setFilm] = useState('')
+  const [done, setDone] = useState(false)
+  const started = useRef(false)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.scrollY > window.innerHeight) {
+      setDone(true)
+      return
+    }
+    setFilm(window.matchMedia('(max-aspect-ratio: 4/5)').matches ? 'tall' : 'wide')
+    const late = window.setTimeout(() => !started.current && setDone(true), 3500)
+    return () => window.clearTimeout(late)
+  }, [])
+
+  return (
+    <section id="top" className="wc-hero relative flex overflow-hidden bg-[#0D3089] text-white">
+      <Scene name="start" />
+      {film && (
+        <video
+          key={film}
+          src={`${IMG}/hero-${film}.mp4`}
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          onPlaying={() => (started.current = true)}
+          onEnded={() => setDone(true)}
+          onError={() => setDone(true)}
+          className="absolute inset-0 h-full w-full wc-scene"
+        />
+      )}
+      <Scene name="end" className={`transition-opacity duration-300 ${done ? 'opacity-100' : 'opacity-0'}`} />
+
+      <div className={`${wrap} wc-words relative flex flex-col justify-center pb-16 pt-[120px]`}>
+        <div className="motion-safe:animate-[wc-in_0.9s_0.8s_cubic-bezier(0.16,1,0.3,1)_both]">
+          <h1 className={`text-balance font-semibold leading-[1.02] tracking-[-0.04em] [&:lang(zh)]:leading-[1.15] ${zh}`}>{t.hero.title}</h1>
+          <p className="mt-4 max-w-[30em] text-[17px] leading-[1.45] text-white/90 md:mt-7 md:text-[20px]">{t.hero.text}</p>
+          <div className="mt-6 flex flex-wrap gap-2.5 md:mt-10 md:gap-3">
+            <a href="#rims" className={`${button} bg-white text-[#0B2A6B] hover:bg-[#DDE7FB] max-md:!px-[18px] max-md:!text-[16px] md:!px-8`}>
+              {t.hero.rims}
+            </a>
+            <a href="#tyres" className={`${button} border border-white/60 hover:border-white hover:bg-white/10 max-md:!px-[18px] max-md:!text-[16px] md:!px-8`}>
+              {t.hero.tyres}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const Chevron = ({ className = '' }: { className?: string }) => (
+  <svg aria-hidden="true" viewBox="0 0 12 8" className={`pointer-events-none absolute top-1/2 h-2 w-3 -translate-y-1/2 ${className}`}>
+    <path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+const racks: RackId[] = ['a', 'b', 'c']
+const rimCount = racks.reduce((n, r) => n + spots[r].length, 0)
+
+function Rims({ onScreen }: { onScreen: (here: boolean) => void }) {
+  const t = useText()
   const [picked, setPicked] = useState<{ rack: RackId; n: number }>({ rack: 'a', n: 4 })
   const [car, setCar] = useState('')
-  const still = useReducedMotion()
+  const [brand, setBrand] = useState<Brand>('')
+  const section = useRef<HTMLElement>(null)
 
   // The WhatsApp message carries a link back to the same rim, so the shop
   // sees which one the customer means.
@@ -70,326 +253,590 @@ function Racks() {
     document.getElementById(`rack-${rack}`)?.scrollIntoView({ block: 'start', inline: 'center' })
   }, [])
 
+  useEffect(() => {
+    if (!section.current) return
+    const watch = new IntersectionObserver(([e]) => onScreen(e.isIntersecting), { rootMargin: '0px 0px -25% 0px' })
+    watch.observe(section.current)
+    return () => watch.disconnect()
+  }, [onScreen])
+
   const id = `${picked.rack}${picked.n}`
-  const rackName = racks.find((r) => r.id === picked.rack)!.said
-  const message = `Hai Weng Choon, saya nak tanya rim ${picked.n} di rak ${rackName}.${car.trim() ? ` Kereta saya ${car.trim()}.` : ''} Ada saiz apa, dan berapa harganya?\n\nhttps://upwrdstudio.com${PATH}?rim=${id}`
+  const link = `https://upwrdstudio.com${PATH}?rim=${id}`
+  const ask = wa(`${t.rims.message(picked.n, t.rims.racks[picked.rack], car.trim(), brand)}\n\n${link}`)
 
   return (
-    <section id="rim" className="!scroll-mt-[-2rem] pt-16 md:pt-28">
-      <div className={`${wrap} mb-8 grid gap-4 md:mb-12 md:grid-cols-[1.3fr_1fr] md:items-end`}>
-        <h2 className={h2}>Tekan rim yang anda suka</h2>
-        <p className="max-w-[30em] text-[17px] text-black/70 md:justify-self-end md:text-[19px]">Ini rak sebenar di kedai kami. Ada {rimCount} rim yang boleh ditekan di sini, dan banyak lagi di kedai.</p>
+    <section ref={section} id="rims" className="!scroll-mt-[-3.5rem] pt-16 md:pt-28">
+      <div className={`${wrap} mb-8 grid gap-4 md:mb-12 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-10`}>
+        <h2 className={h2}>{t.rims.title}</h2>
+        <p className="max-w-[32em] text-[17px] text-[#45506A] md:justify-self-end md:text-[19px]">{t.rims.text(rimCount)}</p>
       </div>
 
-      <div className="mx-auto max-w-[1480px] md:px-8">
-        <div className={BEAM} />
-        <div className={`flex snap-x snap-mandatory scroll-px-3 overflow-x-auto [scrollbar-width:none] md:overflow-visible md:border-r-[16px] ${POST}`}>
-          {racks.map((rack) => {
-            const here = rack.id === picked.rack
-            const spot = here ? spots[rack.id][picked.n - 1] : null
-            return (
-              <div key={rack.id} id={`rack-${rack.id}`} className={`w-[88vw] max-w-[480px] shrink-0 snap-start border-l-[12px] last:w-[calc(88vw+12px)] last:max-w-[492px] last:border-r-[12px] md:w-auto md:last:w-auto md:last:max-w-none md:max-w-none md:flex-1 md:border-l-[16px] md:last:border-r-0 ${POST}`}>
-                <div className="relative">
-                  <img src={`${IMG}/rack-${rack.id}.webp`} alt={rack.alt} width={960} height={1200} className="block aspect-[4/5] w-full object-cover" />
-                  <svg aria-hidden="true" viewBox="0 0 100 125" className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-300 ${here ? 'opacity-100' : 'opacity-0'}`}>
-                    <mask id={`dim-${rack.id}`}>
-                      <rect width="100" height="125" fill="#fff" />
-                      {spot && <ellipse cx={spot[0]} cy={spot[1]} rx={spot[2] + 0.6} ry={spot[3] + 0.6} transform={`rotate(${spot[4]} ${spot[0]} ${spot[1]})`} fill="#000" />}
-                    </mask>
-                    <rect width="100" height="125" fill="#000" opacity="0.52" mask={`url(#dim-${rack.id})`} />
-                    {spot && <ellipse cx={spot[0]} cy={spot[1]} rx={spot[2] + 0.9} ry={spot[3] + 0.9} transform={`rotate(${spot[4]} ${spot[0]} ${spot[1]})`} fill="none" stroke="#fff" strokeWidth="1" />}
-                  </svg>
-                  {spots[rack.id].map(([x, y, rx, ry, tilt], i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      aria-label={`Rim ${i + 1}, rak ${rack.said}`}
-                      aria-pressed={here && picked.n === i + 1}
-                      onClick={() => setPicked({ rack: rack.id, n: i + 1 })}
-                      className="absolute rounded-[50%] outline-offset-2 transition-shadow focus-visible:outline focus-visible:outline-4 focus-visible:outline-white md:hover:shadow-[0_0_0_3px_rgba(255,255,255,0.9)]"
-                      style={{ left: `${x - rx}%`, top: `${((y - ry) / 125) * 100}%`, width: `${rx * 2}%`, height: `${((ry * 2) / 125) * 100}%`, rotate: `${tilt}deg` }}
-                    />
-                  ))}
-                  {/* A paper sign hung on the beam, like the ones in the shop. */}
-                  <p className="pointer-events-none absolute bottom-3 left-3 bg-white px-3 py-1.5 text-[15px] font-bold shadow-[0_2px_6px_rgba(0,0,0,0.35)] md:text-[17px]">{rack.name}</p>
-                </div>
+      <div className="mx-auto flex max-w-[1480px] snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 [scrollbar-width:none] md:gap-5 md:overflow-visible md:px-10">
+        {racks.map((rack) => {
+          const here = rack === picked.rack
+          const spot = here ? spots[rack][picked.n - 1] : null
+          return (
+            <div key={rack} id={`rack-${rack}`} className="w-[84vw] max-w-[440px] shrink-0 snap-start md:w-auto md:max-w-none md:flex-1">
+              <p className="mb-3 flex items-baseline justify-between gap-3 md:mb-4">
+                <span className={`text-[20px] font-semibold tracking-[-0.02em] lg:text-[24px] ${zh}`}>{t.rims.racks[rack]}</span>
+                <span className="whitespace-nowrap text-[15px] text-[#45506A] md:max-lg:hidden lg:text-[16px]">{t.rims.count(spots[rack].length)}</span>
+              </p>
+              <div className="relative overflow-hidden rounded-[20px] md:rounded-[24px]">
+                <img src={`${IMG}/rack-${rack}.webp`} alt="" width={1120} height={1400} className="block aspect-[4/5] w-full object-cover" />
+                <svg aria-hidden="true" viewBox="0 0 100 125" className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-300 ${here ? 'opacity-100' : 'opacity-0'}`}>
+                  <mask id={`dim-${rack}`}>
+                    <rect width="100" height="125" fill="#fff" />
+                    {spot && <ellipse cx={spot[0]} cy={spot[1]} rx={spot[2] + 0.6} ry={spot[3] + 0.6} transform={`rotate(${spot[4]} ${spot[0]} ${spot[1]})`} fill="#000" />}
+                  </mask>
+                  <rect width="100" height="125" fill="#071331" opacity="0.55" mask={`url(#dim-${rack})`} />
+                  {spot && <ellipse cx={spot[0]} cy={spot[1]} rx={spot[2] + 0.8} ry={spot[3] + 0.8} transform={`rotate(${spot[4]} ${spot[0]} ${spot[1]})`} fill="none" stroke="#fff" strokeWidth="0.8" />}
+                </svg>
+                {spots[rack].map(([x, y, rx, ry, tilt], i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-label={`${t.rims.rim(i + 1)}, ${t.rims.racks[rack]}`}
+                    aria-pressed={here && picked.n === i + 1}
+                    onClick={() => setPicked({ rack, n: i + 1 })}
+                    className="absolute rounded-[50%] transition-shadow focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-0 focus-visible:outline-white md:hover:shadow-[0_0_0_3px_rgba(255,255,255,0.9)]"
+                    style={{ left: `${x - rx}%`, top: `${((y - ry) / 125) * 100}%`, width: `${rx * 2}%`, height: `${((ry * 2) / 125) * 100}%`, rotate: `${tilt}deg` }}
+                  />
+                ))}
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_rgba(7,19,49,0.12)]" />
               </div>
-            )
-          })}
-        </div>
-        <div className={BEAM} />
+            </div>
+          )
+        })}
       </div>
 
       {/* The rim they picked. On a phone it stays at the bottom while the racks are on screen. */}
-      <div className="sticky bottom-0 z-30 bg-[#E4E5E3] lg:static">
-        <div className={`${wrap} !px-3 md:!px-8`}>
-          <div className={`md:border-x-[16px] ${POST}`}>
-            <div className="flex items-end gap-4 overflow-hidden pt-3 md:px-5 lg:gap-8 lg:px-8 lg:pt-8">
-              <motion.img
-                key={id}
-                src={`${IMG}/rim/${id}.webp`}
-                alt={`Rim ${picked.n} dari rak ${rackName}`}
-                width={360}
-                height={360}
-                className="block h-[84px] w-[84px] shrink-0 lg:h-[176px] lg:w-[176px]"
-                initial={still ? false : { x: '-160%', rotate: -183 * 2 }}
-                animate={{ x: '0%', rotate: 0 }}
-                transition={{ duration: 0.8, ease: [0.16, 0.8, 0.3, 1] }}
-              />
-              <div className="flex min-w-0 flex-1 flex-col gap-2 pb-2.5 lg:flex-row lg:items-end lg:gap-5 lg:pb-7">
-                <p aria-live="polite" className="lg:mr-auto lg:pb-1">
-                  <span className={`${wide} text-[22px] leading-none lg:block lg:text-[44px]`}>Rim {picked.n}</span>
-                  <span className="ml-2 text-[15px] text-black/70 lg:ml-0 lg:mt-2 lg:block lg:text-[19px]">Rak {rackName}</span>
-                </p>
-                <label className="flex items-center gap-2 lg:block">
-                  <span className="shrink-0 text-[15px] font-medium lg:mb-1.5 lg:block lg:text-[16px]">Kereta anda</span>
-                  <input
-                    value={car}
-                    onChange={(e) => setCar(e.target.value)}
-                    maxLength={40}
-                    placeholder="Contoh: Myvi"
-                    className="h-10 w-full min-w-0 rounded-[6px] border border-black/45 bg-white px-3 text-[16px] placeholder:text-black/55 focus:border-black focus:outline-none focus:ring-1 focus:ring-black lg:h-[54px] lg:w-[240px]"
-                  />
-                </label>
-                <a href={wa(message)} target="_blank" rel="noreferrer" className={`${button} hidden bg-[#121212] text-white hover:bg-black/75 lg:inline-flex`}>
-                  <WhatsAppIcon className="h-5 w-5" />
-                  Tanya harga rim ini
-                </a>
-              </div>
-            </div>
+      <div className="sticky bottom-0 z-30 mt-4 md:static md:mx-auto md:mt-5 md:max-w-[1480px] md:px-10">
+        <div className="grid grid-cols-[64px_1fr] items-center gap-x-4 gap-y-3 bg-white px-5 py-4 shadow-[0_-10px_30px_rgba(7,19,49,0.14)] md:grid-cols-[auto_1fr] md:gap-x-10 md:gap-y-6 md:rounded-[24px] md:bg-[#EDF2FA] md:p-8 md:shadow-none lg:p-10">
+          <img key={id} src={`${IMG}/rim/${id}.webp`} alt="" width={480} height={480} className="block h-16 w-16 motion-safe:animate-[wc-turn_0.7s_cubic-bezier(0.16,1,0.3,1)] md:row-span-2 md:h-[200px] md:w-[200px] lg:h-[220px] lg:w-[220px]" />
+          <p aria-live="polite" className="md:self-end">
+            <span className={`block text-[24px] font-semibold leading-tight tracking-[-0.03em] md:text-[44px] md:leading-none ${zh}`}>{t.rims.rim(picked.n)}</span>
+            <span className="block text-[15px] text-[#45506A] md:mt-2.5 md:text-[19px]">{t.rims.racks[picked.rack]}</span>
+          </p>
+          <div className="col-span-2 grid grid-cols-2 gap-2.5 md:col-span-1 md:gap-4 md:self-start lg:grid-cols-[1fr_1fr_auto] lg:items-end">
+            <label className="relative block">
+              <span className={fieldLabel}>{t.rims.car}</span>
+              <input value={car} onChange={(e) => setCar(e.target.value)} maxLength={40} placeholder={t.rims.carHint} className={field} />
+            </label>
+            <label className="relative block">
+              <span className={fieldLabel}>{t.rims.brand}</span>
+              <span className="relative block">
+                <select value={brand} onChange={(e) => setBrand(e.target.value as Brand)} className={`${field} cursor-pointer appearance-none truncate !pr-9`}>
+                  {(Object.keys(t.brands) as Brand[]).map((b) => (
+                    <option key={b} value={b}>
+                      {t.brands[b]}
+                    </option>
+                  ))}
+                </select>
+                <Chevron className="right-4" />
+              </span>
+            </label>
+            <External href={ask} className={`${blue} col-span-2 !min-h-[50px] md:!min-h-[54px] lg:col-span-1`}>
+              <WhatsAppIcon className="h-5 w-5" />
+              {t.rims.ask}
+            </External>
           </div>
-        </div>
-        <div className="mx-auto max-w-[1480px] md:px-8">
-          <div className={BEAM} />
-        </div>
-        <div className="px-3 py-2.5 md:px-8 lg:hidden">
-          <a href={wa(message)} target="_blank" rel="noreferrer" className={`${button} !min-h-[50px] w-full bg-[#121212] text-white`}>
-            <WhatsAppIcon className="h-5 w-5" />
-            Tanya harga rim ini
-          </a>
         </div>
       </div>
     </section>
   )
 }
 
-const range = (from: number, to: number, step: number) => Array.from({ length: (to - from) / step + 1 }, (_, i) => from + i * step)
-const sizes = { lebar: range(145, 315, 10), profil: range(25, 80, 5), rim: range(12, 22, 1) }
+// Moves a number to its new value over half a second.
+function useSlide(target: number) {
+  const still = useReducedMotion()
+  const [value, setValue] = useState(target)
+  const now = useRef(target)
+  useEffect(() => {
+    if (now.current === target) return
+    const from = now.current
+    const start = performance.now()
+    let frame = 0
+    const step = (time: number) => {
+      const k = still ? 1 : Math.min(1, Math.max(0, time - start) / 500)
+      now.current = from + (target - from) * (1 - (1 - k) ** 3)
+      setValue(now.current)
+      if (k < 1) frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [target, still])
+  return value
+}
 
-function SizeSelect({ label, value, options, onChange, before = '' }: { label: string; value: number; options: number[]; onChange: (n: number) => void; before?: string }) {
+const sidewall = (s: Size) => Math.round((s.width * s.profile) / 100)
+
+// The chosen tyre drawn from its real measurements in millimetres, from the
+// side and from the front, both standing on the same ground.
+function TyreDrawing({ size, brand }: { size: Size; brand: string }) {
+  const t = useText()
+  const id = useId()
+  const width = useSlide(size.width)
+  const wall = useSlide((size.width * size.profile) / 100)
+  const rimR = useSlide((size.rim * 25.4) / 2)
+  const R = rimR + wall
+  const D = R * 2
+
+  // The view zooms out less than the tyre grows, so a bigger tyre looks bigger.
+  const content = D + width + 290
+  const box = content + 0.35 * Math.max(0, 1420 - content)
+  const boxH = box * 0.77
+  const u = box / 100
+  const ground = boxH - 13 * u
+  const cx = (box - content) / 2 + 60 + R
+  const cy = ground - R
+  const gap = cx + R + 85
+  const tx = cx + R + 170 + width / 2
+  const line = { stroke: '#fff', strokeWidth: 0.22 * u, fill: 'none' }
+  const label = { fontSize: `calc(${u}px * var(--label))` }
+  const tick = 1.1 * u
+  const wallText = rimR + wall * 0.5
+  const letters = Math.min(wall * 0.44, 46)
+  const name = `${size.width}/${size.profile} R${size.rim}`
+
+  // Tread cuts sit evenly around the tyre, so they bunch up at the top and bottom.
+  const cuts = Array.from({ length: 27 }, (_, i) => ((i - 13) / 13.6) * (Math.PI / 2))
+  const treadW = width * 0.94
+
   return (
-    <label className="block">
-      <span className="mb-1.5 block text-[15px] font-medium md:text-[16px]">{label}</span>
-      <span className="relative block">
-        <select
-          value={value}
-          onChange={(e) => onChange(Number(e.target.value))}
-          className={`${wide} h-[68px] w-full cursor-pointer appearance-none rounded-[6px] bg-white pl-3 pr-7 text-[26px] text-[#121212] focus:outline-none focus-visible:ring-4 focus-visible:ring-black md:h-[88px] md:pl-5 md:pr-10 md:text-[38px]`}
-        >
-          {options.map((o) => (
-            <option key={o} value={o} className="text-[18px]">
-              {before}
-              {o}
-            </option>
-          ))}
-        </select>
-        <svg aria-hidden="true" viewBox="0 0 12 8" className="pointer-events-none absolute right-2.5 top-1/2 h-2 w-3 -translate-y-1/2 md:right-4">
-          <path d="M1 1.5l5 5 5-5" fill="none" stroke="#121212" strokeWidth="2" />
-        </svg>
-      </span>
-    </label>
+    <svg viewBox={`0 0 ${box} ${boxH}`} role="img" aria-label={t.tyres.drawing(name)} className="block h-auto w-full [--label:4] md:[--label:2.9] lg:[--label:3.2] xl:[--label:2.6]">
+      <defs>
+        <radialGradient id={`${id}wall`} gradientUnits="userSpaceOnUse" cx={cx} cy={cy} r={R}>
+          <stop offset={rimR / R} stopColor="#0b0c0f" />
+          <stop offset={(rimR + wall * 0.45) / R} stopColor="#26282e" />
+          <stop offset={(rimR + wall * 0.88) / R} stopColor="#17181c" />
+          <stop offset="1" stopColor="#0b0c0f" />
+        </radialGradient>
+        <linearGradient id={`${id}tread`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#08090b" />
+          <stop offset="0.3" stopColor="#26282d" />
+          <stop offset="0.6" stopColor="#1c1e22" />
+          <stop offset="1" stopColor="#060709" />
+        </linearGradient>
+        <clipPath id={`${id}front`}>
+          <rect x={tx - width / 2} y={ground - D} width={width} height={D} rx={Math.min(36, wall * 0.5)} />
+        </clipPath>
+        <path id={`${id}top`} d={`M ${cx - wallText + letters * 0.35} ${cy} A ${wallText - letters * 0.35} ${wallText - letters * 0.35} 0 0 1 ${cx + wallText - letters * 0.35} ${cy}`} />
+        <path id={`${id}bottom`} d={`M ${cx - wallText - letters * 0.35} ${cy} A ${wallText + letters * 0.35} ${wallText + letters * 0.35} 0 0 0 ${cx + wallText + letters * 0.35} ${cy}`} />
+      </defs>
+
+      <line x1="0" x2={box} y1={ground} y2={ground} {...line} opacity="0.45" />
+
+      <circle cx={cx} cy={cy} r={R} fill={`url(#${id}wall)`} />
+      <circle cx={cx} cy={cy} r={R - 5} fill="none" stroke="#000" strokeWidth="10" strokeDasharray="7 11" opacity="0.7" />
+      <circle cx={cx} cy={cy} r={rimR + wall * 0.88} fill="none" stroke="#000" strokeWidth="1.5" opacity="0.8" />
+      <circle cx={cx} cy={cy} r={rimR} fill="#08090b" opacity="0.55" />
+      <image href={`${IMG}/wheel-rim.webp`} x={cx - rimR * 1.03} y={cy - rimR * 1.03} width={rimR * 2.06} height={rimR * 2.06} />
+      <g fill="#fff" textAnchor="middle" fontWeight="800" style={{ fontStretch: '110%', fontSize: `${letters}px`, letterSpacing: '0.06em' }}>
+        <text fontStyle="italic">
+          <textPath href={`#${id}top`} startOffset="50%">
+            {brand}
+          </textPath>
+        </text>
+        <text>
+          <textPath href={`#${id}bottom`} startOffset="50%">
+            {name}
+          </textPath>
+        </text>
+      </g>
+
+      <rect x={tx - width / 2} y={ground - D} width={width} height={D} rx={Math.min(36, wall * 0.5)} fill={`url(#${id}tread)`} />
+      <g clipPath={`url(#${id}front)`}>
+        {cuts.map((a) => {
+          const y = cy - R * Math.sin(a)
+          const w = treadW / 2
+          const h = Math.cos(a)
+          return (
+            <path
+              key={a}
+              d={`M ${tx - w} ${y - 9 * h} L ${tx - w * 0.52} ${y + 5 * h} M ${tx + w} ${y + 9 * h} L ${tx + w * 0.52} ${y - 5 * h} M ${tx - w * 0.36} ${y + 6 * h} L ${tx - w * 0.06} ${y - 6 * h} M ${tx + w * 0.36} ${y - 6 * h} L ${tx + w * 0.06} ${y + 6 * h}`}
+              stroke="#000"
+              strokeWidth={1.5 + 4 * h}
+            />
+          )
+        })}
+        {[-0.44, 0, 0.44].map((k) => (
+          <line key={k} x1={tx + k * treadW * 0.5} x2={tx + k * treadW * 0.5} y1={ground - D + 5} y2={ground - 5} stroke="#000" strokeWidth={width * 0.045} />
+        ))}
+      </g>
+
+      {/* Measurements, one for each number in the size. */}
+      <g {...line}>
+        <path d={`M ${cx} ${cy - R} H ${gap + tick} M ${cx} ${cy - rimR} H ${gap + tick}`} opacity="0.5" strokeDasharray={`${0.6 * u} ${0.6 * u}`} />
+        <path d={`M ${gap} ${cy - R} V ${cy - rimR} M ${gap - tick} ${cy - R} h ${tick * 2} M ${gap - tick} ${cy - rimR} h ${tick * 2}`} />
+        <path d={`M ${cx - rimR} ${cy} V ${ground + 3.6 * u} M ${cx + rimR} ${cy} V ${ground + 3.6 * u}`} opacity="0.5" strokeDasharray={`${0.6 * u} ${0.6 * u}`} />
+        <path d={`M ${cx - rimR} ${ground + 3.6 * u} H ${cx + rimR} M ${cx - rimR} ${ground + 3.6 * u - tick} v ${tick * 2} M ${cx + rimR} ${ground + 3.6 * u - tick} v ${tick * 2}`} />
+        <path d={`M ${tx - width / 2} ${ground + 3.6 * u} H ${tx + width / 2} M ${tx - width / 2} ${ground + 3.6 * u - tick} v ${tick * 2} M ${tx + width / 2} ${ground + 3.6 * u - tick} v ${tick * 2}`} />
+      </g>
+      <g fill="#fff" textAnchor="middle" fontWeight="600">
+        <text x={gap} y={cy - R - 2 * u} style={label}>
+          {t.tyres.sidewall} {sidewall(size)} mm
+        </text>
+        <text x={cx} y={ground + 9.6 * u} style={label}>
+          {t.tyres.rim} {size.rim} {t.tyres.inch}
+        </text>
+        <text x={tx} y={ground + 9.6 * u} style={label}>
+          {t.tyres.width} {size.width} mm
+        </text>
+      </g>
+    </svg>
   )
 }
 
+const nearest = (list: number[], n: number) => list.reduce((a, b) => (Math.abs(b - n) < Math.abs(a - n) ? b : a))
+const unique = (list: number[]) => [...new Set(list)].sort((a, b) => a - b)
+
 function Tyres() {
-  const [size, setSize] = useState({ lebar: 185, profil: 55, rim: 15 })
+  const t = useText()
+  const [size, setSize] = useState<Size>({ width: 185, profile: 55, rim: 15 })
+  const [brand, setBrand] = useState<Exclude<Brand, ''>>('any')
   const [qty, setQty] = useState(4)
-  const [turns, setTurns] = useState(0)
-  const still = useReducedMotion()
-  const label = `${size.lebar}/${size.profil} R${size.rim}`
-  const set = (part: Partial<typeof size>) => {
-    setSize((s) => ({ ...s, ...part }))
-    setTurns((t) => t + 1)
-  }
+
+  // Width decides which profiles exist, and both decide which rims exist.
+  const profilesFor = (width: number) => unique(sizes.filter((s) => s.width === width).map((s) => s.profile))
+  const rimsFor = (width: number, profile: number) => unique(sizes.filter((s) => s.width === width && s.profile === profile).map((s) => s.rim))
+  const pick = (part: Partial<Size>) =>
+    setSize((old) => {
+      const width = part.width ?? old.width
+      const profile = part.profile ?? nearest(profilesFor(width), old.profile)
+      const rim = part.rim ?? nearest(rimsFor(width, profile), old.rim)
+      return { width, profile, rim }
+    })
+
+  const name = `${size.width}/${size.profile} R${size.rim}`
+  const parts: { key: keyof Size; label: string; before: string; options: number[] }[] = [
+    { key: 'width', label: t.tyres.width, before: '', options: unique(sizes.map((s) => s.width)) },
+    { key: 'profile', label: t.tyres.profile, before: '/', options: profilesFor(size.width) },
+    { key: 'rim', label: t.tyres.rim, before: 'R', options: rimsFor(size.width, size.profile) },
+  ]
+  const chip = (on: boolean) => `min-h-12 rounded-full border px-5 text-[17px] font-semibold transition-colors ${on ? 'border-white bg-white text-[#0B2A6B]' : 'border-white/55 hover:border-white hover:bg-white/10'}`
 
   return (
-    <section id="tayar" className="!scroll-mt-[-2rem] overflow-hidden bg-[#CE3F14] text-white">
-      <div className={`${wrap} grid items-center gap-9 !px-5 pb-16 pt-12 md:gap-16 md:!px-8 md:py-28 lg:grid-cols-[1fr_1.05fr]`}>
-        <motion.svg
-          viewBox="-200 -200 400 400"
-          role="img"
-          aria-label={`Tayar dengan saiz ${label} di tepinya`}
-          className="w-[88%] max-w-[560px] justify-self-center lg:w-full lg:max-w-[600px]"
-          animate={{ rotate: still ? 0 : turns * 360 }}
-          transition={{ duration: 1.3, ease: [0.2, 0.75, 0.2, 1] }}
-        >
-          <defs>
-            <radialGradient id="wall" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="186">
-              <stop offset="0.6" stopColor="#151515" />
-              <stop offset="0.8" stopColor="#2b2b2b" />
-              <stop offset="1" stopColor="#141414" />
-            </radialGradient>
-            <path id="arc-top" d="M -143 0 A 143 143 0 0 1 143 0" />
-            <path id="arc-bottom" d="M -162 0 A 162 162 0 0 0 162 0" />
-          </defs>
-          <circle r="198" fill="#0d0d0d" />
-          <circle r="194" fill="none" stroke="#CE3F14" strokeWidth="8" strokeDasharray="2.6 11.4" opacity="0.55" />
-          <circle r="187" fill="url(#wall)" />
-          <circle r="178" fill="none" stroke="#000" strokeWidth="1.5" />
-          <circle r="126" fill="none" stroke="#000" strokeWidth="2.5" />
-          <circle r="121" fill="#080808" />
-          <image href={`${IMG}/tyre-rim.webp`} x="-115" y="-115" width="230" height="230" />
-          <g fill="#fff" style={{ fontFamily: "'Mona Sans'", fontStretch: '125%', fontWeight: 900 }} textAnchor="middle">
-            <text fontSize="21" letterSpacing="4">
-              <textPath href="#arc-top" startOffset="50%">WENG CHOON</textPath>
-            </text>
-            <text fontSize="28" letterSpacing="2">
-              <textPath href="#arc-bottom" startOffset="50%">{label}</textPath>
-            </text>
-          </g>
-        </motion.svg>
-
+    <section id="tyres" className="mt-16 !scroll-mt-[-2.5rem] overflow-hidden bg-[#1B4DB1] text-white md:mt-28">
+      <div className={`${wrap} grid py-16 md:py-24 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-16`}>
         <div>
-          <h2 className={h2}>Cari tayar ikut saiz</h2>
-          <p className="mt-5 max-w-[30em] text-[18px] md:text-[20px]">Saiz tertulis di tepi tayar anda. Pilih nombor yang sama di sini, kemudian tanya harganya. Kami ada tayar Toyo dan Dunlop.</p>
-          <div className="mt-8 grid grid-cols-3 gap-2.5 md:gap-4">
-            <SizeSelect label="Lebar" value={size.lebar} options={sizes.lebar} onChange={(lebar) => set({ lebar })} />
-            <SizeSelect label="Profil" value={size.profil} options={sizes.profil} onChange={(profil) => set({ profil })} before="/" />
-            <SizeSelect label="Rim" value={size.rim} options={sizes.rim} onChange={(rim) => set({ rim })} before="R" />
+          <h2 className={h2}>{t.tyres.title}</h2>
+          <p className="mt-4 max-w-[31em] text-[17px] text-white/90 md:mt-5 md:text-[19px]">{t.tyres.text}</p>
+        </div>
+
+        <div className="-mx-5 mt-6 min-w-0 self-center md:mx-0 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0">
+          <TyreDrawing size={size} brand={brand === 'Toyo' || brand === 'Dunlop' ? brand.toUpperCase() : 'WENG CHOON'} />
+        </div>
+
+        <div className="min-w-0">
+          <div className="mt-5 grid grid-cols-3 divide-x divide-[#DCE3EF] rounded-[20px] bg-white text-[#0B1220] md:mt-9">
+            {parts.map((p) => (
+              <label key={p.key} className="relative block rounded-[20px] pt-3.5 focus-within:ring-4 focus-within:ring-white/60 md:pt-5">
+                <span className="block pl-4 text-[15px] font-medium text-[#45506A] md:pl-6 md:text-[16px]">{p.label}</span>
+                <span className="relative block">
+                  <select
+                    value={size[p.key]}
+                    onChange={(e) => pick({ [p.key]: Number(e.target.value) })}
+                    className="h-[58px] w-full cursor-pointer appearance-none rounded-[20px] bg-transparent pb-2 pl-4 pr-6 text-[29px] font-semibold tracking-[-0.03em] focus:outline-none md:h-[76px] md:pb-3 md:pl-6 md:pr-10 md:text-[44px]"
+                  >
+                    {p.options.map((o) => (
+                      <option key={o} value={o} className="text-[18px] tracking-normal">
+                        {p.before}
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                  <Chevron className="right-3 -mt-1 text-[#1B4DB1] md:right-5" />
+                </span>
+              </label>
+            ))}
           </div>
-          <fieldset className="mt-6">
-            <legend className="mb-2 text-[15px] font-medium md:text-[16px]">Berapa biji?</legend>
-            <div className="flex gap-2.5">
+          <p className="mt-4 text-[16px] text-white/90 md:text-[17px]">
+            {t.tyres.explain(size.profile, sidewall(size))} {t.tyres.height(Math.round(size.rim * 25.4 + (2 * size.width * size.profile) / 100))}
+          </p>
+
+          <fieldset className="mt-7 min-w-0">
+            <legend className="mb-2.5 text-[16px] font-medium">{t.tyres.brand}</legend>
+            <div className="flex flex-wrap gap-2">
+              {(['any', 'Toyo', 'Dunlop', 'other'] as const).map((b) => (
+                <button key={b} type="button" aria-pressed={brand === b} onClick={() => setBrand(b)} className={chip(brand === b)}>
+                  {t.brands[b]}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="mt-6 min-w-0">
+            <legend className="mb-2.5 text-[16px] font-medium">{t.tyres.qty}</legend>
+            <div className="flex gap-2">
               {[1, 2, 4].map((n) => (
-                <button key={n} type="button" aria-pressed={qty === n} onClick={() => setQty(n)} className={`h-12 w-16 rounded-[6px] border-2 text-[19px] font-bold transition-colors ${qty === n ? 'border-white bg-white text-[#121212]' : 'border-white/70 hover:bg-white/15'}`}>
+                <button key={n} type="button" aria-pressed={qty === n} onClick={() => setQty(n)} className={`${chip(qty === n)} min-w-[68px]`}>
                   {n}
                 </button>
               ))}
             </div>
           </fieldset>
-          <a href={wa(`Hai Weng Choon, berapa harga tayar ${label}, ${qty} biji?`)} target="_blank" rel="noreferrer" className={`${button} mt-8 w-full bg-[#121212] text-white hover:bg-black/75 sm:w-auto`}>
+          <External href={wa(t.tyres.message(name, qty, brand))} className={`${button} mt-8 w-full bg-[#071331] text-white hover:bg-[#0F2250] sm:w-auto`}>
             <WhatsAppIcon className="h-5 w-5" />
-            Tanya harga {label}
-          </a>
+            {t.tyres.ask(name)}
+          </External>
         </div>
       </div>
     </section>
   )
 }
 
+const Stars = ({ label }: { label: string }) => (
+  <svg role="img" aria-label={label} viewBox="0 0 124 20" className="h-5 w-[124px] fill-[#F5A800]">
+    {[0, 26, 52, 78, 104].map((x) => (
+      <path key={x} transform={`translate(${x} 0)`} d="M10 .8l2.8 6 6.5.8-4.8 4.5 1.3 6.5L10 15.4l-5.8 3.2 1.3-6.5L.7 7.6l6.5-.8z" />
+    ))}
+  </svg>
+)
+
+function Reviews() {
+  const t = useText()
+  const lang = useContext(LangContext)
+  const shopName = (id: string) => shops.find((s) => s.id === id)!.name[lang]
+  return (
+    <section id="reviews" className="!scroll-mt-[-2.5rem] py-16 md:py-28">
+      <div className={wrap}>
+        <h2 className={h2}>{t.reviews.title}</h2>
+        <div className="mt-9 grid gap-10 md:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)] lg:gap-16">
+          <div className="grid grid-cols-2 gap-6 lg:block">
+            {(
+              [
+                ['86%', t.reviews.facebook],
+                ['4.4', t.reviews.google],
+              ] as const
+            ).map(([figure, about]) => (
+              <p key={figure} className="lg:mb-10">
+                <span className="block text-[clamp(54px,6.6vw,104px)] font-semibold leading-none tracking-[-0.05em] text-[#1B4DB1]">{figure}</span>
+                <span className="mt-2 block max-w-[17em] text-[16px] text-[#45506A] md:mt-3 md:text-[18px]">{about}</span>
+              </p>
+            ))}
+            <External href={maps(shops[0].map)} className="col-span-2 inline-block justify-self-start py-2 text-[17px] font-semibold text-[#1B4DB1] underline underline-offset-4 hover:decoration-2 md:text-[18px]">
+              {t.reviews.more}
+            </External>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 md:gap-5">
+            {reviews.map((r, i) => (
+              <figure key={r.name} className={`flex flex-col rounded-[20px] p-6 md:rounded-[24px] md:p-8 ${i === 0 ? 'bg-[#1B4DB1] text-white' : 'bg-[#EDF2FA]'}`}>
+                <Stars label={t.reviews.stars} />
+                <blockquote lang={r.from} className={`mt-5 text-[21px] font-medium leading-[1.3] tracking-[-0.015em] md:text-[25px]`}>
+                  “{r.said[r.from]}”
+                </blockquote>
+                {r.from !== lang && <p className={`mt-3 text-[16px] md:text-[17px] ${i === 0 ? 'text-white/85' : 'text-[#45506A]'}`}>{r.said[lang]}</p>}
+                <figcaption className="mt-auto pt-7 text-[16px]">
+                  <span className="block font-semibold">{r.name}</span>
+                  <span className={i === 0 ? 'text-white/85' : 'text-[#45506A]'}>{t.reviews.from(shopName(r.shop))}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Hours({ hours, className = '' }: { hours?: { week: string; sunday: string }; className?: string }) {
+  const t = useText()
+  if (!hours) return <p className={className}>{t.hours.ask}</p>
+  return (
+    <dl className={`grid grid-cols-[auto_1fr] gap-x-4 lg:gap-x-5 whitespace-nowrap gap-y-1 ${className}`}>
+      <dt>{t.hours.week}</dt>
+      <dd>{hours.week}</dd>
+      <dt>{t.hours.sunday}</dt>
+      <dd>{hours.sunday}</dd>
+    </dl>
+  )
+}
+
+function Branches() {
+  const t = useText()
+  const lang = useContext(LangContext)
+  return (
+    <section id="branches" className="!scroll-mt-[-2.5rem] bg-[#EDF2FA] py-16 md:py-28">
+      <div className={wrap}>
+        <h2 className={h2}>{t.branches.title}</h2>
+        <div className="mt-9 grid gap-5 md:mt-14 md:grid-cols-2">
+          {shops.map((s, i) => (
+            <article key={s.id} className={`flex flex-col overflow-hidden rounded-[20px] bg-white md:rounded-[24px] ${i === 0 ? 'md:col-span-2 lg:grid lg:grid-cols-[1.55fr_1fr]' : ''}`}>
+              <img
+                loading="lazy"
+                src={`${IMG}/${s.id}.webp`}
+                alt={t.branches.photo(s.name[lang])}
+                width={s.w}
+                height={s.h}
+                className={`block w-full object-cover ${i === 0 ? 'aspect-[16/9] lg:h-full lg:min-h-[480px]' : 'aspect-[3/2]'}`}
+              />
+              <div className={`flex flex-1 flex-col p-6 md:p-8 ${i === 0 ? 'lg:justify-center lg:p-12' : ''}`}>
+                <h3 className={`flex items-center gap-3 text-[28px] font-semibold leading-none tracking-[-0.03em] md:text-[36px] ${zh}`}>
+                  {s.name[lang]}
+                  {i === 0 && <span className="rounded-full bg-[#1B4DB1] px-3 py-1.5 text-[14px] font-semibold leading-none tracking-normal text-white md:text-[15px]">{t.branches.hq}</span>}
+                </h3>
+                <address className="mt-4 text-[17px] not-italic text-[#45506A] md:text-[18px]">
+                  {s.lines.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
+                </address>
+                <Hours hours={s.hours} className="mb-7 mt-4 text-[17px] md:text-[18px]" />
+                <div className={`flex flex-wrap gap-2.5 ${i === 0 ? '' : 'mt-auto'}`}>
+                  <External href={maps(s.map)} className={`${blue} !min-h-[50px] !px-6`}>
+                    {t.branches.maps}
+                  </External>
+                  <External href={wa(t.branches.message(s.name[lang]))} className={`${button} !min-h-[50px] border border-[#B9C6DE] !px-6 hover:border-[#1B4DB1] hover:text-[#1B4DB1]`}>
+                    <WhatsAppIcon className="h-5 w-5" />
+                    {t.branches.ask}
+                  </External>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Footer() {
+  const t = useText()
+  const lang = useContext(LangContext)
+  const big = `block w-fit py-1.5 text-[clamp(22px,2.1vw,30px)] font-semibold leading-tight tracking-[-0.025em] hover:underline hover:decoration-2 hover:underline-offset-[6px]`
+  const small = 'text-[16px] text-white/75'
+  return (
+    <footer id="contact" className="!scroll-mt-0 bg-[#071331] pb-28 pt-16 text-white md:pb-12 md:pt-24">
+      <div className={wrap}>
+        <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
+          <div>
+            <h2 className={h2}>{t.contact.title}</h2>
+            <p className="mt-4 text-[18px] text-white/85 md:text-[20px]">{t.contact.text}</p>
+            <External href={wa(t.hello)} className={`${button} mt-7 bg-white text-[#0B2A6B] hover:bg-[#DDE7FB]`}>
+              <WhatsAppIcon className="h-5 w-5" />
+              {t.contact.chat}
+            </External>
+          </div>
+          <div className="grid content-start gap-7 sm:grid-cols-2">
+            <p>
+              <span className={small}>{t.contact.phone}</span>
+              <a href="tel:+60127229185" className={big}>
+                012-722 9185
+              </a>
+            </p>
+            <p>
+              <span className={small}>{t.contact.office}</span>
+              <a href="tel:+60390749185" className={big}>
+                03-9074 9185
+              </a>
+            </p>
+            <p className="sm:col-span-2">
+              <span className={small}>{t.contact.email}</span>
+              <a href={`mailto:${EMAIL}`} className={`${big} break-all`}>
+                {EMAIL}
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <h3 className="mt-14 border-t border-white/20 pt-9 text-[20px] font-semibold md:mt-20 md:pt-11 md:text-[22px]">{t.hours.title}</h3>
+        <div className="mt-6 grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-10">
+          {shops.map((s) => (
+            <div key={s.id} className="text-[17px] md:max-lg:text-[16px]">
+              <p className="mb-2 font-semibold">{s.name[lang]}</p>
+              <Hours hours={s.hours} className="text-white/85" />
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-14 flex flex-col gap-7 border-t border-white/20 pt-9 md:mt-16 md:flex-row md:items-end md:justify-between md:pr-24 min-[1700px]:pr-0">
+          <div>
+            <Name className="text-[30px] leading-none md:text-[36px]" />
+            <span className="mt-2 block text-[15px] text-white/85">Auto Services & Tyre Sdn. Bhd.</span>
+          </div>
+          <nav aria-label={t.contact.follow} className="flex flex-wrap gap-x-7 gap-y-1 text-[16px]">
+            {navLinks.map((id) => (
+              <a key={id} href={`#${id}`} className="py-2 text-white/85 hover:text-white hover:underline hover:underline-offset-4">
+                {t.nav[id]}
+              </a>
+            ))}
+            <External href={FACEBOOK} className="py-2 text-white/85 hover:text-white hover:underline hover:underline-offset-4">
+              Facebook
+            </External>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
 export default function WengChoon() {
+  const [lang, setLang] = useState<Lang>('en')
+  const [menu, setMenu] = useState(false)
+  const [atRims, setAtRims] = useState(false)
+  const t = text[lang]
+
+  // ?lang=ms or ?lang=zh opens the page in that language. After that the
+  // visitor's own choice is remembered.
   useEffect(() => {
+    let saved: string | null = null
+    try {
+      saved = localStorage.getItem('wc-lang')
+    } catch {
+      // Private windows can refuse storage; the page then starts in English.
+    }
+    const wanted = new URLSearchParams(window.location.search).get('lang') ?? saved
+    if (langs.some((l) => l.id === wanted)) setLang(wanted as Lang)
     if (!window.location.search && !window.location.hash) window.scrollTo(0, 0)
   }, [])
 
+  const choose = (next: Lang) => {
+    setLang(next)
+    try {
+      localStorage.setItem('wc-lang', next)
+    } catch {
+      // Same as above: the choice just isn't remembered.
+    }
+  }
+
   return (
-    <>
+    <LangContext.Provider value={lang}>
       <SEO path={PATH} />
       <Helmet>
-        <meta name="theme-color" content="#CE3F14" />
+        <html lang={lang} />
+        <meta name="theme-color" content="#1B4DB1" />
         <link rel="stylesheet" href={FONTS} />
       </Helmet>
-      <div lang="ms" className="min-h-screen overflow-x-clip bg-[#E4E5E3] font-['Mona_Sans'] text-[17px] leading-[1.45] text-[#121212] antialiased">
-        <p className="bg-[#121212] px-4 py-2 text-center text-[13px] text-white md:text-[14px]">
-          Draf oleh <a href="https://upwrdstudio.com" className="font-semibold underline underline-offset-2">UPWRD Studio</a>. Laman ini belum dilancarkan.
+      <style>{CSS}</style>
+      <div lang={lang} className={`min-h-screen overflow-x-clip bg-white font-['Mona_Sans','PingFang_SC','Microsoft_YaHei','Noto_Sans_SC',sans-serif] text-[17px] leading-[1.5] text-[#0B1220] antialiased`}>
+        <p className="relative z-10 bg-[#071331] px-4 py-2 text-center text-[13px] text-white/90 md:text-[14px]">
+          {t.draft[0]}{' '}
+          <a href="https://upwrdstudio.com" className="font-semibold text-white underline underline-offset-2">
+            UPWRD Studio
+          </a>
+          {lang === 'zh' ? ' ' : '. '}
+          {t.draft[1]}
         </p>
+        <Header lang={lang} onLang={choose} menu={menu} setMenu={setMenu} />
+        <main>
+          <Hero />
+          <Rims onScreen={setAtRims} />
+          <Tyres />
+          <Reviews />
+          <Branches />
+        </main>
+        <Footer />
 
-        <header className="sticky top-0 z-40 bg-[#E4E5E3]">
-          <div className={`${wrap} flex h-14 items-center justify-between md:h-[72px]`}>
-            <nav aria-label="Menu" className="flex gap-5 text-[16px] font-semibold md:gap-9 md:text-[18px]">
-              <a href="#rim" className="py-2 hover:underline hover:underline-offset-4">Rim</a>
-              <a href="#tayar" className="py-2 hover:underline hover:underline-offset-4">Tayar</a>
-              <a href="#kedai" className="py-2 hover:underline hover:underline-offset-4">Kedai</a>
-            </nav>
-            <a href={wa('Hai Weng Choon, saya nak tanya tentang rim dan tayar.')} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-[6px] bg-[#121212] px-4 text-[15px] font-bold text-white transition-colors hover:bg-black/75 md:h-12 md:px-5 md:text-[17px]">
-              <WhatsAppIcon className="h-[18px] w-[18px]" />
-              WhatsApp
-            </a>
-          </div>
-        </header>
-
-        <section className={wrap}>
-          <div className={`border-x-[12px] pt-6 md:border-x-[16px] md:pt-14 ${POST}`}>
-            <h1 aria-label="Weng Choon" className="font-black [font-stretch:125%] text-[length:var(--name)] tracking-[-0.035em] [--name:20.4vw] md:flex md:items-end md:justify-between md:px-[1.2vw] md:[--name:10.9vw] lg:[--name:min(11.4vw,173px)]">
-              <span aria-hidden="true" className="block px-1.5 md:px-0">
-                <Letters>WENG</Letters>
-              </span>
-              <span aria-hidden="true" className={`${BEAM} block md:hidden`} />
-              <span aria-hidden="true" className="flex items-end px-1.5 pt-7 md:px-0 md:pt-0">
-                <Letters>CH</Letters>
-                <RollingO rim="a4" from={9} delay={0.15} />
-                <RollingO rim="a9" from={11} delay={0.4} />
-                <Letters>N</Letters>
-              </span>
-            </h1>
-            <div className={BEAM} />
-
-            <div className="grid lg:grid-cols-[1.15fr_1fr]">
-              <div className="flex flex-col justify-center px-3 py-8 md:px-10 md:py-14">
-                <p className={`${wide} text-balance text-[clamp(28px,3.5vw,50px)] leading-[1.05]`}>Rim dan tayar di Cheras, Kajang dan Gombak</p>
-                <p className="mt-4 max-w-[27em] text-[17px] text-black/75 md:mt-6 md:text-[20px]">Tekan rim yang anda suka dalam gambar rak kami, kemudian tanya saiz dan harganya di WhatsApp.</p>
-                <div className="mt-6 flex gap-2.5 md:mt-9 md:gap-3">
-                  <a href="#rim" className={`${button} flex-1 bg-[#CE3F14] text-white hover:bg-[#A9310D] sm:flex-none`}>Pilih rim</a>
-                  <a href="#tayar" className={`${button} flex-1 border-2 border-[#121212] hover:bg-[#121212] hover:text-white sm:flex-none`}>Cari tayar</a>
-                </div>
-              </div>
-              <div className={`grid grid-cols-2 border-t-[12px] md:border-t-[16px] lg:border-l-[16px] lg:border-t-0 ${POST}`}>
-                <img src={`${IMG}/aisle.webp`} alt="Lorong di antara dua rak penuh dengan rim" width={900} height={1350} className="block aspect-[3/4] h-full w-full object-cover" />
-                <img src={`${IMG}/aisle-2.webp`} alt="Rim baharu dalam kotak di sepanjang rak" width={900} height={1350} className={`block aspect-[3/4] h-full w-full border-l-[12px] object-cover md:border-l-[16px] ${POST}`} />
-              </div>
-            </div>
-          </div>
-          <div className={BEAM} />
-        </section>
-
-        <Racks />
-
-        <div className="h-16 md:h-28" />
-        <Tyres />
-
-        <section id="kedai" className={`!scroll-mt-[-2rem] ${wrap} py-16 md:py-28`}>
-          <h2 className={`${h2} mb-10 md:mb-14`}>Tiga kedai di Selangor</h2>
-          <div className={`md:grid md:grid-cols-3 md:border-r-[16px] ${POST}`}>
-            {shops.map((shop) => (
-              <div key={shop.name} className={`mb-12 flex flex-col last:mb-0 md:mb-0 md:border-l-[16px] ${POST}`}>
-                <div>
-                  <img loading="lazy" src={`${IMG}/${shop.img}.webp`} alt={`Kedai Weng Choon di ${shop.name}`} width={shop.w} height={shop.h} className="block aspect-[1000/587] h-auto w-full object-cover" />
-                </div>
-                <div className={BEAM} />
-                <div className="pt-5 md:px-6 md:pb-8 md:pt-6">
-                  <h3 className={`${wide} text-[28px] leading-none md:text-[34px]`}>{shop.name}</h3>
-                  <p className="mt-3 text-[17px] text-black/75 md:text-[18px]">
-                    {shop.lines.map((line) => (
-                      <span key={line} className="block">{line}</span>
-                    ))}
-                  </p>
-                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.map)}`} target="_blank" rel="noreferrer" className="mt-2 inline-block py-2 text-[17px] font-bold underline decoration-2 underline-offset-4 hover:decoration-[#CE3F14] md:text-[18px]">
-                    Buka Google Maps
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <footer className="bg-[#121212] text-white">
-          <div className={`${wrap} flex flex-col gap-8 !px-5 py-12 md:flex-row md:items-end md:justify-between md:!px-8 md:py-16`}>
-            <div>
-              <p className={`${wide} max-w-[17em] text-[22px] leading-[1.15] md:text-[28px]`}>Weng Choon Auto Services & Tyre Sdn. Bhd.</p>
-              <a href="https://www.facebook.com/wengchoonauto/" target="_blank" rel="noreferrer" className="mt-4 inline-block py-1 text-white/85 underline underline-offset-4 hover:text-white">
-                Facebook
-              </a>
-            </div>
-            <div>
-              <p className="mb-3 text-white/85">Tak pasti kedai mana? Tanya kami dulu.</p>
-              <a href={wa('Hai Weng Choon, saya nak tanya tentang rim dan tayar.')} target="_blank" rel="noreferrer" className={`${button} bg-[#CE3F14] text-white hover:bg-[#A9310D]`}>
-                <WhatsAppIcon className="h-5 w-5" />
-                012-722 9185
-              </a>
-            </div>
-          </div>
-        </footer>
+        {/* On a phone the rim panel already has a WhatsApp button at the bottom. */}
+        <External
+          href={wa(t.hello)}
+          label={t.chat}
+          className={`fixed bottom-5 right-5 z-30 grid h-[60px] w-[60px] place-items-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(7,19,49,0.35)] transition-[transform,opacity] duration-300 hover:scale-105 md:bottom-8 md:right-8 md:h-[68px] md:w-[68px] ${menu ? 'hidden' : ''} ${atRims ? 'max-md:pointer-events-none max-md:translate-y-6 max-md:opacity-0' : ''}`}
+        >
+          <WhatsAppIcon className="h-8 w-8 md:h-9 md:w-9" />
+        </External>
       </div>
-    </>
+    </LangContext.Provider>
   )
 }
