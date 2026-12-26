@@ -63,7 +63,7 @@ function LanguageMenu({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => v
 
   return (
     <div ref={box} className="relative">
-      <button type="button" aria-expanded={open} aria-label={`${t.nav.language}: ${langs.find((l) => l.id === lang)!.name}`} onClick={() => setOpen(!open)} className="flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2 text-[15px] font-semibold md:gap-2 md:text-[17px]">
+      <button type="button" aria-expanded={open} aria-label={`${t.nav.language}: ${langs.find((l) => l.id === lang)!.name}`} onClick={() => setOpen(!open)} className="flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2 text-[16px] font-semibold md:gap-2 md:text-[18px] xl:text-[20px]">
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7">
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" />
@@ -128,14 +128,14 @@ function Header({ lang, onLang, menu, setMenu }: { lang: Lang; onLang: (l: Lang)
   const solid = scrolled && !menu
   return (
     <>
-      <header className={`sticky top-0 z-50 -mb-[68px] transition-colors duration-300 md:-mb-[88px] ${solid ? 'bg-white text-[#0B1220] shadow-[0_1px_0_#DCE3EF]' : 'text-white'}`}>
-        <div className={`${wrap} flex h-[68px] items-center justify-between gap-2 md:h-[88px] md:gap-6`}>
+      <header className={`sticky top-0 z-50 -mb-[76px] transition-colors duration-300 md:-mb-[104px] ${solid ? 'bg-white text-[#0B1220] shadow-[0_1px_0_#DCE3EF]' : 'text-white'}`}>
+        <div className={`${wrap} flex h-[76px] items-center justify-between gap-2 md:h-[104px] md:gap-6`}>
           <a href="#top" onClick={() => setMenu(false)} className="block shrink-0 leading-none">
-            <Name className={`text-[23px] leading-none md:text-[30px] ${solid ? 'text-[#2B6FF5]' : ''}`} />
-            <span className="mt-1 block whitespace-nowrap text-[10.5px] font-semibold leading-none tracking-[-0.005em] md:mt-1.5 md:text-[13.5px]">Auto Services & Tyre Sdn. Bhd.</span>
+            <Name className={`text-[29px] leading-none max-[359px]:text-[25px] md:text-[42px] ${solid ? 'text-[#2B6FF5]' : ''}`} />
+            <span className="mt-1 block whitespace-nowrap text-[11.5px] font-semibold leading-none tracking-[-0.005em] max-[359px]:text-[10px] md:mt-2 md:text-[16.5px]">Auto Services & Tyre Sdn. Bhd.</span>
           </a>
 
-          <nav aria-label="Menu" className="hidden items-center gap-8 text-[17px] font-medium lg:flex xl:gap-11">
+          <nav aria-label="Menu" className="hidden items-center gap-6 text-[18px] font-medium lg:flex xl:gap-10 xl:text-[20px]">
             {navLinks.map((id) => (
               <a key={id} href={`#${id}`} className="group relative py-3">
                 {t.nav[id]}
@@ -146,7 +146,7 @@ function Header({ lang, onLang, menu, setMenu }: { lang: Lang; onLang: (l: Lang)
 
           <div className="flex items-center gap-0 sm:gap-1 md:gap-4">
             <LanguageMenu lang={lang} onChange={onLang} />
-            <a href="#contact" className={`hidden min-h-12 items-center rounded-full px-6 text-[17px] font-semibold transition-colors md:inline-flex ${solid ? 'bg-[#2A66D9] text-white hover:bg-[#1F53B8]' : 'bg-white text-[#0B2A6B] hover:bg-[#DDE7FB]'}`}>
+            <a href="#contact" className={`hidden min-h-[52px] items-center rounded-full px-6 text-[18px] font-semibold transition-colors md:inline-flex xl:min-h-14 xl:px-7 xl:text-[20px] ${solid ? 'bg-[#2A66D9] text-white hover:bg-[#1F53B8]' : 'bg-white text-[#0B2A6B] hover:bg-[#DDE7FB]'}`}>
               {t.nav.contact}
             </a>
             <button type="button" aria-expanded={menu} aria-label={menu ? t.nav.close : t.nav.open} onClick={() => setMenu(!menu)} className="-mr-2 grid h-11 w-11 place-items-center lg:hidden">
@@ -201,34 +201,37 @@ const CSS = `
 @media (max-aspect-ratio:4/5){
 .wc-hero{min-height:max(calc(100svh - 37px),800px)}
 .wc-hero h1{font-size:clamp(30px,9.6vw,64px)}
-.wc-words{justify-content:flex-start;padding-top:clamp(100px,14vw,160px)}
+.wc-words{justify-content:flex-start;padding-top:clamp(106px,16vw,170px)}
 .wc-words>div{max-width:none}
 .wc-scene{object-position:70% 100%}
 }
-@media (max-aspect-ratio:4/5) and (min-width:700px){.wc-hero h1{font-size:58px}.wc-scene{height:calc(100% + 80px)}}`
+@media (max-aspect-ratio:4/5) and (min-width:700px){.wc-hero h1{font-size:58px}.wc-scene{height:calc(100% + 104px)}}`
 
-// The wheel rolls in once and stays. If the video can't play, or the visitor
-// asked for less motion, they get the last picture straight away.
+// The wheel rolls in once and the film stays on its last frame. The end picture
+// comes up under it, never over it, so nothing jumps. If the film can't play, or
+// the visitor asked for less motion, the film goes and the picture is what they see.
 function Hero() {
   const t = useText()
   const [film, setFilm] = useState('')
-  const [done, setDone] = useState(false)
+  const [ended, setEnded] = useState(false)
+  const [still, setStill] = useState(false)
   const started = useRef(false)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.scrollY > window.innerHeight) {
-      setDone(true)
+      setStill(true)
       return
     }
     setFilm(window.matchMedia('(max-aspect-ratio: 4/5)').matches ? 'tall' : 'wide')
-    const late = window.setTimeout(() => !started.current && setDone(true), 3500)
+    const late = window.setTimeout(() => !started.current && setStill(true), 3500)
     return () => window.clearTimeout(late)
   }, [])
 
   return (
     <section id="top" className="wc-hero relative flex overflow-hidden bg-[#1746B4] text-white">
       <Scene name="start" />
-      {film && (
+      <Scene name="end" className={`transition-opacity duration-300 ${ended || still ? 'opacity-100' : 'opacity-0'}`} />
+      {film && !still && (
         <video
           key={film}
           src={`${IMG}/hero-${film}.mp4`}
@@ -238,12 +241,11 @@ function Hero() {
           preload="auto"
           aria-hidden="true"
           onPlaying={() => (started.current = true)}
-          onEnded={() => setDone(true)}
-          onError={() => setDone(true)}
+          onEnded={() => setEnded(true)}
+          onError={() => setStill(true)}
           className="absolute inset-0 h-full w-full wc-scene"
         />
       )}
-      <Scene name="end" className={`transition-opacity duration-300 ${done ? 'opacity-100' : 'opacity-0'}`} />
 
       <div className={`${wrap} wc-words relative flex flex-col justify-center pb-16 pt-[120px]`}>
         <div className="motion-safe:animate-[wc-in_0.9s_0.8s_cubic-bezier(0.16,1,0.3,1)_both]">
@@ -300,7 +302,7 @@ function Rims({ onScreen }: { onScreen: (here: boolean) => void }) {
   const ask = wa(`${t.rims.message(picked.n, t.rims.racks[picked.rack], car.trim(), brand)}\n\n${link}`)
 
   return (
-    <section ref={section} id="rims" className="!scroll-mt-[-3.5rem] pt-16 md:pt-28">
+    <section ref={section} id="rims" className="!scroll-mt-[-2.75rem] pt-16 md:pt-28">
       <div className={`${wrap} mb-8 grid gap-4 md:mb-12 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-10`}>
         <h2 className={h2}>{t.rims.title}</h2>
         <p className="max-w-[32em] text-[17px] text-[#45506A] md:justify-self-end md:text-[19px]">{t.rims.text(rimCount)}</p>
@@ -551,7 +553,7 @@ function Tyres() {
   const chip = (on: boolean) => `min-h-12 rounded-full border px-5 text-[17px] font-semibold transition-colors ${on ? 'border-white bg-white text-[#0B2A6B]' : 'border-white/55 hover:border-white hover:bg-white/10'}`
 
   return (
-    <section id="tyres" className="mt-16 !scroll-mt-[-2.5rem] overflow-hidden bg-[#2A66D9] text-white md:mt-28">
+    <section id="tyres" className="mt-16 !scroll-mt-[-1.75rem] overflow-hidden bg-[#2A66D9] text-white md:mt-28">
       <div className={`${wrap} grid py-16 md:py-24 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-16`}>
         <div>
           <h2 className={h2}>{t.tyres.title}</h2>
@@ -632,7 +634,7 @@ function Reviews() {
   const lang = useContext(LangContext)
   const shopName = (id: string) => shops.find((s) => s.id === id)!.name[lang]
   return (
-    <section id="reviews" className="!scroll-mt-[-1rem] py-14 md:py-16">
+    <section id="reviews" className="!scroll-mt-[-0.25rem] py-14 md:py-16">
       <div className={wrap}>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <h2 className={h2}>{t.reviews.title}</h2>
@@ -691,7 +693,7 @@ function Branches() {
   const t = useText()
   const lang = useContext(LangContext)
   return (
-    <section id="branches" className="!scroll-mt-[-2.5rem] bg-[#EDF2FA] py-16 md:py-28">
+    <section id="branches" className="!scroll-mt-[-1.75rem] bg-[#EDF2FA] py-16 md:py-28">
       <div className={wrap}>
         <h2 className={h2}>{t.branches.title}</h2>
         <div className="mt-9 grid gap-5 md:mt-14 md:grid-cols-2">
