@@ -11,16 +11,6 @@
   font-display: swap;
 }
 
-/* The slanted capitals of the Weng Choon draft's name. Only that page loads it. */
-@font-face {
-  font-family: 'WC Sign';
-  src: url('/fonts/weng-choon-sign.woff2') format('woff2');
-  font-weight: 400 900;
-  font-stretch: 75% 125%;
-  font-style: italic;
-  font-display: swap;
-}
-
 @layer base {
   html {
     overflow-x: clip;
